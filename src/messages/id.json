@@ -1,0 +1,11 @@
+{
+  "App": {
+    "name": "Retensi AI",
+    "tagline": "Satu Dashboard, Satu Tombol Otonom."
+  },
+  "Overview": {
+    "title": "Overview",
+    "description": "Ringkasan retensi bisnis Anda: uang yang diselamatkan, yang terancam hilang, dan aksi berikutnya.",
+    "placeholder": "Fondasi proyek sudah siap. Widget Overview dibangun di Fase 2."
+  }
+}

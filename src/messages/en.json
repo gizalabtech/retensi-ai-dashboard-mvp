@@ -1,0 +1,11 @@
+{
+  "App": {
+    "name": "Retensi AI",
+    "tagline": "One Dashboard, One Autonomous Button."
+  },
+  "Overview": {
+    "title": "Overview",
+    "description": "Your business retention summary: money saved, money at risk, and what to do next.",
+    "placeholder": "Project foundation is ready. Overview widgets are built in Phase 2."
+  }
+}
