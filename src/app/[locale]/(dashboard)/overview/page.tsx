@@ -1,10 +1,20 @@
 import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { Suspense } from "react";
+import { OverviewView } from "@/components/features/overview/overview-view";
 import { routing } from "@/i18n/routing";
 
-export default async function Page({ params }: PageProps<"/[locale]/overview">) {
+export default async function OverviewPage({
+  params,
+}: PageProps<"/[locale]/overview">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return <PlaceholderPage locale={locale} pageKey="overview" />;
+  setRequestLocale(locale);
+
+  return (
+    <Suspense>
+      <OverviewView />
+    </Suspense>
+  );
 }

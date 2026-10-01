@@ -125,5 +125,124 @@
   "Journeys": {
     "soonTitle": "Journey builder segera hadir",
     "soonBody": "Autonomous Journey akan memindahkan pelanggan antar segmen dengan pesan yang sesuai di tiap fase."
+  },
+  "Overview": {
+    "periodLabel": "Periode",
+    "period7d": "7 hari",
+    "period30d": "30 hari",
+    "period90d": "90 hari",
+    "vsPrevious": "vs periode sebelumnya",
+    "synced": "Data diperbarui {minutes} menit lalu",
+    "retentionSales": "Retention Sales",
+    "retentionSalesHint": "Uang tunai dari repeat order pelanggan lama",
+    "pillarRepeat": "Repeat order",
+    "pillarCross": "Cross-sell",
+    "pillarWinback": "Winback",
+    "clv": "CLV",
+    "ror": "Repeat Order Rate",
+    "rr": "Retention Rate",
+    "churn": "Churn Rate",
+    "winbackRate": "Winback Rate",
+    "totalCustomers": "Total customer",
+    "pointsAbbr": "poin",
+    "riskTitle": "Uang di risiko",
+    "potentialChurn": "Potensi Churn",
+    "potentialChurnHint": "Nilai customer di zona bahaya (About to Sleep & At Risk) yang hangus bila didiamkan",
+    "churnSales": "Churn Sales",
+    "churnSalesHint": "Nilai customer yang benar-benar berhenti belanja pada periode ini",
+    "potentialSales": "Potensi Sales",
+    "potentialSalesHint": "Estimasi uang baru bila customer pasif digerakkan lewat campaign",
+    "trendTitle": "Tren Retention Sales",
+    "trendDescription": "Per pilar: repeat order, cross-sell, dan winback",
+    "trendTable": "Data tren dalam bentuk tabel",
+    "segmentsTitle": "Distribusi segmen",
+    "segmentsDescription": "Jumlah customer dan nilai Rupiah 12 bulan per cluster",
+    "customersUnit": "customer",
+    "dangerZone": "Zona bahaya",
+    "viewSegments": "Lihat semua segmen",
+    "nbaTitle": "Rekomendasi aksi",
+    "nbaDescription": "Saran AI untuk langkah berikutnya",
+    "nbaPotential": "Potensi {amount}",
+    "nbaCreate": "Buat campaign",
+    "nbaWinback": "{count} customer {segment} — jalankan campaign winback",
+    "nbaCsat": "{count} customer {segment} — kirim survei kepuasan",
+    "nbaRepeatOrder": "{count} customer {segment} — dorong pembelian ke-2 dengan voucher",
+    "nbaCrossSell": "{count} customer {segment} — tawarkan produk pendamping",
+    "campaignsTitle": "Campaign aktif",
+    "campaignsDescription": "Ringkasan campaign dan performa singkat",
+    "colCampaign": "Campaign",
+    "colSegment": "Segmen",
+    "colStatus": "Status",
+    "colSent": "Terkirim",
+    "colRead": "Dibaca",
+    "colReply": "Dibalas",
+    "colRevenue": "Revenue",
+    "status": {
+      "running": "Berjalan",
+      "scheduled": "Terjadwal",
+      "paused": "Dijeda",
+      "completed": "Selesai"
+    },
+    "goal": {
+      "winback": "Winback",
+      "repeatOrder": "Repeat Order",
+      "crossSell": "Cross-sell",
+      "csat": "CSAT"
+    },
+    "viewCampaigns": "Lihat semua campaign",
+    "quotaTitle": "Kuota paket",
+    "quotaContacts": "Kontak CDP",
+    "quotaAi": "Pesan AI / bulan",
+    "quotaOf": "{used} dari {limit}",
+    "quotaUnlimited": "{used} · tanpa batas",
+    "quotaCustom": "{used} · batas custom",
+    "quotaNear": "Hampir penuh",
+    "roiTitle": "ROI ringkas",
+    "roiDescription": "Revenue campaign dibanding biaya platform dan campaign",
+    "roiRevenue": "Revenue dari campaign",
+    "roiCost": "Total biaya",
+    "roiPlatform": "Platform ({plan}) bulanan",
+    "roiCampaign": "Biaya kirim campaign",
+    "roiValue": "ROI",
+    "up": "naik",
+    "down": "turun"
+  },
+  "Segments": {
+    "champions": {
+      "name": "Champions",
+      "strategy": "Beli paling sering & terbesar; jaga tanpa diskon"
+    },
+    "loyal": {
+      "name": "Loyal Customers",
+      "strategy": "Belanja teratur; tawarkan produk pendamping"
+    },
+    "potentialLoyalist": {
+      "name": "Potential Loyalist",
+      "strategy": "Pembeli baru bervolume baik; dorong jadi member"
+    },
+    "recent": {
+      "name": "Recent Customers",
+      "strategy": "Baru transaksi pertama; jaga lewat survei kepuasan"
+    },
+    "promising": {
+      "name": "Promising",
+      "strategy": "Baru & potensial tapi pasif; voucher minimal belanja"
+    },
+    "needsAttention": {
+      "name": "Needs Attention",
+      "strategy": "Pelanggan lama bernilai tinggi yang mulai jarang datang"
+    },
+    "aboutToSleep": {
+      "name": "About to Sleep",
+      "strategy": "Hampir hilang minat; pendekatan emosional"
+    },
+    "atRisk": {
+      "name": "At Risk",
+      "strategy": "Mantan pelanggan besar; kupon agresif berbatas waktu"
+    },
+    "hibernating": {
+      "name": "Hibernating / Lost",
+      "strategy": "Tidur lama; reaktivasi berkala"
+    }
   }
 }
