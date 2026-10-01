@@ -3,9 +3,127 @@
     "name": "Retensi AI",
     "tagline": "One Dashboard, One Autonomous Button."
   },
-  "Overview": {
-    "title": "Overview",
-    "description": "Your business retention summary: money saved, money at risk, and what to do next.",
-    "placeholder": "Project foundation is ready. Overview widgets are built in Phase 2."
+  "Nav": {
+    "main": "Main menu",
+    "overview": "Overview",
+    "segments": "Segments",
+    "customers": "Customers",
+    "campaigns": "Campaigns",
+    "journeys": "Journeys",
+    "reports": "Reports",
+    "help": "Help",
+    "settings": "Settings",
+    "settingsBusiness": "Business profile",
+    "settingsIntegrations": "Integrations",
+    "settingsMembers": "Members & roles",
+    "settingsPlan": "Plan & usage",
+    "settingsPreferences": "Preferences",
+    "toggleSidebar": "Toggle sidebar"
+  },
+  "Pages": {
+    "overview": {
+      "title": "Overview",
+      "description": "Your business retention summary: money saved, money at risk, and what to do next."
+    },
+    "segments": {
+      "title": "Segments",
+      "description": "9 dynamic RFM clusters and the strategy for each segment."
+    },
+    "customers": {
+      "title": "Customers",
+      "description": "Customer list and profiles with RFM scores."
+    },
+    "campaigns": {
+      "title": "Campaigns",
+      "description": "Create, run, and monitor retention campaigns."
+    },
+    "journeys": {
+      "title": "Journeys",
+      "description": "Autonomous flows that move customers between phases automatically."
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Campaign performance, retention reports, and ROI."
+    },
+    "help": {
+      "title": "Help",
+      "description": "Help center and Retensi team contact."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Manage your business, integrations, members, plan, and preferences."
+    },
+    "settingsBusiness": {
+      "title": "Business profile",
+      "description": "Business name, industry, time zone, and currency."
+    },
+    "settingsIntegrations": {
+      "title": "Integrations",
+      "description": "Connect WhatsApp BSPs and POS/CRM/ERP data sources."
+    },
+    "settingsMembers": {
+      "title": "Members & roles",
+      "description": "Invite members and manage roles per business."
+    },
+    "settingsPlan": {
+      "title": "Plan & usage",
+      "description": "Active plan, CDP contact and AI message usage."
+    },
+    "settingsPreferences": {
+      "title": "Preferences",
+      "description": "Language and display theme."
+    }
+  },
+  "Placeholder": {
+    "soon": "Coming soon",
+    "body": "This page is built in a later phase."
+  },
+  "Plans": {
+    "starter": "Starter",
+    "pro": "Professional",
+    "enterprise": "Enterprise"
+  },
+  "Roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "marketer": "Marketer",
+    "analyst": "Analyst",
+    "viewer": "Viewer"
+  },
+  "Workspace": {
+    "label": "Active business",
+    "switch": "Switch business",
+    "yourRole": "Your role"
+  },
+  "Topbar": {
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "notifications": "Notifications",
+    "account": "Account",
+    "logout": "Sign out",
+    "plan": "Plan"
+  },
+  "Demo": {
+    "label": "Demo",
+    "title": "Access simulation",
+    "role": "Role",
+    "plan": "Plan",
+    "reset": "Reset to business data",
+    "active": "Override active"
+  },
+  "Locked": {
+    "badge": "{plan} plan",
+    "title": "This feature is available on the {plan} plan",
+    "ownerBody": "Upgrade your business plan to unlock it.",
+    "memberBody": "Contact the business Owner to request an upgrade.",
+    "viewPlans": "View plans",
+    "requestUpgrade": "Ask Owner to upgrade"
+  },
+  "Journeys": {
+    "soonTitle": "Journey builder coming soon",
+    "soonBody": "Autonomous Journey will move customers between segments with the right message at each phase."
   }
 }

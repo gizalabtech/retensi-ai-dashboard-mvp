@@ -3,9 +3,127 @@
     "name": "Retensi AI",
     "tagline": "Satu Dashboard, Satu Tombol Otonom."
   },
-  "Overview": {
-    "title": "Overview",
-    "description": "Ringkasan retensi bisnis Anda: uang yang diselamatkan, yang terancam hilang, dan aksi berikutnya.",
-    "placeholder": "Fondasi proyek sudah siap. Widget Overview dibangun di Fase 2."
+  "Nav": {
+    "main": "Menu utama",
+    "overview": "Overview",
+    "segments": "Segments",
+    "customers": "Customers",
+    "campaigns": "Campaigns",
+    "journeys": "Journeys",
+    "reports": "Reports",
+    "help": "Bantuan",
+    "settings": "Pengaturan",
+    "settingsBusiness": "Profil bisnis",
+    "settingsIntegrations": "Integrations",
+    "settingsMembers": "Member & role",
+    "settingsPlan": "Paket & pemakaian",
+    "settingsPreferences": "Preferensi",
+    "toggleSidebar": "Buka/tutup sidebar"
+  },
+  "Pages": {
+    "overview": {
+      "title": "Overview",
+      "description": "Ringkasan retensi bisnis Anda: uang yang diselamatkan, yang terancam hilang, dan aksi berikutnya."
+    },
+    "segments": {
+      "title": "Segments",
+      "description": "9 cluster RFM dinamis dan strategi untuk tiap segmen."
+    },
+    "customers": {
+      "title": "Customers",
+      "description": "Daftar dan profil customer beserta skor RFM."
+    },
+    "campaigns": {
+      "title": "Campaigns",
+      "description": "Buat, jalankan, dan pantau campaign retensi."
+    },
+    "journeys": {
+      "title": "Journeys",
+      "description": "Alur otonom yang memindahkan pelanggan antar fase secara otomatis."
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Performa campaign, laporan retensi, dan ROI."
+    },
+    "help": {
+      "title": "Bantuan",
+      "description": "Pusat bantuan dan kontak tim Retensi."
+    },
+    "settings": {
+      "title": "Pengaturan",
+      "description": "Kelola bisnis, integrasi, member, paket, dan preferensi."
+    },
+    "settingsBusiness": {
+      "title": "Profil bisnis",
+      "description": "Nama, industri, zona waktu, dan mata uang bisnis."
+    },
+    "settingsIntegrations": {
+      "title": "Integrations",
+      "description": "Hubungkan BSP WhatsApp dan sumber data POS/CRM/ERP."
+    },
+    "settingsMembers": {
+      "title": "Member & role",
+      "description": "Undang member dan atur role per bisnis."
+    },
+    "settingsPlan": {
+      "title": "Paket & pemakaian",
+      "description": "Paket aktif, pemakaian kontak CDP dan pesan AI."
+    },
+    "settingsPreferences": {
+      "title": "Preferensi",
+      "description": "Bahasa dan tema tampilan."
+    }
+  },
+  "Placeholder": {
+    "soon": "Segera hadir",
+    "body": "Halaman ini dibangun di fase berikutnya."
+  },
+  "Plans": {
+    "starter": "Starter",
+    "pro": "Professional",
+    "enterprise": "Enterprise"
+  },
+  "Roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "marketer": "Marketer",
+    "analyst": "Analyst",
+    "viewer": "Viewer"
+  },
+  "Workspace": {
+    "label": "Bisnis aktif",
+    "switch": "Ganti bisnis",
+    "yourRole": "Role Anda"
+  },
+  "Topbar": {
+    "language": "Bahasa",
+    "theme": "Tema",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
+    "themeSystem": "Sistem",
+    "notifications": "Notifikasi",
+    "account": "Akun",
+    "logout": "Keluar",
+    "plan": "Paket"
+  },
+  "Demo": {
+    "label": "Demo",
+    "title": "Simulasi akses",
+    "role": "Role",
+    "plan": "Paket",
+    "reset": "Kembalikan ke data bisnis",
+    "active": "Override aktif"
+  },
+  "Locked": {
+    "badge": "Paket {plan}",
+    "title": "Fitur ini tersedia di paket {plan}",
+    "ownerBody": "Upgrade paket bisnis Anda untuk membukanya.",
+    "memberBody": "Hubungi Owner bisnis untuk meminta upgrade.",
+    "viewPlans": "Lihat paket",
+    "requestUpgrade": "Minta upgrade ke Owner"
+  },
+  "Journeys": {
+    "soonTitle": "Journey builder segera hadir",
+    "soonBody": "Autonomous Journey akan memindahkan pelanggan antar segmen dengan pesan yang sesuai di tiap fase."
   }
 }
