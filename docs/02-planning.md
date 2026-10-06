@@ -1,6 +1,6 @@
 # Retensi AI Dashboard — Planning
 
-> Status: draft v0.4 · Tahap: visual-first (dummy data) · Referensi: [01-retensi-ai-overview.md](01-retensi-ai-overview.md)
+> Status: draft v0.8 · Tahap: visual-first (dummy data) · Referensi: [01-retensi-ai-overview.md](01-retensi-ai-overview.md)
 
 ---
 
@@ -23,7 +23,7 @@ Fokus sekarang: **UI dulu** pakai dummy data. Integrasi data asli belakangan, ta
 | Data | Dummy dulu, lewat data layer bertipe yang nanti tinggal diganti ke API asli. |
 | Integrasi | Semua paket (termasuk Starter) bisa connect ke **BSP WhatsApp** dan **POS/CRM/ERP**. Satu bisnis bisa punya **lebih dari satu data source**. |
 | Pemasangan integrasi | Self-serve (API) **atau** dibantu tim Retensi lewat **wizard Integration Setup**. Ada tombol bantuan. |
-| Biaya kirim | Cukup **estimasi biaya per campaign** (gak ada saldo/kuota BSP). |
+| Biaya campaign | **Gak ada konsep campaign spending cost.** Estimasi biaya kirim gak ditampilin karena gak bisa diprediksi pasti, dan gak ada saldo/kuota BSP. Success metrics campaign dihitung dari **Retention Sales yang berasal dari campaign**. |
 | Logo vendor | Monogram/teks dulu. Ganti logo resmi kalau sudah ada aset berizin. |
 | UI framework | **shadcn/ui**, tema **neutral**. HeroUI sempat dievaluasi tapi **gak dipakai** (sidebar, stepper, dan chart-nya berbayar/Pro). |
 | Tipografi | **Base font 16px** (default shadcn 14px) karena user non-teknis dan teks Bahasa Indonesia cenderung panjang. Lihat 3.1. |
@@ -157,16 +157,18 @@ Shell global: **sidebar** (Overview · Customer Journey · Reports · Help · Se
 Semua halaman selalu nampilin data **satu bisnis aktif** yang dipilih di workspace switcher. Gak ada tampilan gabungan lintas bisnis.
 
 ### 5.1 Halaman Overview (prioritas pertama)
-Jawab tiga pertanyaan owner bisnis: *berapa uang yang berhasil diselamatkan, berapa yang terancam hilang, dan apa yang harus dikerjain sekarang.*
+Menjawab tiga pertanyaan owner bisnis: *berapa uang yang berhasil diselamatkan, berapa yang terancam hilang, dan apa yang harus dikerjain sekarang.* Isinya sengaja **minimal**: angka ringkas dan 9 segmen. Analisis dan detail ada di Reports dan Customer Journey.
 
-1. **KPI row:** Retention Sales, CLV, Repeat Order Rate, Retention Rate, Churn Rate, Winback Rate (plus tren vs periode lalu).
-2. **Uang di risiko:** Potensi Churn, Churn Sales, Potensi Sales (kartu nominal Rupiah).
-3. **Distribusi segmen:** visual 9 cluster (jumlah customer + nilai Rupiah per cluster).
-4. **Tren Retention Sales:** chart waktu (repeat order vs cross-sell vs winback).
-5. **Rekomendasi AI / Next best action:** mis. "128 customer At Risk, jalanin campaign winback".
-6. **Campaign aktif & performa singkat.**
-7. **Kuota:** pemakaian kontak CDP & pesan AI dibanding batas paket.
-8. **ROI ringkas** (🔒 Pro+).
+Layout ini sudah menjadi halaman utama di `/overview` (menggantikan Overview lama; rute `/overview-v2` dihapus). Dari atas ke bawah:
+
+1. **Filter rentang waktu:** Hari ini · 7 hari · 30 hari · Custom. Rentang aktif dan rentang pembanding selalu tampil. Tiap angka menunjukkan naik/turun dibanding rentang sebelumnya (naik hijau, turun merah).
+2. **Database customer:** Total Database, Active Customer, Churn Customer, CLV.
+3. **Uang & retensi:** Potential Retention Sales, Retention Sales, Churn Risk (nominal Rupiah lengkap), Retention Rate.
+4. **Campaign & repeat order:** Total Campaign, Campaign Success Rate, Repeat Order Rate, Avg Repeat Order Period.
+5. **9 RFM Customer Segmentation:** jumlah customer, persen dari database, Average trx, Sales contribution per segmen.
+6. **Tiga kartu bento di bagian bawah:** kiri, kartu tinggi **Rekomendasi aksi (Next best action)** berisi tiga rekomendasi teratas dengan tombol "Buat campaign" (🔒 Pro+); kanan atas **Retention Sales dari campaign** + porsinya dari total (semua paket); kanan bawah **Plan quota** (pemakaian kuota paket). Kedua sisi sama tinggi. Susunan mengikuti lebar area konten (container query), jadi di area sempit ketiganya menumpuk satu kolom (Retention Sales, Rekomendasi aksi, Plan quota).
+
+Dipindah dari Overview lama: Tren Retention Sales dan ROI ke Reports, daftar campaign aktif ke Customer Journey › Campaigns. Definisi: Active Customer = 6 segmen RFM atas, Churn Customer = 3 segmen bawah (About to Sleep, At Risk, Hibernating), Retention Rate = Active ÷ Total Database. Perubahan metrik churn diberi warna terbalik (naik = merah).
 
 ### 5.2 Customer Journey › Segments & Customers
 - Grid/matriks 9 cluster dengan definisi, strategi, ukuran, dan nilai Rupiah.
@@ -179,7 +181,7 @@ Alur wizard:
 2. Pilih/atur **persona** (gaya bahasa, mis. formal-Professional vs kasual-Young) dan channel (WhatsApp/Email).
 3. **Generate pesan AI** + preview tampilan chat, dengan variasi per persona. (Starter: 🔒 AI locked, pesan ditulis manual dengan preview chat yang sama.)
 4. Atur trigger & jadwal (mis. tanggal gajian, H+14, siklus produk habis). Cek **template WhatsApp** (status approval) di BSP yang dipilih.
-5. **Estimasi biaya per campaign** (jumlah pesan × tarif BSP) dan potensi hasil, lalu review dan jalanin.
+5. **Ringkasan sebelum jalan:** jumlah audiens dan jumlah pesan (tanpa estimasi biaya), lalu review dan jalanin.
 
 Prasyarat: minimal satu BSP sudah connect. Kalau belum, wizard nampilin CTA ke Settings → Integrations.
 
@@ -201,7 +203,7 @@ Prasyarat: minimal satu BSP sudah connect. Kalau belum, wizard nampilin CTA ke S
 
 **Dampak ke halaman lain:**
 - **Overview:** empty state onboarding berisi checklist (connect data source → connect BSP → sinkron pertama), badge *"Data diperbarui X menit lalu"*, dan warning kalau sinkron error.
-- **Campaign:** pilih BSP pengirim, estimasi biaya ngikut BSP, dan laporan pakai status pesan dari BSP (sent → delivered → read → replied). Status "read tapi gak beli" jadi sinyal perpindahan segmen (contoh Kak Amel di deck).
+- **Campaign:** pilih BSP pengirim dan laporan pakai status pesan dari BSP (sent → delivered → read → replied). Status "read tapi gak beli" jadi sinyal perpindahan segmen (contoh Kak Amel di deck).
 - **Customer Journey (Customers/Segments):** nampilin asal data source tiap customer. `customer_id` dari source dipakai sebagai identitas.
 
 ### 5.5 Product Lifecycle
@@ -212,7 +214,7 @@ Prasyarat: minimal satu BSP sudah connect. Kalau belum, wizard nampilin CTA ke S
 - *Siklus hidup* (hari) → `due date = tanggal beli + siklus`.
 - *Toleransi churn* (hari pasif setelah due date) → `batas churn = due date + toleransi` (contoh softlens harian: 30 + 5 = hari ke-35).
 - *Tindakan default:* Repurchase, Cross-selling, Upselling, Replacement, Advisory, Service Appointment, Delightful Experience.
-- *Status siklus* per customer-produk: Belum jatuh tempo → Jendela jatuh tempo → Lewat toleransi.
+- *Status siklus* per customer-produk: Belum jatuh tempo → Waktunya beli lagi (mulai 7 hari sebelum due date sampai batas churn) → Lewat toleransi.
 
 **Contoh template Optik** (cuma ilustrasi, angka dan tindakannya **bukan data fix**): softlens harian 30 hari (H+5), softlens bulanan 90 (H+7), cairan pembersih 60 (H+10), lensa standar 365 (H+30), lensa premium Blue-Ray/Photocromic 540 (H+30), lensa progresif 730 (H+60), frame fashion 180 (H+14), pemeriksaan mata 365 (H+14), fitting/cleaning frame 120 (H+7). Tabel lengkapnya ada di 03 bagian K. Untuk dummy data, angkanya bebas kita sesuaikan.
 
@@ -239,7 +241,7 @@ Prasyarat: minimal satu BSP sudah connect. Kalau belum, wizard nampilin CTA ke S
 
 - Locale: `id` (default), `en`. Settings-nya di **Settings → Preferences** (plus toggle cepat di menu user). **UI settings = P2**, fondasi i18n sudah terpasang.
 - Istilah metrik **gak diterjemahin** di kedua bahasa: CLV, RFM, Churn Rate, Retention Rate, Winback Rate, Repeat Order Rate, AOV, CSAT.
-- Nama 9 segmen tetap Inggris (Champions, At Risk, dst.). Deskripsi/strategi yang diterjemahin.
+- Nama 9 segmen tetap Inggris (Champion, At Risk, dst.). Deskripsi/strategi yang diterjemahin.
 - Format angka & mata uang ngikut locale (`Rp 1.500.000` vs `IDR 1,500,000`). Default mata uang IDR.
 - Preferensi bahasa disimpan per **user** (bukan per bisnis).
 
@@ -293,19 +295,31 @@ src/
 - **Customer Journey (v0.2):** Segments, Customers, Campaigns digabung jadi satu modul bertab.
 - **Data customer (v0.2):** tanpa profil, pakai `customer_id` + nama di-masking (4.4).
 - **Product Lifecycle (v0.3):** katalog siklus per bisnis jadi dasar rekomendasi campaign, dimensinya terpisah dari RFM (5.5). Tabel Optik cuma contoh.
+- **Tanpa campaign spending cost (v0.5):** gak ada estimasi/pencatatan biaya kirim per campaign. Success metrics campaign dihitung dari Retention Sales yang berasal dari campaign. ROI (Pro+) dibandingkan ke biaya platform (harga paket) saja.
+- **ROI & non-sales goals (v0.6):** Overview cuma angka penjualan; ROI pindah ke Reports (Pro+). Success metrics non-sales goals (CSAT, Service Appointment, Delightful) dipisah dari sales goals. Rincian di 03 bagian I.
+- **Overview V2 jadi halaman utama (v0.8):** layout baru menggantikan Overview lama di `/overview`, `/overview-v2` dihapus. Komponen Overview lama yang sudah tidak dipakai menunggu dibersihkan (yang masih dipakai V2: `Delta`, `QuotaCard`).
+- **Sinkronisasi dokumen (v0.8):** batas status "Waktunya beli lagi" = 7 hari sebelum due date (ikut PRD). Daftar pertanyaan terbuka disamakan dengan 03. Autonomous Journey (H1) tetap tab placeholder P0 di 03, tapi belum tercantum di PRD (perlu ditambahkan di PRD).
+- **Overview (v0.7):** Active/Churn Customer ikut segmen RFM, Retention Rate = Active ÷ Total Database, warna perubahan metrik churn dibalik, dan Next best action tampil lagi di Overview (Pro+).
+- **Success metrics campaign (v0.6):** Campaign Success Rate = % campaign selesai yang mencapai target Retention Sales-nya sendiri. Tracking period 7 hari sejak pesan sampai (*delivered*), campaign terakhir dapat kredit, pembelian pertama gak dihitung. Booking dari balasan WhatsApp, kedatangan dari transaksi Rp0 di POS.
 - **Multi-bisnis:** yang tampil cuma ringkasan bisnis aktif. Gak ada tampilan gabungan lintas bisnis.
-- **Integrasi:** semua paket bisa connect ke BSP dan POS/CRM/ERP. Yang locked di Starter cuma AI Engine (generate konten AI) dan autonomous journey. Multi data source didukung. Pemasangan self-serve atau lewat wizard tim Retensi, plus tombol bantuan. Biaya cukup estimasi per campaign. Logo pakai monogram dulu.
+- **Integrasi:** semua paket bisa connect ke BSP dan POS/CRM/ERP. Yang locked di Starter cuma AI Engine (generate konten AI) dan autonomous journey. Multi data source didukung. Pemasangan self-serve atau lewat wizard tim Retensi, plus tombol bantuan. Logo pakai monogram dulu.
 
 ## 12. Pertanyaan Terbuka
 
-Gak ada yang blocking untuk dokumen. Hal-hal ini perlu dicek sebelum fase terkait (detail di 03 bagian 8):
+Gak ada yang blocking untuk dokumen. Hal-hal ini perlu dicek sebelum fase terkait (daftar lengkap dan detailnya ada di 03 bagian 8; nomor di sini ringkasan, bukan penomoran yang sama):
 1. Siapa yang masking nama, dan siapa yang pegang `customer_id` (data source atau Retensi)?
 2. Variabel nama di pesan campaign kalau gak ada nama asli (usulan: diisi BSP saat kirim).
 3. Pembuatan bisnis pertama setelah registrasi (B2) ikut P0 atau nggak.
 4. Autonomous Journey jadi tab, bukan item sidebar. Setuju?
 5. Migrasi rute lama Fase 1–2 ke `/customer-journey/*`.
-6. Customer yang punya banyak produk dianggap churn kapan?
-7. Cara ukur tujuan non-penjualan (Service Appointment, Delightful) dan datanya dari mana.
-8. Template industri selain Optik, transaksi bundel, dan rekomendasi lifecycle di Starter.
-9. Nama role kedua (sementara "Operator").
-10. Dengan cuma 2 role, siapa yang boleh hapus bisnis dan cabut Admin lain (sekarang: semua Admin, dengan konfirmasi).
+6. Template industri selain Optik, transaksi bundel, dan rekomendasi lifecycle di Starter.
+7. Nama role kedua (sementara "Operator").
+8. Dengan cuma 2 role, siapa yang boleh hapus bisnis dan cabut Admin lain (sekarang: semua Admin, dengan konfirmasi). Perlu "primary admin"?
+9. Pembelian bundel (frame + lensa satu transaksi): dipecah per item di POS atau satu baris?
+10. Apakah "potensi hasil" di wizard tetap dihapus (sekarang dihapus dari ringkasan, bareng estimasi biaya)?
+11. **Rumus Potential Retention Sales dan Churn Risk:** masih placeholder. Angka sheet (5,5 M) bukan Retention Sales (2,355 M) + Churn Risk (2,954 M) = 5,309 M. Perlu rumus resmi dari tim Retensi.
+12. **Data historis segmen:** Retention Rate dan perubahan metrik snapshot butuh snapshot segmen per tanggal. Dari mana sumbernya (dummy dan API asli)?
+13. **Campaign Success Rate:** target campaign opsional, jadi angkanya cuma mewakili campaign yang punya target. Cukup, atau target dibuat wajib?
+14. **Atribusi last-touch 7 hari** bisa menggelembungkan angka (pembelian organik ikut terhitung). Perlu catatan di UI atau cara lain?
+15. **ID bentrok antar data source:** aturan pemetaan ke format `CUST-000123` kalau ada lebih dari satu data source.
+16. **Urutan fase:** Integrations (1.5) dan Auth (2.5) sebaiknya sebelum Customer Journey, atau empty state onboarding (D10) diberi dummy dulu?

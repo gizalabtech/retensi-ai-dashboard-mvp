@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { PLAN_LIMITS, type Usage } from "@/data/overview";
+import { PLAN_LIMITS, type Usage } from "@/data/plans";
 import type { Plan } from "@/data/types";
 import { formatNumber } from "@/lib/format";
 

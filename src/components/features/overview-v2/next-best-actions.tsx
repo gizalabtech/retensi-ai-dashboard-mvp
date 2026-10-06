@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { IconSparkles } from "@tabler/icons-react";
+import { LockedSection } from "@/components/locked-section";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,24 +11,22 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { OverviewData, RecommendationKind } from "@/data/overview";
+import type { OverviewV2Data, RecommendationKindV2 } from "@/data/overview-v2";
 import { Link } from "@/i18n/navigation";
-import { formatCompactIDR, formatNumber } from "@/lib/format";
+import { formatIDR, formatNumber } from "@/lib/format";
 
 const MESSAGE_KEY = {
   winback: "nbaWinback",
-  csat: "nbaCsat",
   repeatOrder: "nbaRepeatOrder",
-  crossSell: "nbaCrossSell",
-} as const satisfies Record<RecommendationKind, string>;
+  csat: "nbaCsat",
+} as const satisfies Record<RecommendationKindV2, string>;
 
-export function NextBestActions({ data }: { data: OverviewData }) {
-  const t = useTranslations("Overview");
-  const ts = useTranslations("Segments");
+function NextBestActionsCard({ data }: { data: OverviewV2Data }) {
+  const t = useTranslations("OverviewV2");
   const locale = useLocale() as "id" | "en";
 
   return (
-    <Card className="h-full">
+    <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xl">
           <IconSparkles className="size-5" aria-hidden />
@@ -35,22 +34,22 @@ export function NextBestActions({ data }: { data: OverviewData }) {
         </CardTitle>
         <CardDescription>{t("nbaDescription")}</CardDescription>
       </CardHeader>
-      <CardContent>
-        <ul className="space-y-3">
+      <CardContent className="flex-1">
+        <ul className="flex h-full flex-col gap-3">
           {data.recommendations.map((r) => (
             <li
               key={r.id}
-              className="flex flex-col gap-3 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-1 flex-col gap-3 rounded-lg border p-3 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="space-y-1">
                 <p className="font-medium">
                   {t(MESSAGE_KEY[r.kind], {
                     count: formatNumber(r.customers, locale),
-                    segment: ts(`${r.segment}.name`),
+                    segment: t(`segment.${r.segment}`),
                   })}
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  {t("nbaPotential", { amount: formatCompactIDR(r.potential, locale) })}
+                  {t("nbaValue", { amount: formatIDR(r.segmentValue, locale) })}
                 </p>
               </div>
               <Button size="sm" asChild className="shrink-0">
@@ -61,5 +60,14 @@ export function NextBestActions({ data }: { data: OverviewData }) {
         </ul>
       </CardContent>
     </Card>
+  );
+}
+
+/** Rekomendasi aksi berbasis AI: hanya Pro ke atas. */
+export function NextBestActions({ data }: { data: OverviewV2Data }) {
+  return (
+    <LockedSection requires="pro">
+      <NextBestActionsCard data={data} />
+    </LockedSection>
   );
 }
