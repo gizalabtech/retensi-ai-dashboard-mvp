@@ -1,6 +1,7 @@
 # Retensi AI Dashboard — Feature Map, Sitemap & User Flow
 
-> Status: draft v0.9 · Melengkapi [02-planning.md](02-planning.md) · Dasar untuk [04-prd.md](04-prd.md).
+> Status: draft v0.10 · Melengkapi [02-planning.md](02-planning.md) · Dasar untuk [04-prd.md](04-prd.md).
+> Perubahan v0.10: **Overview untuk First Time User** (D10 diganti checklist terpisah → layout khusus, lihat PRD 8.4.2). "For you" (D13) naik ke atas di layout ini dan tetap tampil; Customer Segmentation dan Campaigns and Sales diganti satu kartu empty state.
 > Perubahan v0.9: Overview mengikuti desain Figma. Filter rentang waktu (D9) pindah ke Reports, kuota paket (D7) pindah ke kartu paket sidebar, fitur baru **D12 Active campaign** di Overview, penanda "Zona risiko" dihapus.
 > Perubahan v0.8: Overview V2 jadi halaman utama di `/overview` (`/overview-v2` dihapus). Batas status "Waktunya beli lagi" = 7 hari sebelum due date. Pertanyaan terbuka ditambah (13–16).
 > Perubahan v0.7: Active/Churn Customer ikut RFM, Retention Rate = Active ÷ Total Database, warna perubahan metrik churn dibalik, Next best action kembali ke Overview.
@@ -80,9 +81,10 @@ Layout Overview ini sudah jadi halaman utama di `/overview` (menggantikan Overvi
 | D7 | Kuota paket | **Dipindah ke kartu paket di sidebar** (v0.9): nama paket, pemakaian kontak CDP dan pesan AI vs batas paket, peringatan "Almost full" (ikon + teks, bar merah) bila ≥90%, tombol Upgrade. Sidebar diciutkan: dua cincin progres dengan tooltip. Kontak terpakai = Total Database. | ✅ | ✅ | ✅ | P0 |
 | D8 | Retention Sales dari campaign | Retention Sales yang berasal dari campaign + porsinya dari total Retention Sales. Angka penjualan saja, tanpa biaya dan tanpa ROI (ROI ada di Reports, I3). | ✅ | ✅ | ✅ | P0 |
 | D9 | Filter rentang waktu | **Dipindah ke Reports** (v0.9). **Hari ini · 7 hari · 30 hari · Custom** (pilih tanggal dari–sampai). Keterangan rentang aktif dan rentang pembanding selalu tampil. Tersimpan di URL. Overview memakai 30 hari terakhir tanpa filter. | ✅ | ✅ | ✅ | P0 |
-| D10 | Onboarding checklist / empty state | Hubungkan sumber data → hubungkan BSP → sinkron pertama. | ✅ | ✅ | ✅ | P0 |
+| D10 | Overview First Time User (empty state) | Dipakai selama data source dan BSP belum terhubung dan tersinkron. Urutan: **For you (D13) di paling atas** dengan kartu setup duluan (Connect your data source → Connect a WhatsApp BSP → …) → Customers & Retention dengan nilai "—" tanpa angka perubahan dan tanpa filter rentang (caption "Numbers will appear after your first sync") → **satu kartu empty state** menggantikan Customer Segmentation dan Campaigns and Sales, berisi ajakan "Connect your Service Provider" + tombol ke Integrations + link bantuan. Checklist terpisah (v0.9) dihapus; langkah setup jadi kartu For you. Operator: tombol dan kartu yang butuh Admin diganti "Minta akses ke Admin". Berakhir otomatis setelah kondisinya terpenuhi. | ✅ | ✅ | ✅ | P0 |
 | D11 | Badge kesegaran data | "Last updated on Tue, Oct 6 2026, 9:12" di kanan judul "Customers & Retention", plus warning kalau sinkron error. | ✅ | ✅ | ✅ | P0 |
 | D12 | Active campaign | Kartu kanan bawah bento (menggantikan Plan quota): jumlah campaign yang sedang berjalan + tiga teratas. Tiap baris: nama, tujuan (badge), progres terkirim ("1.840 dari 2.000 terkirim" + bar), hasil sementara (Retention Sales untuk tujuan sales; metrik sendiri, mis. response rate, untuk non-sales). Link "Lihat semua" ke Campaigns. Kosong: ajakan "Buat campaign". | ✅ | ✅ | ✅ | P0 |
+| D13 | Kartu "For you" | Carousel 3–5 kartu panduan produk (satu kalimat manfaat + satu tombol + ilustrasi), terpisah dari rekomendasi aksi D5. Dipilih per bisnis aktif dengan urutan setup → peringatan → fitur belum dicoba → edukasi → upgrade; kartu hilang sendiri kalau kondisinya terpenuhi. Posisi: di bawah pada Overview normal, **di paling atas pada Overview First Time User (D10)**. Katalog kartu ada di PRD 8.4.1. | ✅ | ✅ | ✅ | P0 |
 
 **Cara rentang waktu bekerja** (di Overview rentangnya tetap 30 hari terakhir; di Reports mengikuti filter)
 - **Ikut rentang:** Retention Sales, Potential Retention Sales, Churn Risk, Total Campaign, Campaign Success Rate, Repeat Order Rate, Avg Repeat Order Period, dan Retention Sales dari campaign.
@@ -106,7 +108,7 @@ Satu modul di sidebar dengan empat tab: **Segments · Customers · Campaigns · 
 | E1 | Peta 9 cluster | Grid/matriks: Champion, Loyal Customer, Potential Loyalist, New Customer, Promising, Need Attention, About to Sleep, At Risk, Hibernating (nama sama dengan D4). Tiap kartu: jumlah customer, persen dari database, Average trx, Sales contribution, perubahan vs rentang sebelumnya. | ✅ | ✅ | ✅ | P0 |
 | E2 | Detail cluster | Definisi, strategi yang disarankan, list customer (`customer_id` + nama di-masking), tren keluar-masuk cluster. | ✅ | ✅ | ✅ | P0 |
 | E3 | Pergerakan antar segmen | Diagram alur perpindahan (mis. New Customer → Need Attention → At Risk). | ✅ | ✅ | ✅ | P1 |
-| E4 | CTA "Buat campaign untuk segmen ini" | Buka wizard campaign dengan segmen sudah terisi. | ✅ | ✅ | ✅ | P0 |
+| E4 | CTA "Create campaign" per strategi | **Per strategi, bukan per segmen (v0.10).** Di drawer detail segmen, tiap strategi punya status sendiri: belum jalan (tombol Create campaign), Running (tanpa tombol), Completed (link "Run again"). Tombol membuka wizard dengan segmen, goal, strategi, dan pesan sudah terisi. Strategi dijalankan satu per satu (mis. minggu ini A, minggu depan B). Terkunci kalau belum ada BSP, role tidak berhak, atau kuota AI habis. Detail di PRD 8.5.1. | ✅ | ✅ | ✅ | P0 |
 | E5 | Export segmen | CSV list customer dalam segmen. | ✅ | ✅ | ✅ | P1 |
 | E6 | Aturan segmentasi (read-only) | Nampilin cara skor RFM dan threshold segmen. | ✅ | ✅ | ✅ | P1 |
 
@@ -313,7 +315,7 @@ flowchart TD
     G -- Tidak --> I[Pilih bisnis]
     I --> H
     H --> J{Sudah ada koneksi data & BSP?}
-    J -- Belum --> K[Overview: empty state onboarding]
+    J -- Belum --> K[Overview First Time User<br/>For you di atas + empty state]
     J -- Sudah --> L[Overview: data lengkap]
 ```
 
@@ -331,7 +333,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A[Overview: checklist onboarding] --> B[Klik Connect data source]
+    A[Overview First Time User: kartu For you<br/>atau tombol di kartu empty state] --> B[Klik Connect data source]
     B --> C[Settings > Integrations]
     C --> D[Pilih kategori: POS/CRM/ERP atau BSP WhatsApp]
     D --> E[Pilih vendor dari katalog]
@@ -351,7 +353,7 @@ flowchart TD
     P --> Q[Tim selesaikan pemasangan]
     Q --> L
     L --> R[Status Terhubung + Data diperbarui]
-    R --> S{Masih ada item checklist?}
+    R --> S{Masih ada kartu setup di For you?}
     S -- Ya --> D
     S -- Tidak --> T[Overview terisi data]
 ```
@@ -366,7 +368,7 @@ flowchart TD
     B --> C{Ada rekomendasi aksi?}
     C -- Ya --> D[Klik rekomendasi<br/>mis. 128 customer At Risk]
     D --> E[Customer Journey › Segments<br/>detail cluster At Risk]
-    E --> F[Buat campaign untuk segmen ini]
+    E --> F[Create campaign pada strategi yang belum jalan]
     F --> G[Wizard campaign<br/>segmen terisi otomatis]
     C -- Tidak --> H[Jelajahi distribusi segmen]
     H --> E
@@ -499,7 +501,7 @@ flowchart TD
     M -- Ya --> N[Otomatis join ke bisnis pengundang<br/>dengan role dari undangan]
     N --> O[Overview bisnis tsb → lihat 4.1]
     M -- Tidak --> P[Buat bisnis pertama<br/>nama, industri, pilih paket]
-    P --> Q[Overview: empty state onboarding<br/>→ lihat 4.3]
+    P --> Q[Overview First Time User<br/>→ lihat 4.3]
 ```
 
 **Lupa password** (dari halaman Login):
@@ -537,7 +539,7 @@ Catatan: undangan (4.9) ke email yang **belum punya akun** diarahkan ke registra
 
 ## 6. Cakupan Fase Visual (P0)
 
-Yang dibangun sebagai UI pakai dummy data: **A1–A3** · B1, B4–B7 · C1–C5, C8 · D1–D12 · **Customer Journey:** E1, E2, E4 · F1, F2 · G1–G8, G10, G11 · H1 · I1–I3 · J1, J3, J5 · **K1, K3, K4 (filter), K5, K6**.
+Yang dibangun sebagai UI pakai dummy data: **A1–A3** · B1, B4–B7 · C1–C5, C8 · D1–D13 · **Customer Journey:** E1, E2, E4 · F1, F2 · G1–G8, G10, G11 · H1 · I1–I3 · J1, J3, J5 · **K1, K3, K4 (filter), K5, K6**.
 
 Ditunda (P1): mapping SKU (K2), widget jatuh tempo di Overview (K4), tambah bisnis, field mapping, log sinkron, export, persona customer (manual & Optimize with AI), template WhatsApp, notifikasi, ajukan sesi konsultasi.
 
@@ -550,6 +552,7 @@ Ditunda (Later): narasi AI & siklus belajar dari data (K7), journey builder, A/B
 - **Konsultasi strategi (J4):** cukup tombol "Ajukan sesi", tanpa scheduling di dalam aplikasi.
 - **Rekomendasi aksi (D5):** locked di Starter (berbasis AI).
 - **Overview v0.9:** mengikuti desain Figma. Filter rentang (D9) di Reports, kuota paket (D7) di kartu sidebar, kartu Active campaign (D12) menggantikan Plan quota, penanda "Zona risiko" dihapus, teks terkecil 12px khusus caption/label.
+- **Overview First Time User (v0.10):** mengikuti desain Figma "Overview – First Time User". For you naik ke atas dan tetap tampil; checklist terpisah dihapus (langkah setup jadi kartu For you); Customer Segmentation + Campaigns and Sales diganti satu kartu empty state. Catatan: D9/D11/D13 di dokumen ini belum seluruhnya mengikuti PRD v1.6 (filter rentang kembali ke Overview, D11 dihapus); perlu disamakan terpisah.
 - **Persona customer:** bisa diisi manual (semua paket) atau lewat tombol **Optimize with AI** (Pro & Enterprise). Hasil AI tetap bisa diedit manual.
 - **Export data:** tersedia di semua paket.
 - **Prioritas akun (v0.2):** login, registrasi & lupa password, profil user = P0. Preferensi bahasa & tema = P2.

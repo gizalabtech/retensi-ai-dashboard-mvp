@@ -1,6 +1,6 @@
 # Retensi AI Dashboard — Planning
 
-> Status: draft v0.9 · Tahap: visual-first (dummy data) · Referensi: [01-retensi-ai-overview.md](01-retensi-ai-overview.md)
+> Status: draft v0.10 · Tahap: visual-first (dummy data) · Referensi: [01-retensi-ai-overview.md](01-retensi-ai-overview.md)
 
 ---
 
@@ -172,7 +172,7 @@ Dipindah dari Overview lama: Tren Retention Sales dan ROI ke Reports. Daftar cam
 
 ### 5.2 Customer Journey › Segments & Customers
 - Grid/matriks 9 cluster dengan definisi, strategi, ukuran, dan nilai Rupiah.
-- Detail cluster: list customer (`customer_id` + nama di-masking), tren perpindahan segmen, saran strategi, tombol "Buat campaign untuk segmen ini".
+- Detail cluster: list customer (`customer_id` + nama di-masking), tren perpindahan segmen, saran strategi. Tombol "Create campaign" ada **per strategi** (status belum jalan / Running / Completed + "Run again"), bukan satu tombol per segmen (v0.10, lihat PRD 8.5.1).
 - Tab Customers: tabel + detail customer (RFM, CLV, riwayat transaksi & pesan). Tanpa data profil.
 
 ### 5.3 Customer Journey › AI Campaign Creation
@@ -202,7 +202,7 @@ Prasyarat: minimal satu BSP sudah connect. Kalau belum, wizard nampilin CTA ke S
 - Cuma Admin yang bisa ubah. Operator read-only.
 
 **Dampak ke halaman lain:**
-- **Overview:** empty state onboarding berisi checklist (connect data source → connect BSP → sinkron pertama), badge *"Data diperbarui X menit lalu"*, dan warning kalau sinkron error.
+- **Overview:** selama belum terhubung dan tersinkron, tampil layout **First Time User** (For you di atas dengan kartu setup: connect data source → connect BSP; Customers & Retention kosong; satu kartu empty state menggantikan Segmentation dan Campaigns and Sales). Checklist terpisah sudah dihapus. Badge *"Data diperbarui X menit lalu"* dan warning sinkron error mengikuti PRD (D11 dihapus dari Overview di v1.6; status sinkron ada di Integrations).
 - **Campaign:** pilih BSP pengirim dan laporan pakai status pesan dari BSP (sent → delivered → read → replied). Status "read tapi gak beli" jadi sinyal perpindahan segmen (contoh Kak Amel di deck).
 - **Customer Journey (Customers/Segments):** nampilin asal data source tiap customer. `customer_id` dari source dipakai sebagai identitas.
 
@@ -267,8 +267,8 @@ src/
 |---|---|---|
 | **0. Fondasi** | Scaffold Next.js, shadcn (neutral, Tabler), i18n, tema, struktur folder | Proyek jalan, halaman kosong ber-shell. |
 | **1. Shell & Access** | Sidebar, topbar, workspace switcher, dummy multi-bisnis, role & plan switcher (demo), `LockedSection` | Navigasi lengkap + gating bisa didemoin. |
-| **1.5 Integrations** | Katalog, kartu status, form koneksi (mock), wizard Integration Setup, tombol bantuan, empty state onboarding | Alur "connect data" bisa didemoin. |
-| **2. Overview** ✅ | Semua widget di 5.1 dengan dummy data, layout mengikuti desain Figma; shell (sidebar, topbar, panel kanan) ikut disesuaikan | Halaman utama selesai. Sisa: empty state onboarding (D10) dan warning sinkron gagal (D11), menunggu Integrations. |
+| **1.5 Integrations** | Katalog, kartu status, form koneksi (mock), wizard Integration Setup, tombol bantuan | Alur "connect data" bisa didemoin dari kartu For you dan kartu empty state di Overview First Time User. |
+| **2. Overview** ✅ | Semua widget di 5.1 dengan dummy data, layout mengikuti desain Figma; shell (sidebar, topbar, panel kanan) ikut disesuaikan | Halaman utama selesai. Sisa: **Overview First Time User** (D10; desain Figma sudah disetujui, tinggal dibangun di frontend) dan warning sinkron gagal, menunggu Integrations. |
 | **2.5 Auth & Profil** | Halaman login, registrasi, lupa password (publik), profil user (`/settings/profile`). UI-only | Alur masuk bisa didemoin. |
 | **3. Customer Journey: Segments & Customers** | Modul `customer-journey` bertab, peta 9 cluster + detail, list & detail customer (`customer_id`, nama di-masking). Rute lama `/segments`, `/customers` dipindah/redirect | |
 | **3.5 Product Lifecycle** | Katalog siklus (`/settings/product-lifecycle`), panel siklus di detail customer, filter jatuh tempo, rekomendasi lifecycle | Dummy data sampai level SKU. |
@@ -298,6 +298,7 @@ src/
 - **Tanpa campaign spending cost (v0.5):** gak ada estimasi/pencatatan biaya kirim per campaign. Success metrics campaign dihitung dari Retention Sales yang berasal dari campaign. ROI (Pro+) dibandingkan ke biaya platform (harga paket) saja.
 - **ROI & non-sales goals (v0.6):** Overview cuma angka penjualan; ROI pindah ke Reports (Pro+). Success metrics non-sales goals (CSAT, Service Appointment, Delightful) dipisah dari sales goals. Rincian di 03 bagian I.
 - **Overview mengikuti desain Figma (v0.9):** filter rentang waktu pindah ke Reports (Overview tetap 30 hari terakhir). Penanda "Zona risiko" di segmen churn dihapus. Kartu Plan quota diganti **Active campaign**; kuota paket pindah ke kartu paket sidebar (data per bisnis + peringatan "Almost full"). Label mengikuti desain: Total Contacts, Campaign Sent, "N days", "Last updated on …" (Inggris).
+- **Overview First Time User (v0.10):** layout khusus untuk bisnis yang belum menghubungkan data source dan BSP (desain Figma "Overview – First Time User", PRD 8.4.2). For you naik ke paling atas dan tetap tampil; checklist terpisah dihapus (langkah setup jadi kartu For you); Customer Segmentation dan Campaigns and Sales diganti satu kartu empty state dengan tombol "Connect your Service Provider". Filter rentang disembunyikan dan nilai KPI tampil "—". Copy sementara Inggris.
 - **Ukuran teks minimum (v0.9):** 12px (`text-2xs`) khusus caption dan label pendek; isi tetap 16px, sekunder 14px.
 - **Shell (v0.9):** sidebar & topbar mengikuti desain Figma. Panel kanan berbingkai membulat dengan jarak 4px; yang di-scroll hanya isi panel. Sidebar bisa diciutkan ke mode ikon 72px. Tombol ganti bahasa dan badge paket di topbar dihapus (paket tampil di kartu sidebar).
 - **Overview V2 jadi halaman utama (v0.8):** layout baru menggantikan Overview lama di `/overview`, `/overview-v2` dihapus. Komponen Overview lama yang sudah tidak dipakai menunggu dibersihkan (yang masih dipakai V2: `Delta`, `QuotaCard`).
@@ -325,4 +326,6 @@ Gak ada yang blocking untuk dokumen. Hal-hal ini perlu dicek sebelum fase terkai
 13. **Campaign Success Rate:** target campaign opsional, jadi angkanya cuma mewakili campaign yang punya target. Cukup, atau target dibuat wajib?
 14. **Atribusi last-touch 7 hari** bisa menggelembungkan angka (pembelian organik ikut terhitung). Perlu catatan di UI atau cara lain?
 15. **ID bentrok antar data source:** aturan pemetaan ke format `CUST-000123` kalau ada lebih dari satu data source.
-16. **Urutan fase:** Integrations (1.5) dan Auth (2.5) sebaiknya sebelum Customer Journey, atau empty state onboarding (D10) diberi dummy dulu?
+16. **Urutan fase:** Integrations (1.5) dan Auth (2.5) sebaiknya sebelum Customer Journey, atau Overview First Time User (D10) diberi dummy dulu?
+17. **Kapan Overview First Time User berakhir:** sampai data source **dan** BSP terhubung dan tersinkron (sekarang di PRD), atau cukup setelah sinkron data source pertama (bagian campaign lalu pakai empty state D12)?
+18. **Operator di Overview First Time User:** asumsi saat ini tombol dan kartu setup yang butuh Admin diganti "Minta akses ke Admin". Perlu desain khusus?

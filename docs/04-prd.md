@@ -1,7 +1,7 @@
 # Retensi AI Dashboard
 ## Product Requirements & Scope of Work
 
-**Version 1.6 · 9 October 2026**
+**Version 1.8 · 12 October 2026**
 
 **Audience:** development team and project stakeholders
 
@@ -266,7 +266,7 @@ K4 is split on purpose: the filter is P0, the Overview summary is P1, so it appe
 |  | D7 | Plan quota (sidebar plan card) | **P0** | ✅ | ✅ | ✅ |
 |  | D8 | Campaign Retention Sales | **P0** | ✅ | ✅ | ✅ |
 |  | D9 | Time-range filter (Overview and Reports) | **P0** | ✅ | ✅ | ✅ |
-|  | D10 | Onboarding checklist / empty state | **P0** | ✅ | ✅ | ✅ |
+|  | D10 | First-time Overview (empty state, section 8.4.2) | **P0** | ✅ | ✅ | ✅ |
 |  | D11 | Data-freshness badge (removed from the Overview in v1.6) | **P0** | ✅ | ✅ | ✅ |
 |  | D12 | Active campaign summary | **P0** | ✅ | ✅ | ✅ |
 |  | D13 | "For you" recommendation cards | **P0** | ✅ | ✅ | ✅ |
@@ -348,7 +348,7 @@ K4 is split on purpose: the filter is P0, the Overview summary is P1, so it appe
 Operators see status only and get a "Request access from Admin" button.
 
 ## 8.4 D. Overview
-**Purpose:** answer the three owner questions with **minimal** content. Figures cover the selected time range (D9; default **last 30 days**). **Layout, top to bottom** (matches the Figma "Overview" frame), on a soft brand-color gradient at the top of the page; each section heading has a brand-colored icon: "Customers & Retention" heading with the **time-range caption and selector** on the right (D9; no last-updated text) → 4×2 grid of D1 and D2 cards → "Customer Segmentation": 9 RFM cards (D4, 3×3) beside a tall **Actions** card (D5) as wide as one KPI card → "Campaigns and Sales": a card with the four D3 metrics (left, 300px) beside Campaign Retention Sales (D8, top right) and Active Campaigns (D12, bottom right) → "For you" recommendation cards (D13). There is no visible page title (a screen-reader heading remains).
+**Purpose:** answer the three owner questions with **minimal** content. Figures cover the selected time range (D9; default **last 30 days**). **Layout, top to bottom** (matches the Figma "Overview" frame), on a soft brand-color gradient at the top of the page; each section heading has a brand-colored icon: "Customers & Retention" heading with the **time-range caption and selector** on the right (D9; no last-updated text) → 4×2 grid of D1 and D2 cards → "Customer Segmentation": 9 RFM cards (D4, 3×3) beside a tall **Actions** card (D5) as wide as one KPI card → "Campaigns and Sales": a card with the four D3 metrics (left, 300px) beside Campaign Retention Sales (D8, top right) and Active Campaigns (D12, bottom right) → "For you" recommendation cards (D13). There is no visible page title (a screen-reader heading remains). A business with nothing connected yet sees the First-time Overview instead (8.4.2, D10).
 
 | ID | Acceptance criteria |
 |---|---|
@@ -361,16 +361,17 @@ Operators see status only and get a "Request access from Admin" button.
 | D7 | **In the sidebar plan card, not on the Overview.** Plan name; CDP contacts and AI messages used vs. plan limits with a bar each ("unlimited" when the plan has no limit); at 90% or more the bar turns red and "Almost full" appears with an icon; Upgrade button. Collapsed sidebar: two progress rings with the same figures in a tooltip. Contacts used equals Total Database. |
 | D8 | Amount, change, and share of total Retention Sales (number plus bar). **No** cost and no ROI. All plans. |
 | D9 | **On the Overview (back in v1.6) and on Reports.** On the Overview it sits to the right of the "Customers & Retention" heading: a caption with the active and comparison ranges ("2 Sep – 1 Oct 2026 · compared with 3 Aug – 1 Sep 2026"), then separate buttons **Today · 7 days · 30 days · Custom Date**; the active one has a muted background. Custom Date shows From and To date fields. Dates cannot be after "today" or before 1 Jan 2025; if From passes To, it is corrected automatically. The selection is kept in the page address (shareable); an invalid value falls back to 30 days. Range metrics follow the selection; Snapshot metrics do not (their change values still do). |
-| D10 | If no data source or BSP is connected: an empty state with a checklist (connect a data source → connect a BSP → first sync) and a button to Integrations. |
+| D10 | **First-time Overview (changed in v1.7).** While no data source and no BSP are connected and synced, the Overview keeps its normal page frame but shows the layout in 8.4.2: "For you" moved to the top, "Customers & Retention" with empty values, and **one combined empty-state card** in place of Customer Segmentation and Campaigns and Sales. The v1.6 checklist (connect a data source → connect a BSP → first sync) is **no longer a separate component**; those setup steps are the first "For you" cards. The empty-state card has a button to Integrations. Once the condition is met, the Overview switches to the normal layout (section 8.4). |
 | D11 | **Removed from the Overview in v1.6**: the "Last updated on …" text is replaced by the time-range caption (D9). The last sync time per connection stays in Integrations (C4, C5). |
 | D12 | **Active campaign** card: number of campaigns currently running, plus the top 3 with name, goal badge, sent progress ("1,840 of 2,000 sent" with a bar) and interim result: Campaign Retention Sales for sales goals, the goal's own metric (e.g. response rate) for non-sales goals, never mixed. "View all" links to Campaigns. When nothing is running: a short message and a "Create campaign" button. All plans. |
-| D13 | **"For you" cards:** a horizontal carousel of 3–5 product-guidance cards, separate from Actions (D5), which are based on customer data. Heading "For you" with the number of cards, and previous/next arrows. Each card: one sentence of value (what the user gains), one call-to-action button, an illustration,. There is no dismiss button (per the Figma design). **Cards are chosen per active business** from the catalog in 8.4.1, in this priority order: setup → warnings → features not yet tried → learning → upgrade. A card disappears once its condition is met (e.g. a BSP gets connected). Upgrade cards follow 5.3 (Admin: "View plans"; Operator: "Request upgrade from Admin") and never show prices or sending costs. Admin-only actions (integrations, members, lifecycle catalog) are not shown to Operators. When no card qualifies, the section is hidden. Placement: below the bottom cards. While no data source is connected, D10 (full empty state) is shown instead and this section is hidden. All plans. |
+| D13 | **"For you" cards:** a horizontal carousel of 3–5 product-guidance cards, separate from Actions (D5), which are based on customer data. Heading "For you" with the number of cards, and previous/next arrows. Each card: one sentence of value (what the user gains), one call-to-action button, an illustration,. There is no dismiss button (per the Figma design). **Cards are chosen per active business** from the catalog in 8.4.1, in this priority order: setup → warnings → features not yet tried → learning → upgrade. A card disappears once its condition is met (e.g. a BSP gets connected). Upgrade cards follow 5.3 (Admin: "View plans"; Operator: "Request upgrade from Admin") and never show prices or sending costs. Admin-only actions (integrations, members, lifecycle catalog) are not shown to Operators. When no card qualifies, the section is hidden. Placement: **below the bottom cards in the normal Overview; at the very top, above "Customers & Retention", in the First-time Overview (D10, 8.4.2)**, where it stays visible (v1.7; v1.6 hid it). All plans. |
 
 **Responsive rules (by available content width):** "For you" shows 3 cards per view when wide, 2 when medium, and 1 when narrow (swipe or arrows); KPI cards 1 → 2 → 4 columns (4 from about 900px); segment cards 1 → 2 → 3; the segment grid and the Actions card sit side by side when wide (Actions as wide as one KPI card and as tall as the grid) and stack when narrow; in "Campaigns and Sales" the D3 metrics card and the right column (Campaign Retention Sales, Active Campaigns) form two columns when wide, **with both sides the same height and no conspicuous empty space**, and stack in one column when narrow. The time-range caption and buttons wrap below the "Customers & Retention" heading when space runs out.
 
 ### 8.4.1 "For you" card catalog (D13)
 | Card | Shows when | Call to action | Who / plan |
 |---|---|---|---|
+| Connect your data source | No data source connected. Shown as the **highlighted card** (dark green, white button) | Connect data source → Integrations | Admin · all plans |
 | Connect a WhatsApp BSP | No BSP connected | Choose a BSP → Integrations | Admin · all plans |
 | Connect another data source | Only one data source connected | Add a data source → Integrations | Admin · all plans |
 | Set up Product Lifecycle | Lifecycle catalog is empty | Set up lifecycle → Product Lifecycle | Admin · all plans |
@@ -385,14 +386,42 @@ Operators see status only and get a "Request access from Admin" button.
 
 Copy is short, plain language, and tied to a benefit; no prices, sending costs, or customer data appear on these cards.
 
+## 8.4.2 First-time Overview (D10)
+Shown to a business that has not yet connected and synced a data source and a BSP (typically right after sign-up, A2). Same shell, sidebar, topbar, and brand gradient as the normal Overview (section 8.4); matches the Figma frame "Overview – First Time User". **Layout, top to bottom:**
+
+1. **"For you"** (D13) at the top. Setup cards come first, in this order: *Connect your data source* (highlighted card), *Connect a WhatsApp BSP*, then *Try RFM Journey* and the rest of the catalog (8.4.1) in the usual priority order. Three cards per view when wide, with the count badge and previous/next arrows as usual. Cards that need Admin rights are hidden from Operators (an Operator sees the remaining cards).
+2. **Customers & Retention** heading with the same icon, and the same 4×2 grid of D1 and D2 cards (same labels, icons, and help icons). Every value shows a dash (`—`); **no change figures**. The period selector (D9) is **not shown**; in its place the caption reads "Numbers will appear after your first sync".
+3. **One empty-state card** in place of both Customer Segmentation (D4, D5) and Campaigns and Sales (D3, D8, D12), with no section heading above it. Content, centered: a small illustration (database icon between two smaller icons), the title "Connect your Service Provider to unlock segments and campaigns", one short paragraph explaining that after the data source and WhatsApp Service Provider are connected and synced, Retensi groups customers into 9 RFM segments, suggests AI actions, and tracks campaign sales, three chips (*9 RFM segments*, *AI action suggestions*, *Campaign sales tracking*), a primary button **Connect your Service Provider** (to Integrations), and a text link "Need help? Open Help Center" (C8).
+
+**Rules**
+- The sidebar plan card (D7) is unchanged.
+- **Operators** see the same layout; the primary button and the setup cards that need Admin rights are replaced by "Request access from Admin" (as in C2, C3).
+- The state ends automatically (no dismiss, no manual switch) once the condition in D10 is met, and the Overview becomes the normal layout. Cards done in the meantime disappear from "For you" (D13).
+- Copy in the design is in English; the P0 interface is Indonesian (2.3), so translate it at delivery.
+- Responsive: "For you" and the KPI grid follow the rules above; the empty-state card keeps its content centered, and the chips wrap when narrow.
+
 ## 8.5 E. Segments & F. Customers
 | ID | Acceptance criteria |
 |---|---|
 | E1 | Same nine cards as D4; clicking one opens Segment Details. |
 | E2 | Definition and strategy (4.2); table of the segment's customers (`customer_id`, masked name, R/F/M scores, last purchase, data source); chart of customers moving in and out. |
-| E4 | "Create campaign for this segment" opens the wizard with the segment prefilled; shown only to roles that can create campaigns. |
+| E4 | **Changed in v1.8: per-strategy campaigns.** "Create campaign" is no longer one button for the whole segment; each strategy in the Strategy tab (8.5.1) has its own **Create campaign** button that opens the wizard prefilled with the segment, the segment's goal, that strategy, and its message. Shown only to roles that can create campaigns. |
 | F1 | Columns: `customer_id`, masked name, segment, RFM score, data source. **Search works on `customer_id` only.** Filters: segment, data source, period, **cycle status**. Sorting, pagination, filters kept in the page address, and loading/empty/error states. |
 | F2 | Header shows `customer_id` and masked name. Contents: R/F/M scores, current segment, transaction history, CLV, message history, source system, and the **Product Cycle panel (K3)**. **No** phone, email, address, or real name anywhere. |
+
+### 8.5.1 Segment Details drawer: Strategy tab (E2, E4)
+Matches the Figma frames "Customer Journey 2 / Drawer - Strategy tab" and "… (locked: no BSP)". The drawer has a header (name, "Segment n of 9", group, four figures), then tabs **Strategy** and **Results**.
+
+- **Goal:** a short heading ("Goal · Cross-sell") and **two short sentences** describing the goal and what it means for this segment. Plain text; no metric card.
+- **Strategy campaign card:** a list of the segment's strategies (three), each with a title, a one-line description, and a **state**:
+  - *Not started:* empty checkbox and a **Create campaign** button that opens the wizard prefilled (E4).
+  - *Running:* checked box, **Running** tag, and a line such as "1 campaign running · 2,680 sent". No button, so a strategy is not run twice in parallel.
+  - *Completed:* soft checked box, **Completed** tag, "N campaigns completed", and a **Run again** link that opens the wizard prefilled.
+  - The box is a status indicator, not an input. A header pill shows progress ("2 of 3 started"). The state follows the campaigns created from that strategy, so a strategy is *Completed* only when all its campaigns have ended.
+  - Strategies can be run in any order and in different weeks; the user creates one campaign at a time.
+- **Persona card (Pro and above, G7):** listed beside the strategies, compact. Messages and persona variants are **previewed and edited in the wizard**, not in the drawer; the drawer has no Campaign message section.
+- **Locked states:** Create campaign (and Run again) are disabled with a short reason when: no BSP is connected (notice "Connect a WhatsApp BSP to create campaigns." with a link to Integrations), the role cannot create campaigns, or the AI message quota is used up (Starter writes messages manually, so it is not blocked). The Results tab and the rest of the drawer stay readable.
+- The v1 Segment Detail page (`/journeys`) is **not** changed by this.
 
 ## 8.6 G. Campaigns
 Status flow: `draft → scheduled → running → completed`, plus `paused` (from running).
