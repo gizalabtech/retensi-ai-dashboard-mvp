@@ -28,8 +28,8 @@ export function UserMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label={t("account")} className="rounded-full">
-          <Avatar className="size-9">
-            <AvatarFallback>{initials}</AvatarFallback>
+          <Avatar className="size-8">
+            <AvatarFallback className="bg-muted text-xs font-semibold">{initials}</AvatarFallback>
           </Avatar>
         </Button>
       </DropdownMenuTrigger>

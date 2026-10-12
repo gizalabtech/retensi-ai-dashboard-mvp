@@ -27,10 +27,13 @@ export function PeriodFilter({ resolved }: { resolved: ResolvedRange }) {
   const { preset, range } = resolved;
 
   function apply(next: RangePreset, from = range.from, to = range.to) {
-    router.replace({
-      pathname,
-      query: next === "custom" ? { period: next, from, to } : { period: next },
-    });
+    router.replace(
+      {
+        pathname,
+        query: next === "custom" ? { period: next, from, to } : { period: next },
+      },
+      { scroll: false },
+    );
   }
 
   function onFromChange(value: string) {
@@ -45,10 +48,12 @@ export function PeriodFilter({ resolved }: { resolved: ResolvedRange }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center justify-end gap-3">
+      {/* Tombol terpisah berjarak 8px (desain Figma); yang aktif berlatar muted. */}
       <ToggleGroup
         type="single"
         variant="outline"
+        spacing={2}
         value={preset}
         aria-label={t("periodLabel")}
         onValueChange={(next) => {
@@ -56,7 +61,11 @@ export function PeriodFilter({ resolved }: { resolved: ResolvedRange }) {
         }}
       >
         {RANGE_PRESETS.map((p) => (
-          <ToggleGroupItem key={p} value={p} className="px-4">
+          <ToggleGroupItem
+            key={p}
+            value={p}
+            className="h-9 rounded-lg bg-card px-3 text-xs font-medium shadow-xs data-[state=on]:bg-muted"
+          >
             {t(PRESET_KEY[p])}
           </ToggleGroupItem>
         ))}
@@ -64,22 +73,22 @@ export function PeriodFilter({ resolved }: { resolved: ResolvedRange }) {
 
       {preset === "custom" && (
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
             {t("dateFrom")}
             <Input
               type="date"
-              className="h-10 w-auto text-foreground"
+              className="h-9 w-auto text-foreground"
               value={range.from}
               min={MIN_DATE}
               max={range.to}
               onChange={(e) => onFromChange(e.target.value)}
             />
           </label>
-          <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          <label className="flex items-center gap-2 text-xs text-muted-foreground">
             {t("dateTo")}
             <Input
               type="date"
-              className="h-10 w-auto text-foreground"
+              className="h-9 w-auto text-foreground"
               value={range.to}
               min={range.from}
               max={DUMMY_TODAY}

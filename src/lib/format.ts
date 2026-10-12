@@ -13,6 +13,11 @@ export function formatIDR(amount: number, locale: AppLocale) {
     .replace(/ /g, " ");
 }
 
+/** Seperti `formatIDR`, tanpa spasi setelah "Rp" (Rp980.000); dipakai kartu KPI sesuai desain. */
+export function formatIDRTight(amount: number, locale: AppLocale) {
+  return formatIDR(amount, locale).replace(/^Rp\s/, "Rp");
+}
+
 /** Rp 248,6 jt (id) / IDR 248.6M (en). */
 export function formatCompactIDR(amount: number, locale: AppLocale) {
   return new Intl.NumberFormat(INTL_LOCALE[locale], {
@@ -43,4 +48,26 @@ export function formatSigned(value: number, locale: AppLocale, digits = 1) {
     maximumFractionDigits: digits,
   }).format(Math.abs(value));
   return `${value < 0 ? "−" : "+"}${abs}`;
+}
+
+/**
+ * Waktu sinkron terakhir dalam format Inggris tetap, mis. "Tue, Oct 6 2026, 9:12" (WIB).
+ * Zona waktu dikunci supaya server dan klien menghasilkan teks yang sama.
+ */
+export function formatLastUpdated(date: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZone: "Asia/Jakarta",
+    })
+      .formatToParts(date)
+      .map((p) => [p.type, p.value]),
+  );
+  return `${parts.weekday}, ${parts.month} ${parts.day} ${parts.year}, ${Number(parts.hour)}:${parts.minute}`;
 }

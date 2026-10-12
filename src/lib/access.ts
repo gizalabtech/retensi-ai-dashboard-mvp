@@ -32,7 +32,6 @@ export const RULES = {
   "ai.generate": { roles: CAMPAIGN_ROLES, minPlan: "pro" },
   "ai.persona": { roles: CAMPAIGN_ROLES, minPlan: "pro" },
   "nextBestAction.view": { roles: ALL, minPlan: "pro" },
-  "journeys.view": { roles: ALL, minPlan: "pro" },
   "roi.view": { roles: ALL, minPlan: "pro" },
   "dualLayerReport.view": { roles: ALL, minPlan: "pro" },
   "customBi.view": { roles: ALL, minPlan: "enterprise" },

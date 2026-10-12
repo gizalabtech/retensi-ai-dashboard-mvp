@@ -1,9 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { IconFlask } from "@tabler/icons-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,15 +26,19 @@ export function DemoMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" aria-label={t("title")}>
-          <IconFlask />
-          <span className="hidden md:inline">{t("label")}</span>
+        <button
+          type="button"
+          aria-label={t("title")}
+          className="flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {t("label")}
           {isDemoOverride && (
-            <Badge variant="secondary" className="hidden lg:inline-flex">
-              {t("active")}
-            </Badge>
+            <>
+              <span aria-hidden className="size-1.5 rounded-full bg-brand" />
+              <span className="sr-only">{t("active")}</span>
+            </>
           )}
-        </Button>
+        </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <DropdownMenuLabel>{t("role")}</DropdownMenuLabel>

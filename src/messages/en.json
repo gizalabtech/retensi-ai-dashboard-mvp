@@ -9,7 +9,8 @@
     "segments": "Segments",
     "customers": "Customers",
     "campaigns": "Campaigns",
-    "journeys": "Journeys",
+    "journeys": "Customer Journey",
+    "journeys2": "Customer Journey 2",
     "reports": "Reports",
     "help": "Help",
     "settings": "Settings",
@@ -18,7 +19,9 @@
     "settingsMembers": "Members & roles",
     "settingsPlan": "Plan & usage",
     "settingsPreferences": "Preferences",
-    "toggleSidebar": "Toggle sidebar"
+    "toggleSidebar": "Toggle sidebar",
+    "helpCenter": "Help Center",
+    "documentation": "Documentation"
   },
   "Pages": {
     "overview": {
@@ -38,8 +41,8 @@
       "description": "Create, run, and monitor retention campaigns."
     },
     "journeys": {
-      "title": "Journeys",
-      "description": "Autonomous flows that move customers between phases automatically."
+      "title": "Customer Journey",
+      "description": "Pick a segment, review its AI strategy and personas, then publish a campaign."
     },
     "reports": {
       "title": "Reports",
@@ -123,8 +126,110 @@
     "requestUpgrade": "Ask Owner to upgrade"
   },
   "Journeys": {
-    "soonTitle": "Journey builder coming soon",
-    "soonBody": "Autonomous Journey will move customers between segments with the right message at each phase."
+    "title": "Customer Journey",
+    "description": "Pick a segment, review its AI strategy and personas, then publish a campaign.",
+    "railTitle": "9 RFM segments",
+    "segmentOf": "Segment {index} of {total}",
+    "activeGroup": "Active group",
+    "churnGroup": "Churn group",
+    "statCustomers": "Customers",
+    "statShare": "Share of database",
+    "statAvgTrx": "Average trx",
+    "statSales": "Sales contribution",
+    "strategyTitle": "Strategy campaign",
+    "goalLabel": "Goal · {goal}",
+    "goal": {
+      "upselling": "Upselling",
+      "crossSell": "Cross-sell",
+      "repeatOrder": "Repeat Order",
+      "csat": "CSAT / Survey",
+      "winback": "Winback"
+    },
+    "personasTitle": "AI personas",
+    "personaShare": "{share}% · {count} customers",
+    "messageTitle": "Campaign message",
+    "recipients": "{count} recipients",
+    "aiEditable": "AI-generated, editable",
+    "templateEditable": "Template, editable",
+    "publishHint": "Publishing opens the campaign wizard pre-filled with this segment, goal, and message.",
+    "editMessage": "Edit message",
+    "doneEditing": "Done",
+    "publish": "Publish campaign",
+    "last90": "Last 90 days",
+    "best": "Best",
+    "personaPerfTitle": "Persona performance",
+    "campaignsCount": "{count, plural, one {# campaign} other {# campaigns}}",
+    "sentCount": "{count} sent",
+    "retentionSales": "Retention Sales",
+    "replyRate": "Reply rate",
+    "conversion": "Conversion",
+    "insightSplit": "{reply} replies more, but {convert} converts better.",
+    "insightSame": "{name} leads on both reply rate and conversion.",
+    "strategyResultsTitle": "Strategy results",
+    "conversionValue": "{value}% conversion",
+    "conversionNote": "Conversion = recipients who bought within 7 days of delivery ÷ delivered.",
+    "historyTitle": "Campaign history",
+    "viewAllCampaigns": "View all in Campaigns",
+    "lastSent": "Last sent",
+    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+    "campaigns90": "Campaigns (90 days)",
+    "retentionSales90": "Retention Sales (90 days)",
+    "avgConversion": "Avg conversion",
+    "colCampaign": "Campaign",
+    "colGoal": "Goal",
+    "colPersona": "Persona",
+    "colSent": "Sent",
+    "colReplied": "Replied",
+    "running": "Running",
+    "strategyNote": "Strategy mapped by AI from the purchase behavior of all {count} customers in this segment.",
+    "personasNote": "Personas mapped by AI from the purchase behavior of all {count} customers in this segment.",
+    "formatToolbar": "Text formatting",
+    "formatPlaceholder": "text",
+    "format": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "strike": "Strikethrough",
+      "mono": "Monospace",
+      "list": "List",
+      "quote": "Quote"
+    },
+    "insertVariable": "Insert variable",
+    "guideTitle": "WhatsApp formatting & customer variables",
+    "guideFormatting": "Formatting",
+    "guideVariables": "Customer variables",
+    "guideExample": "e.g. {value}",
+    "guideVariablesHint": "Variables are filled in automatically for each customer when the message is sent.",
+    "variable": {
+      "name": "Customer's name",
+      "product": "Product from their last purchase",
+      "last_purchase_date": "Date of their last purchase",
+      "store": "Your business name"
+    },
+    "statActiveCampaigns": "Active campaigns"
+  },
+  "Journeys2": {
+    "description": "Pick a segment to open its AI strategy, personas, campaign message, and results.",
+    "tabsLabel": "Segment detail",
+    "tabStrategy": "Strategy",
+    "tabResults": "Results",
+    "segmentCol": "Segment",
+    "viewLabel": "View",
+    "viewList": "List view",
+    "viewGrid": "Grid view",
+    "sortBy": "Sort by",
+    "sortByColumn": "Sort by {column}",
+    "detail": "Detail",
+    "detailFor": "View details for {segment}",
+    "actionsCol": "Actions",
+    "shareSub": "{value} of database",
+    "salesSub": "{value} of sales",
+    "summaryLabel": "Summary of all segments",
+    "summaryCustomers": "Total customers",
+    "summaryCustomersHint": "Across {count} RFM segments",
+    "summarySales": "Total sales",
+    "summarySalesHint": "Retention Sales · last 30 days",
+    "summaryCampaigns": "Active campaigns",
+    "summaryCampaignsHint": "{count, plural, one {Running in # segment} other {Running across # segments}}"
   },
   "Overview": {
     "periodLabel": "Period",
@@ -144,66 +249,47 @@
     "nbaWinback": "{count} {segment} customers — run a winback campaign",
     "nbaCsat": "{count} {segment} customers — send a satisfaction survey",
     "nbaRepeatOrder": "{count} {segment} customers — push a 2nd purchase with a voucher",
-    "quotaTitle": "Plan quota",
-    "quotaContacts": "CDP contacts",
-    "quotaAi": "AI messages / month",
-    "quotaOf": "{used} of {limit}",
-    "quotaUnlimited": "{used} · no limit",
-    "quotaNear": "Almost full",
     "up": "up",
     "down": "down"
   },
   "OverviewV2": {
     "title": "Overview",
-    "description": "Your business retention summary on one screen.",
-    "synced": "Data updated {minutes} min ago",
     "periodLabel": "Time range",
     "periodToday": "Today",
     "period7d": "7 days",
     "period30d": "30 days",
-    "periodCustom": "Custom",
+    "periodCustom": "Custom Date",
     "dateFrom": "From",
     "dateTo": "To",
     "rangeCaption": "{range} · compared with {previous}",
-    "totalDatabase": "Total Database",
+    "totalDatabase": "Total Customers",
     "activeCustomer": "Active Customer",
     "churnCustomer": "Churn Customer",
-    "clv": "Customer Lifetime Value (CLV)",
+    "clv": "Customer Lifetime Value",
     "potentialRetentionSales": "Potential Retention Sales",
     "retentionSales": "Retention Sales",
     "churnRisk": "Churn Risk",
     "retentionRate": "Retention Rate",
-    "totalCampaign": "Total Campaign",
+    "totalCampaign": "Campaign Sent",
     "campaignSuccessRate": "Campaign Success Rate",
     "repeatOrderRate": "Repeat Order Rate",
     "avgRepeatOrderPeriod": "Avg Repeat Order Period",
-    "groupDatabase": "Customer database",
-    "groupMoney": "Money & retention",
     "groupPlan": "Campaign sales, recommended actions, and plan quota",
     "campaignSalesTitle": "Retention Sales from campaigns",
     "campaignSalesDescription": "Sales from existing customers that came from campaigns",
     "campaignSalesShare": "Share of total Retention Sales",
     "campaignsSucceeded": "{count} of {total} campaigns",
     "campaignSuccessRateHint": "Campaigns that reached their Retention Sales target",
-    "nbaTitle": "Recommended actions",
+    "nbaTitle": "Actions",
     "nbaDescription": "AI suggestions for your next step",
     "nbaValue": "Segment value {amount}",
-    "nbaCreate": "Create campaign",
-    "nbaWinback": "{count} {segment} customers — run a winback campaign",
-    "nbaRepeatOrder": "{count} {segment} customers — push a 2nd purchase with a voucher",
-    "nbaCsat": "{count} {segment} customers — send a satisfaction survey",
-    "groupCampaign": "Campaign & repeat order",
-    "customersUnit": "customers",
-    "shareOfDatabase": "{percent} of database",
-    "clvSub": "average per customer",
-    "daysUnit": "days",
+    "nbaCreate": "Create Campaign",
+    "groupCampaign": "Campaigns and Sales",
+    "customersUnit": "customer",
     "potentialRetentionSalesHint": "Estimated total revenue reachable through retention",
-    "retentionSalesHint": "Revenue already earned from existing customers",
+    "retentionSalesHint": "All sales from existing customers, with or without a campaign.",
     "churnRiskHint": "Value lost if at-risk customers are left alone",
-    "segmentsTitle": "9 RFM Customer Segmentation",
-    "segmentsDescription": "Customers, average transaction, and sales contribution per cluster",
-    "riskZone": "Risk zone",
-    "custUnit": "cust",
+    "segmentsTitle": "Customer Segmentation",
     "avgTrx": "Average trx",
     "salesContribution": "Sales contribution",
     "segment": {
@@ -216,7 +302,61 @@
       "aboutToSleep": "About to Sleep",
       "atRisk": "At Risk",
       "hibernating": "Hibernating"
-    }
+    },
+    "lastUpdated": "Last updated on {date}",
+    "groupCustomers": "Customers & Retention",
+    "clvHint": "Average lifetime value per customer",
+    "retentionRateHint": "Active Customer ÷ Total Database",
+    "shareOfDatabaseLabel": "Share of database:",
+    "daysValue": "{count} days",
+    "campaignSalesHint": "The part of Retention Sales that came from campaigns: purchases by existing customers within 7 days after a campaign message was delivered.",
+    "activeTitle": "Active Campaigns",
+    "activeViewAll": "View all",
+    "activeSent": "{sent} of {audience} sent",
+    "activeEmpty": "No campaigns are running yet.",
+    "activeGoal": {
+      "winback": "Winback",
+      "repeatOrder": "Repeat Order",
+      "crossSell": "Cross-sell",
+      "csat": "CSAT / Survey"
+    },
+    "activeResult": {
+      "retentionSales": "Retention Sales",
+      "responseRate": "Response rate"
+    },
+    "forYou": {
+      "title": "For you",
+      "cardsCount": "recommendations",
+      "previous": "Previous",
+      "next": "Next",
+      "cards": {
+        "connectBsp": {
+          "text": "Connect your WhatsApp BSP and send campaigns straight through Qiscus, Mekari Qontak, and more.",
+          "cta": "Choose a BSP"
+        },
+        "tryJourney": {
+          "text": "Pick a segment, review its AI strategy and personas, and publish a campaign from one screen.",
+          "cta": "Open Journey"
+        },
+        "setupLifecycle": {
+          "text": "Tell Retensi when your products run out, and we'll remind customers at the right moment.",
+          "cta": "Set up lifecycle"
+        },
+        "inviteTeam": {
+          "text": "Invite your marketing team so everyone can create and monitor campaigns together.",
+          "cta": "Invite members"
+        },
+        "learnSegments": {
+          "text": "Learn what each of the 9 RFM segments means and which strategy fits each one best.",
+          "cta": "Read the guide"
+        }
+      }
+    },
+    "nbaActionWinback": "Run a winback campaign",
+    "nbaActionRepeatOrder": "Push a 2nd purchase with a voucher",
+    "nbaActionCsat": "Send a satisfaction survey",
+    "nbaCustomers": "{count} customers",
+    "segmentShareHint": "Share of your total customer database"
   },
   "Segments": {
     "champions": {
@@ -255,5 +395,14 @@
       "name": "Hibernating / Lost",
       "strategy": "Long dormant; periodic reactivation"
     }
+  },
+  "SidebarPlan": {
+    "title": "{plan} Plan",
+    "contacts": "{used}/{limit} contacts",
+    "ai": "{used}/{limit} AI balance",
+    "contactsUnlimited": "{used} contacts · unlimited",
+    "aiUnlimited": "{used} AI balance · unlimited",
+    "near": "Almost full",
+    "upgrade": "Upgrade"
   }
 }

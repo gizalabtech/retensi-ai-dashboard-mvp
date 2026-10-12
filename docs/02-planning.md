@@ -1,6 +1,6 @@
 # Retensi AI Dashboard — Planning
 
-> Status: draft v0.8 · Tahap: visual-first (dummy data) · Referensi: [01-retensi-ai-overview.md](01-retensi-ai-overview.md)
+> Status: draft v0.9 · Tahap: visual-first (dummy data) · Referensi: [01-retensi-ai-overview.md](01-retensi-ai-overview.md)
 
 ---
 
@@ -64,9 +64,10 @@ Default shadcn pakai `text-sm` (14px) hampir di semua komponen. Kita naikin lewa
 | Token | Default | Kita | Dipakai untuk |
 |---|---|---|---|
 | `--text-sm` | 14px | **16px (1rem)** | Isi: body, input, select, button, item menu, sel tabel, item sidebar. |
-| `--text-xs` | 12px | **14px (0.875rem)** | Sekunder: header tabel, label field, caption, badge, deskripsi KPI. Teks chart minimal 13px. |
+| `--text-xs` | 12px | **14px (0.875rem)** | Sekunder: header tabel, label field, label kartu KPI, badge. Teks chart minimal 13px. |
+| `--text-2xs` (baru) | – | **12px (0.75rem)** | Ukuran terkecil, khusus caption dan label pendek (mis. "100.000 dari 100.000", "Hampir penuh", tombol kecil, caption kuota sidebar). |
 | Judul halaman | – | ~28–30px | Tetap lebih gede dari body. |
-| Angka KPI | – | ~32px | |
+| Angka KPI | – | 24px (judul seksi 20px) | Mengikuti desain Figma. |
 
 - Tinggi kontrol dan padding dinaikin dikit (mis. `h-9` → `h-10`) di Button, Input, Select supaya gak sesak dan lebih enak di-tap di tablet.
 - Root `html` tetap 16px, skala `rem` gak diubah.
@@ -159,16 +160,15 @@ Semua halaman selalu nampilin data **satu bisnis aktif** yang dipilih di workspa
 ### 5.1 Halaman Overview (prioritas pertama)
 Menjawab tiga pertanyaan owner bisnis: *berapa uang yang berhasil diselamatkan, berapa yang terancam hilang, dan apa yang harus dikerjain sekarang.* Isinya sengaja **minimal**: angka ringkas dan 9 segmen. Analisis dan detail ada di Reports dan Customer Journey.
 
-Layout ini sudah menjadi halaman utama di `/overview` (menggantikan Overview lama; rute `/overview-v2` dihapus). Dari atas ke bawah:
+Layout ini sudah menjadi halaman utama di `/overview` (menggantikan Overview lama; rute `/overview-v2` dihapus) dan mengikuti desain Figma (frame "Overview"). Tanpa judul halaman yang terlihat dan tanpa filter rentang waktu: angka selalu **30 hari terakhir** dibanding 30 hari sebelumnya (filter rentang pindah ke Reports). Dari atas ke bawah:
 
-1. **Filter rentang waktu:** Hari ini · 7 hari · 30 hari · Custom. Rentang aktif dan rentang pembanding selalu tampil. Tiap angka menunjukkan naik/turun dibanding rentang sebelumnya (naik hijau, turun merah).
-2. **Database customer:** Total Database, Active Customer, Churn Customer, CLV.
-3. **Uang & retensi:** Potential Retention Sales, Retention Sales, Churn Risk (nominal Rupiah lengkap), Retention Rate.
-4. **Campaign & repeat order:** Total Campaign, Campaign Success Rate, Repeat Order Rate, Avg Repeat Order Period.
-5. **9 RFM Customer Segmentation:** jumlah customer, persen dari database, Average trx, Sales contribution per segmen.
-6. **Tiga kartu bento di bagian bawah:** kiri, kartu tinggi **Rekomendasi aksi (Next best action)** berisi tiga rekomendasi teratas dengan tombol "Buat campaign" (🔒 Pro+); kanan atas **Retention Sales dari campaign** + porsinya dari total (semua paket); kanan bawah **Plan quota** (pemakaian kuota paket). Kedua sisi sama tinggi. Susunan mengikuti lebar area konten (container query), jadi di area sempit ketiganya menumpuk satu kolom (Retention Sales, Rekomendasi aksi, Plan quota).
+1. **Customers & Retention** (judul kiri, "Last updated on Tue, Oct 6 2026, 9:12" di kanan): 8 kartu dalam grid 4×2. Baris 1 database customer: Total Contacts (= Total Database), Active Customer, Churn Customer, Customer Lifetime Value. Baris 2 uang & retensi: Potential Retention Sales, Retention Sales, Churn Risk (nominal Rupiah lengkap), Retention Rate. Tiap kartu: ikon, label, angka, perubahan. Penjelasan metrik lewat ikon bantuan (?) dengan tooltip.
+2. **Customer Segmentation** (kiri) dan **Campaigns & Orders** (kolom kanan 300px) berdampingan. Segmentasi: grid 3×3, latar tipis sesuai kelompok warna, jumlah customer + badge persen dari database, perubahan, Average trx, Sales contribution. Campaigns & Orders: Campaign Sent, Campaign Success Rate ("48 dari 104 campaign"), Repeat Order Rate, Avg Repeat Order Period ("24 days").
+3. **Tiga kartu bento di bagian bawah:** kiri, kartu tinggi **Rekomendasi aksi (Next best action)** berisi tiga rekomendasi teratas dengan tombol "Buat campaign" (🔒 Pro+); kanan atas **Retention Sales dari campaign** + porsinya dari total (semua paket); kanan bawah **Active campaign**: jumlah campaign yang sedang berjalan + tiga teratas (nama, tujuan, progres terkirim, hasil sementara) dan link "Lihat semua" ke Campaigns (semua paket). Kedua sisi sama tinggi. Di area sempit ketiganya menumpuk satu kolom (Retention Sales dari campaign, Rekomendasi aksi, Active campaign).
 
-Dipindah dari Overview lama: Tren Retention Sales dan ROI ke Reports, daftar campaign aktif ke Customer Journey › Campaigns. Definisi: Active Customer = 6 segmen RFM atas, Churn Customer = 3 segmen bawah (About to Sleep, At Risk, Hibernating), Retention Rate = Active ÷ Total Database. Perubahan metrik churn diberi warna terbalik (naik = merah).
+**Kuota paket** (kontak CDP & pesan AI vs batas paket) tidak lagi di Overview; tampil di **kartu paket sidebar** (nama paket, bar kuota, peringatan "Almost full" bila ≥90%, tombol Upgrade). Saat sidebar diciutkan, kuota tampil sebagai dua cincin progres dengan tooltip.
+
+Dipindah dari Overview lama: Tren Retention Sales dan ROI ke Reports. Daftar campaign lengkap tetap di Customer Journey › Campaigns; Overview hanya ringkasan campaign yang sedang berjalan. Definisi: Active Customer = 6 segmen RFM atas, Churn Customer = 3 segmen bawah (About to Sleep, At Risk, Hibernating), Retention Rate = Active ÷ Total Database. Perubahan metrik churn diberi warna terbalik (naik = merah).
 
 ### 5.2 Customer Journey › Segments & Customers
 - Grid/matriks 9 cluster dengan definisi, strategi, ukuran, dan nilai Rupiah.
@@ -268,7 +268,7 @@ src/
 | **0. Fondasi** | Scaffold Next.js, shadcn (neutral, Tabler), i18n, tema, struktur folder | Proyek jalan, halaman kosong ber-shell. |
 | **1. Shell & Access** | Sidebar, topbar, workspace switcher, dummy multi-bisnis, role & plan switcher (demo), `LockedSection` | Navigasi lengkap + gating bisa didemoin. |
 | **1.5 Integrations** | Katalog, kartu status, form koneksi (mock), wizard Integration Setup, tombol bantuan, empty state onboarding | Alur "connect data" bisa didemoin. |
-| **2. Overview** ✅ | Semua widget di 5.1 dengan dummy data | Halaman utama selesai. |
+| **2. Overview** ✅ | Semua widget di 5.1 dengan dummy data, layout mengikuti desain Figma; shell (sidebar, topbar, panel kanan) ikut disesuaikan | Halaman utama selesai. Sisa: empty state onboarding (D10) dan warning sinkron gagal (D11), menunggu Integrations. |
 | **2.5 Auth & Profil** | Halaman login, registrasi, lupa password (publik), profil user (`/settings/profile`). UI-only | Alur masuk bisa didemoin. |
 | **3. Customer Journey: Segments & Customers** | Modul `customer-journey` bertab, peta 9 cluster + detail, list & detail customer (`customer_id`, nama di-masking). Rute lama `/segments`, `/customers` dipindah/redirect | |
 | **3.5 Product Lifecycle** | Katalog siklus (`/settings/product-lifecycle`), panel siklus di detail customer, filter jatuh tempo, rekomendasi lifecycle | Dummy data sampai level SKU. |
@@ -297,6 +297,9 @@ src/
 - **Product Lifecycle (v0.3):** katalog siklus per bisnis jadi dasar rekomendasi campaign, dimensinya terpisah dari RFM (5.5). Tabel Optik cuma contoh.
 - **Tanpa campaign spending cost (v0.5):** gak ada estimasi/pencatatan biaya kirim per campaign. Success metrics campaign dihitung dari Retention Sales yang berasal dari campaign. ROI (Pro+) dibandingkan ke biaya platform (harga paket) saja.
 - **ROI & non-sales goals (v0.6):** Overview cuma angka penjualan; ROI pindah ke Reports (Pro+). Success metrics non-sales goals (CSAT, Service Appointment, Delightful) dipisah dari sales goals. Rincian di 03 bagian I.
+- **Overview mengikuti desain Figma (v0.9):** filter rentang waktu pindah ke Reports (Overview tetap 30 hari terakhir). Penanda "Zona risiko" di segmen churn dihapus. Kartu Plan quota diganti **Active campaign**; kuota paket pindah ke kartu paket sidebar (data per bisnis + peringatan "Almost full"). Label mengikuti desain: Total Contacts, Campaign Sent, "N days", "Last updated on …" (Inggris).
+- **Ukuran teks minimum (v0.9):** 12px (`text-2xs`) khusus caption dan label pendek; isi tetap 16px, sekunder 14px.
+- **Shell (v0.9):** sidebar & topbar mengikuti desain Figma. Panel kanan berbingkai membulat dengan jarak 4px; yang di-scroll hanya isi panel. Sidebar bisa diciutkan ke mode ikon 72px. Tombol ganti bahasa dan badge paket di topbar dihapus (paket tampil di kartu sidebar).
 - **Overview V2 jadi halaman utama (v0.8):** layout baru menggantikan Overview lama di `/overview`, `/overview-v2` dihapus. Komponen Overview lama yang sudah tidak dipakai menunggu dibersihkan (yang masih dipakai V2: `Delta`, `QuotaCard`).
 - **Sinkronisasi dokumen (v0.8):** batas status "Waktunya beli lagi" = 7 hari sebelum due date (ikut PRD). Daftar pertanyaan terbuka disamakan dengan 03. Autonomous Journey (H1) tetap tab placeholder P0 di 03, tapi belum tercantum di PRD (perlu ditambahkan di PRD).
 - **Overview (v0.7):** Active/Churn Customer ikut segmen RFM, Retention Rate = Active ÷ Total Database, warna perubahan metrik churn dibalik, dan Next best action tampil lagi di Overview (Pro+).

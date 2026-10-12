@@ -11,11 +11,13 @@ interface DeltaProps {
   unit: "%" | "pts";
   /** false untuk metrik yang baiknya turun (mis. Churn Rate). */
   upIsGood?: boolean;
+  /** false: tanpa ikon panah (desain Overview); arah tetap terbaca dari tanda +/− dan teks pembaca layar. */
+  icon?: boolean;
   className?: string;
 }
 
 /** Perubahan vs periode sebelumnya. Arah ditandai ikon + teks, bukan warna saja. */
-export function Delta({ value, unit, upIsGood = true, className }: DeltaProps) {
+export function Delta({ value, unit, upIsGood = true, icon = true, className }: DeltaProps) {
   const locale = useLocale() as "id" | "en";
   const t = useTranslations("Overview");
   const up = value >= 0;
@@ -25,15 +27,16 @@ export function Delta({ value, unit, upIsGood = true, className }: DeltaProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-0.5 text-sm font-medium",
+        "flex w-fit items-center gap-0.5 text-sm font-medium",
         good ? "text-good" : "text-bad",
         className,
       )}
     >
-      <Icon className="size-4" aria-hidden />
+      {icon && <Icon className="size-4" aria-hidden />}
       <span className="sr-only">{up ? t("up") : t("down")} </span>
       {formatSigned(value, locale)}
-      {unit === "%" ? "%" : ` ${t("pointsAbbr")}`}
+      {/* Selisih rasio (poin persentase) ditulis "%" mengikuti desain; satuan aslinya tetap dibacakan. */}
+      %{unit === "pts" && <span className="sr-only"> {t("pointsAbbr")}</span>}
     </span>
   );
 }

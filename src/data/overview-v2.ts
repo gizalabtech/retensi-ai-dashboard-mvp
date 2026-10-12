@@ -2,7 +2,7 @@
 // Terpisah dari `overview.ts` supaya Overview lama tidak tersentuh.
 
 import type { Usage } from "@/data/plans";
-import { daysBetween, type DateRange } from "@/lib/date-range";
+import { daysBetween, DUMMY_TODAY, type DateRange } from "@/lib/date-range";
 
 export type SegmentIdV2 =
   | "champion"
@@ -35,6 +35,8 @@ export interface SegmentStatV2 {
   avgTrx: number;
   /** Kontribusi ke total sales (%). Seluruh segmen berjumlah 100. */
   salesContribution: number;
+  /** Jumlah campaign yang sedang berjalan untuk segmen ini. Totalnya sama dengan Active Campaigns di Overview. */
+  activeCampaigns: number;
 }
 
 export type RecommendationKindV2 = "winback" | "repeatOrder" | "csat";
@@ -49,8 +51,8 @@ export interface RecommendationV2 {
 }
 
 export interface OverviewV2Data {
-  /** Menit sejak sinkron terakhir. */
-  syncedMinutesAgo: number;
+  /** Waktu sinkron terakhir (ISO 8601). */
+  syncedAt: string;
   // Kondisi database pada akhir rentang (snapshot).
   totalDatabase: Metric;
   activeCustomer: Metric;
@@ -80,10 +82,35 @@ export interface OverviewV2Data {
   /** Persen dari total Retention Sales yang berasal dari campaign. */
   campaignShare: number;
   /** Pemakaian kuota paket. `contacts` = jumlah customer di database. */
-  usage: Usage;
+  /** Campaign yang sedang berjalan (status `running`). */
+  activeCampaigns: ActiveCampaigns;
   segments: SegmentStatV2[];
   /** Rekomendasi aksi (Next best action), berdasarkan kondisi segmen saat ini. */
   recommendations: RecommendationV2[];
+}
+
+export type ActiveCampaignGoal = "winback" | "repeatOrder" | "crossSell" | "csat";
+
+/** Hasil sementara: tujuan sales diukur dari Retention Sales, non-sales dari metriknya sendiri. */
+export type ActiveCampaignResult =
+  | { kind: "retentionSales"; value: number }
+  | { kind: "responseRate"; value: number };
+
+export interface ActiveCampaign {
+  id: string;
+  name: string;
+  goal: ActiveCampaignGoal;
+  /** Jumlah pesan terkirim sejauh ini. */
+  sent: number;
+  /** Ukuran audiens (target pesan). */
+  audience: number;
+  result: ActiveCampaignResult;
+}
+
+export interface ActiveCampaigns {
+  /** Jumlah semua campaign yang sedang berjalan (daftar `items` hanya yang teratas). */
+  total: number;
+  items: ActiveCampaign[];
 }
 
 export interface OverviewV2Repository {
@@ -100,16 +127,17 @@ const SEGMENT_BASE: Array<{
   customers: number;
   avgTrx: number;
   salesContribution: number;
+  activeCampaigns: number;
 }> = [
-  { id: "champion", customers: 10_000, avgTrx: 2_744_000, salesContribution: 28 },
-  { id: "loyal", customers: 14_000, avgTrx: 1_540_000, salesContribution: 22 },
-  { id: "potentialLoyalist", customers: 11_000, avgTrx: 980_000, salesContribution: 11 },
-  { id: "newCustomer", customers: 15_000, avgTrx: 457_000, salesContribution: 7 },
-  { id: "promising", customers: 10_000, avgTrx: 490_000, salesContribution: 5 },
-  { id: "needAttention", customers: 10_000, avgTrx: 882_000, salesContribution: 9 },
-  { id: "aboutToSleep", customers: 9_000, avgTrx: 762_000, salesContribution: 7 },
-  { id: "atRisk", customers: 10_000, avgTrx: 686_000, salesContribution: 7 },
-  { id: "hibernating", customers: 11_000, avgTrx: 356_000, salesContribution: 4 },
+  { id: "champion", customers: 10_000, avgTrx: 2_744_000, salesContribution: 28, activeCampaigns: 1 },
+  { id: "loyal", customers: 14_000, avgTrx: 1_540_000, salesContribution: 22, activeCampaigns: 1 },
+  { id: "potentialLoyalist", customers: 11_000, avgTrx: 980_000, salesContribution: 11, activeCampaigns: 1 },
+  { id: "newCustomer", customers: 15_000, avgTrx: 457_000, salesContribution: 7, activeCampaigns: 0 },
+  { id: "promising", customers: 10_000, avgTrx: 490_000, salesContribution: 5, activeCampaigns: 0 },
+  { id: "needAttention", customers: 10_000, avgTrx: 882_000, salesContribution: 9, activeCampaigns: 1 },
+  { id: "aboutToSleep", customers: 9_000, avgTrx: 762_000, salesContribution: 7, activeCampaigns: 0 },
+  { id: "atRisk", customers: 10_000, avgTrx: 686_000, salesContribution: 7, activeCampaigns: 1 },
+  { id: "hibernating", customers: 11_000, avgTrx: 356_000, salesContribution: 4, activeCampaigns: 0 },
 ];
 
 const ACTIVE_COUNT = 6;
@@ -175,6 +203,52 @@ function recommendationsFor(segments: SegmentStatV2[]): RecommendationV2[] {
   ];
 }
 
+/** Tiga campaign berjalan teratas (dummy), audiens diskalakan sesuai ukuran bisnis. */
+function activeCampaignsFor(scale: number, total: number): ActiveCampaigns {
+  const n = (v: number) => Math.max(1, Math.round(v * scale));
+  return {
+    total,
+    items: [
+      {
+        id: "c_winback_oct",
+        name: "Winback At Risk Oktober",
+        goal: "winback",
+        sent: n(1_840),
+        audience: n(2_000),
+        result: { kind: "retentionSales", value: roundThousand(48_600_000 * scale) },
+      },
+      {
+        id: "c_repeat_softlens",
+        name: "Repeat order softlens harian",
+        goal: "repeatOrder",
+        sent: n(3_200),
+        audience: n(3_200),
+        result: { kind: "retentionSales", value: roundThousand(72_150_000 * scale) },
+      },
+      {
+        id: "c_csat_attention",
+        name: "Survei kepuasan Need Attention",
+        goal: "csat",
+        sent: n(2_100),
+        audience: n(3_500),
+        result: { kind: "retentionSales", value: roundThousand(31_325_000 * scale) },
+      },
+    ],
+  };
+}
+
+/**
+ * Pemakaian kuota paket per bisnis (ditampilkan di kartu paket sidebar).
+ * Kontak CDP terpakai = Total Database (jumlah customer saat ini).
+ */
+export const usageRepository = {
+  get(businessId: string): Usage {
+    const scale = SCALE[businessId] ?? 1;
+    const contacts = SEGMENT_BASE.reduce((sum, s) => sum + Math.round(s.customers * scale), 0);
+    return { contacts, aiMessages: AI_MESSAGES_USED[businessId] ?? 0 };
+  },
+};
+
 export const overviewV2Repository: OverviewV2Repository = {
   get(businessId, range) {
     const scale = SCALE[businessId] ?? 1;
@@ -199,6 +273,7 @@ export const overviewV2Repository: OverviewV2Repository = {
       share: (counts[i] / totalDatabase) * 100,
       avgTrx: s.avgTrx,
       salesContribution: s.salesContribution,
+      activeCampaigns: s.activeCampaigns,
     }));
 
     const retentionSales = roundThousand(2_355_000_000 * periodScale);
@@ -212,7 +287,7 @@ export const overviewV2Repository: OverviewV2Repository = {
     const campaignsSucceeded = Math.min(totalCampaign, Math.round((totalCampaign * rawSuccess) / 100));
 
     return {
-      syncedMinutesAgo: 12,
+      syncedAt: `${DUMMY_TODAY}T09:12:00+07:00`,
       totalDatabase: { value: totalDatabase, delta: d("totalDatabase", 0.2, 1.8) },
       activeCustomer: { value: activeCustomer, delta: d("activeCustomer", 0.3, 2.6) },
       churnCustomer: { value: totalDatabase - activeCustomer, delta: d("churnCustomer", 0.4, 3.4) },
@@ -247,7 +322,7 @@ export const overviewV2Repository: OverviewV2Repository = {
         delta: d("repeatOrderRate", 0.3, 3.1),
       },
       avgRepeatOrderPeriod: {
-        value: 235,
+        value: 24,
         delta: d("avgRepeatOrderPeriod", 0.5, 5.5),
       },
       campaignRetentionSales: {
@@ -255,7 +330,11 @@ export const overviewV2Repository: OverviewV2Repository = {
         delta: d("campaignRetentionSales", 2.0, 14.0),
       },
       campaignShare: CAMPAIGN_SHARE,
-      usage: { contacts: totalDatabase, aiMessages: AI_MESSAGES_USED[businessId] ?? 0 },
+      // Total mengikuti jumlah per segmen (kolom Active campaigns di Customer Journey).
+      activeCampaigns: activeCampaignsFor(
+        scale,
+        segments.reduce((sum, seg) => sum + seg.activeCampaigns, 0),
+      ),
       segments,
       recommendations: recommendationsFor(segments),
     };

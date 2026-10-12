@@ -15,7 +15,7 @@ import { useWorkspace, useWorkspaceStore } from "@/store/workspace";
 
 function Monogram({ name }: { name: string }) {
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-sm font-semibold">
+    <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-2xs font-medium">
       {name.slice(0, 1)}
     </span>
   );
@@ -30,10 +30,14 @@ export function WorkspaceSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" aria-label={t("switch")} className="max-w-64 justify-start">
+        <Button
+          variant="outline"
+          aria-label={t("switch")}
+          className="h-10 max-w-64 justify-start gap-2 rounded-lg px-3 shadow-xs"
+        >
           <Monogram name={business.name} />
-          <span className="truncate font-medium">{business.name}</span>
-          <IconSelector className="ml-auto text-muted-foreground" />
+          <span className="truncate text-xs font-medium">{business.name}</span>
+          <IconSelector className="ml-auto size-4 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-80">

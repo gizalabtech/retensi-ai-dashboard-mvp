@@ -10,6 +10,9 @@
   --text-xs--line-height: 1.25rem;
   --text-sm: 1rem;
   --text-sm--line-height: 1.5rem;
+  /* Ukuran terkecil (12px): khusus caption dan label pendek. */
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1rem;
 }
 
 @theme inline {
@@ -20,6 +23,12 @@
   --font-heading: var(--font-sans);
   --color-good: var(--good);
   --color-bad: var(--bad);
+  --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-tertiary-subtle: var(--brand-tertiary-subtle);
+  --color-brand-wash: var(--brand-wash);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -82,6 +91,14 @@
   --chart-3: #1baf7a;
   --good: #006300;
   --bad: #d03b3b;
+  /* Warna brand Retensi (logo, tombol Upgrade, bar kuota di sidebar). */
+  --brand: #016560;
+  --brand-light: #277c78;
+  --brand-dark: #015b56;
+  --brand-foreground: #fefefe;
+  /* Pill porsi segmen (hijau/biru) dan gradien atas Overview. */
+  --brand-tertiary-subtle: #f4ffbd;
+  --brand-wash: #c7eae7;
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
@@ -119,6 +136,12 @@
   --chart-3: #199e70;
   --good: #0ca30c;
   --bad: #e66767;
+  --brand: #1f8a84;
+  --brand-light: #2e9c96;
+  --brand-dark: #016560;
+  --brand-foreground: #fefefe;
+  --brand-tertiary-subtle: rgb(190 242 100 / 0.16);
+  --brand-wash: rgb(31 138 132 / 0.28);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.205 0 0);
@@ -129,6 +152,35 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/*
+ * Border gradien brand (kartu Recommended actions): gradien konik searah jarum jam dari abu-abu
+ * border ke hijau brand, dengan sambungan di tepi kanan sedikit di bawah tengah (sesuai Figma).
+ */
+@property --brand-glow-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 105deg;
+}
+
+@utility border-brand-glow {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--brand-glow-angle), var(--border), var(--brand)) border-box;
+  /* Gradien berputar pelan mengelilingi kartu; diam bila user memilih kurangi animasi. */
+  animation: brand-glow-spin 6s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes brand-glow-spin {
+  to {
+    --brand-glow-angle: 465deg;
+  }
 }
 
 @layer base {

@@ -1,6 +1,7 @@
 # Retensi AI Dashboard — Feature Map, Sitemap & User Flow
 
-> Status: draft v0.8 · Melengkapi [02-planning.md](02-planning.md) · Dasar untuk [04-prd.md](04-prd.md).
+> Status: draft v0.9 · Melengkapi [02-planning.md](02-planning.md) · Dasar untuk [04-prd.md](04-prd.md).
+> Perubahan v0.9: Overview mengikuti desain Figma. Filter rentang waktu (D9) pindah ke Reports, kuota paket (D7) pindah ke kartu paket sidebar, fitur baru **D12 Active campaign** di Overview, penanda "Zona risiko" dihapus.
 > Perubahan v0.8: Overview V2 jadi halaman utama di `/overview` (`/overview-v2` dihapus). Batas status "Waktunya beli lagi" = 7 hari sebelum due date. Pertanyaan terbuka ditambah (13–16).
 > Perubahan v0.7: Active/Churn Customer ikut RFM, Retention Rate = Active ÷ Total Database, warna perubahan metrik churn dibalik, Next best action kembali ke Overview.
 > Perubahan v0.6: **ROI dipisah**: Overview cuma nampilin angka penjualan (Retention Sales dari campaign), ROI/return atas biaya platform pindah ke Reports (Pro+). Success metrics sales goals dan non-sales goals **dipisah** (usulan di bagian I).
@@ -66,27 +67,28 @@
 
 #### D. Overview
 
-Layout Overview ini sudah jadi halaman utama di `/overview` (menggantikan Overview lama). Isinya sengaja minimal: angka ringkas dan 9 segmen. Analisis dan detail ada di Reports dan Customer Journey.
+Layout Overview ini sudah jadi halaman utama di `/overview` (menggantikan Overview lama) dan mengikuti desain Figma. Isinya sengaja minimal: angka ringkas, 9 segmen, dan ringkasan campaign. Analisis dan detail ada di Reports dan Customer Journey. Overview selalu menampilkan **30 hari terakhir** dibanding 30 hari sebelumnya; filter rentang ada di Reports.
 
 | ID | Fitur | Deskripsi | Starter | Pro | Enterprise | Prioritas |
 |---|---|---|:-:|:-:|:-:|:-:|
-| D1 | KPI: Database customer | Total Database, Active Customer, Churn Customer, CLV. Active dan Churn menampilkan persen dari database + bar proporsi. **Definisi ikut segmen RFM:** Active Customer = 6 segmen atas (Champion sampai Need Attention); Churn Customer = 3 segmen bawah (About to Sleep, At Risk, Hibernating). | ✅ | ✅ | ✅ | P0 |
-| D2 | KPI: Uang & retensi | Potential Retention Sales, Retention Sales, Churn Risk (nominal Rupiah **lengkap**, tanpa singkatan), Retention Rate (= Active Customer ÷ Total Database). | ✅ | ✅ | ✅ | P0 |
-| D3 | KPI: Campaign & repeat order | Total Campaign, **Campaign Success Rate** (dengan keterangan "48 dari 104 campaign"), Repeat Order Rate, Avg Repeat Order Period. Success Rate = % campaign sales yang mencapai target Retention Sales-nya (lihat bagian I). | ✅ | ✅ | ✅ | P0 |
-| D4 | 9 RFM Customer Segmentation | Grid 9 kartu: jumlah customer, persen dari database, perubahan vs rentang sebelumnya, Average trx, Sales contribution. Tiga segmen berisiko (About to Sleep, At Risk, Hibernating) diberi penanda. Nama segmen: Champion, Loyal Customer, Potential Loyalist, New Customer, Promising, Need Attention, About to Sleep, At Risk, Hibernating. | ✅ | ✅ | ✅ | P0 |
+| D1 | KPI: Database customer | Total Contacts (= Total Database), Active Customer, Churn Customer, Customer Lifetime Value. Satu grid "Customers & Retention" bersama D2. **Definisi ikut segmen RFM:** Active Customer = 6 segmen atas (Champion sampai Need Attention); Churn Customer = 3 segmen bawah (About to Sleep, At Risk, Hibernating). | ✅ | ✅ | ✅ | P0 |
+| D2 | KPI: Uang & retensi | Potential Retention Sales, Retention Sales, Churn Risk (nominal Rupiah **lengkap**, tanpa singkatan), Retention Rate (= Active Customer ÷ Total Database). Penjelasan metrik lewat ikon bantuan (?) dengan tooltip. | ✅ | ✅ | ✅ | P0 |
+| D3 | KPI: Campaign & repeat order | Kolom "Campaigns & Orders" di samping 9 segmen: Campaign Sent, **Campaign Success Rate** (dengan keterangan "48 dari 104 campaign"), Repeat Order Rate, Avg Repeat Order Period ("24 days"). Success Rate = % campaign sales yang mencapai target Retention Sales-nya (lihat bagian I). | ✅ | ✅ | ✅ | P0 |
+| D4 | 9 RFM Customer Segmentation | Grid 9 kartu berlatar tipis sesuai kelompok warna: jumlah customer + badge persen dari database, perubahan vs rentang sebelumnya, Average trx, Sales contribution. (Penanda "Zona risiko" dihapus v0.9; tiga segmen berisiko tetap dibedakan lewat warna merah dan arah warna perubahan yang dibalik.) Nama segmen: Champion, Loyal Customer, Potential Loyalist, New Customer, Promising, Need Attention, About to Sleep, At Risk, Hibernating. | ✅ | ✅ | ✅ | P0 |
 | D5 | Rekomendasi aksi (Next best action) | Tiga rekomendasi teratas di bawah 9 segmen, mis. "10.000 customer At Risk — jalankan campaign winback", dengan jumlah customer dan nilai segmen (jumlah customer × Average trx; angka fakta, bukan prediksi hasil), plus tombol "Buat campaign". Berbasis AI, jadi locked di Starter. | | ✅ | ✅ | P0 |
 | D6 | Perubahan vs rentang sebelumnya | Tiap kartu KPI dan kartu segmen menampilkan naik/turun dibanding rentang sebelumnya dengan panjang sama. **Naik hijau, turun merah, kecuali metrik churn (dibalik): Churn Customer, Churn Risk, dan jumlah customer di segmen berisiko (About to Sleep, At Risk, Hibernating): naik merah, turun hijau.** Arah juga ditandai ikon dan teks, bukan warna saja. Persen untuk jumlah/uang, poin persentase untuk rasio. | ✅ | ✅ | ✅ | P0 |
-| D7 | Kuota paket | Pemakaian kontak CDP dan pesan AI vs batas paket (kartu "Plan quota"). | ✅ | ✅ | ✅ | P0 |
+| D7 | Kuota paket | **Dipindah ke kartu paket di sidebar** (v0.9): nama paket, pemakaian kontak CDP dan pesan AI vs batas paket, peringatan "Almost full" (ikon + teks, bar merah) bila ≥90%, tombol Upgrade. Sidebar diciutkan: dua cincin progres dengan tooltip. Kontak terpakai = Total Database. | ✅ | ✅ | ✅ | P0 |
 | D8 | Retention Sales dari campaign | Retention Sales yang berasal dari campaign + porsinya dari total Retention Sales. Angka penjualan saja, tanpa biaya dan tanpa ROI (ROI ada di Reports, I3). | ✅ | ✅ | ✅ | P0 |
-| D9 | Filter rentang waktu | **Hari ini · 7 hari · 30 hari · Custom** (pilih tanggal dari–sampai). Keterangan rentang aktif dan rentang pembanding selalu tampil di atas kartu. Tersimpan di URL. | ✅ | ✅ | ✅ | P0 |
+| D9 | Filter rentang waktu | **Dipindah ke Reports** (v0.9). **Hari ini · 7 hari · 30 hari · Custom** (pilih tanggal dari–sampai). Keterangan rentang aktif dan rentang pembanding selalu tampil. Tersimpan di URL. Overview memakai 30 hari terakhir tanpa filter. | ✅ | ✅ | ✅ | P0 |
 | D10 | Onboarding checklist / empty state | Hubungkan sumber data → hubungkan BSP → sinkron pertama. | ✅ | ✅ | ✅ | P0 |
-| D11 | Badge kesegaran data | "Data diperbarui X menit lalu", plus warning kalau sinkron error. | ✅ | ✅ | ✅ | P0 |
+| D11 | Badge kesegaran data | "Last updated on Tue, Oct 6 2026, 9:12" di kanan judul "Customers & Retention", plus warning kalau sinkron error. | ✅ | ✅ | ✅ | P0 |
+| D12 | Active campaign | Kartu kanan bawah bento (menggantikan Plan quota): jumlah campaign yang sedang berjalan + tiga teratas. Tiap baris: nama, tujuan (badge), progres terkirim ("1.840 dari 2.000 terkirim" + bar), hasil sementara (Retention Sales untuk tujuan sales; metrik sendiri, mis. response rate, untuk non-sales). Link "Lihat semua" ke Campaigns. Kosong: ajakan "Buat campaign". | ✅ | ✅ | ✅ | P0 |
 
-**Cara rentang waktu bekerja**
+**Cara rentang waktu bekerja** (di Overview rentangnya tetap 30 hari terakhir; di Reports mengikuti filter)
 - **Ikut rentang:** Retention Sales, Potential Retention Sales, Churn Risk, Total Campaign, Campaign Success Rate, Repeat Order Rate, Avg Repeat Order Period, dan Retention Sales dari campaign.
 - **Kondisi saat ini (snapshot):** Total Database, Active Customer, Churn Customer, Retention Rate, CLV, dan 9 segmen. Nilainya gak berubah saat rentang diganti; yang berubah hanya perubahan vs rentang sebelumnya.
 
-**Dipindah dari Overview lama:** Tren Retention Sales → Reports (I2) · Campaign aktif → Customer Journey › Campaigns (G1) dan Reports (I1) · ROI ringkas → Reports (I3).
+**Dipindah dari Overview lama:** Tren Retention Sales → Reports (I2) · Daftar campaign lengkap → Customer Journey › Campaigns (G1) dan Reports (I1); Overview hanya ringkasan campaign berjalan (D12) · ROI ringkas → Reports (I3) · Filter rentang waktu → Reports (D9) · Kuota paket → sidebar (D7).
 
 #### Customer Journey (E–H)
 
@@ -535,7 +537,7 @@ Catatan: undangan (4.9) ke email yang **belum punya akun** diarahkan ke registra
 
 ## 6. Cakupan Fase Visual (P0)
 
-Yang dibangun sebagai UI pakai dummy data: **A1–A3** · B1, B4–B7 · C1–C5, C8 · D1–D11 · **Customer Journey:** E1, E2, E4 · F1, F2 · G1–G8, G10, G11 · H1 · I1–I3 · J1, J3, J5 · **K1, K3, K4 (filter), K5, K6**.
+Yang dibangun sebagai UI pakai dummy data: **A1–A3** · B1, B4–B7 · C1–C5, C8 · D1–D12 · **Customer Journey:** E1, E2, E4 · F1, F2 · G1–G8, G10, G11 · H1 · I1–I3 · J1, J3, J5 · **K1, K3, K4 (filter), K5, K6**.
 
 Ditunda (P1): mapping SKU (K2), widget jatuh tempo di Overview (K4), tambah bisnis, field mapping, log sinkron, export, persona customer (manual & Optimize with AI), template WhatsApp, notifikasi, ajukan sesi konsultasi.
 
@@ -547,6 +549,7 @@ Ditunda (Later): narasi AI & siklus belajar dari data (K7), journey builder, A/B
 
 - **Konsultasi strategi (J4):** cukup tombol "Ajukan sesi", tanpa scheduling di dalam aplikasi.
 - **Rekomendasi aksi (D5):** locked di Starter (berbasis AI).
+- **Overview v0.9:** mengikuti desain Figma. Filter rentang (D9) di Reports, kuota paket (D7) di kartu sidebar, kartu Active campaign (D12) menggantikan Plan quota, penanda "Zona risiko" dihapus, teks terkecil 12px khusus caption/label.
 - **Persona customer:** bisa diisi manual (semua paket) atau lewat tombol **Optimize with AI** (Pro & Enterprise). Hasil AI tetap bisa diedit manual.
 - **Export data:** tersedia di semua paket.
 - **Prioritas akun (v0.2):** login, registrasi & lupa password, profil user = P0. Preferensi bahasa & tema = P2.
