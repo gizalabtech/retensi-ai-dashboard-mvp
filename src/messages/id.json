@@ -229,7 +229,32 @@
     "summarySales": "Total sales",
     "summarySalesHint": "Retention Sales · last 30 days",
     "summaryCampaigns": "Active campaigns",
-    "summaryCampaignsHint": "{count, plural, one {Running in # segment} other {Running across # segments}}"
+    "summaryCampaignsHint": "{count, plural, one {Running in # segment} other {Running across # segments}}",
+    "goalHeading": "Goal · {goal}",
+    "goalDesc": {
+      "upselling": "Upselling moves customers up to a higher tier of what they already buy. It raises average transaction value without adding discounts.",
+      "crossSell": "Cross-sell offers complementary products to customers who already bought from you. It grows basket size without leaning on discounts.",
+      "repeatOrder": "Repeat order reminds customers to buy again when they are due. It shortens the time between purchases.",
+      "csat": "CSAT / Survey asks customers how their last purchase went. It surfaces problems early and keeps them engaged.",
+      "winback": "Winback reaches customers who have gone quiet. It brings them back before they are lost for good."
+    },
+    "strategyIntro": "Create a campaign for each strategy when you're ready. Strategies already used show their status.",
+    "strategyProgress": "{started} of {total} started",
+    "statusRunning": "Running",
+    "statusCompleted": "Completed",
+    "statusNotStarted": "Not started",
+    "completedLine": "{count, plural, one {# campaign completed} other {# campaigns completed}}",
+    "runningLine": "{count, plural, one {# campaign running} other {# campaigns running}} · {sent} sent",
+    "createCampaign": "Create campaign",
+    "createCampaignFor": "Create campaign for {strategy}",
+    "runAgain": "Run again",
+    "runAgainFor": "Run {strategy} again",
+    "lockedBsp": "Connect a WhatsApp BSP to create campaigns.",
+    "lockedBspOperator": "Ask an Admin to connect a WhatsApp BSP to create campaigns.",
+    "lockedRole": "Your role can't create campaigns.",
+    "goIntegrations": "Go to Integrations",
+    "ofTotal": "of {total}",
+    "campaignProgressLabel": "{running} of {total} campaigns running"
   },
   "Overview": {
     "periodLabel": "Periode",

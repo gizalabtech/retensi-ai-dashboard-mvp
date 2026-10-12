@@ -3,18 +3,17 @@
 import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Delta } from "@/components/features/overview/delta";
-import { MessageCard, PersonasCard, StrategyCard } from "@/components/features/journeys/segment-detail";
+import { PersonasCard } from "@/components/features/journeys/segment-detail";
 import { PersonaPerformance, StrategyResults } from "@/components/features/journeys/segment-results";
 import { LockedSection } from "@/components/locked-section";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { getSegmentResults } from "@/data/journey-results";
 import type { SegmentJourney } from "@/data/journeys";
 import type { SegmentStatV2 } from "@/data/overview-v2";
-import { planAtLeast } from "@/lib/access";
 import { formatIDR, formatNumber, formatPercent } from "@/lib/format";
 import { isRiskSegment, SEGMENT_ACCENT, SEGMENT_BADGE, SEGMENT_TINT } from "@/lib/segments";
 import { cn } from "@/lib/utils";
-import { useWorkspace } from "@/store/workspace";
+import { GoalIntro, StrategyActions } from "./strategy-actions";
 
 type Tab = "strategy" | "results";
 const TABS: Tab[] = ["strategy", "results"];
@@ -97,8 +96,6 @@ export function SegmentDrawer({
   journey: SegmentJourney;
 }) {
   const t = useTranslations("Journeys2");
-  const { plan } = useWorkspace();
-  const aiEnabled = planAtLeast(plan, "pro");
   const results = getSegmentResults(stat.id, journey);
   const [tab, setTab] = useState<Tab>("strategy");
   const baseId = useId();
@@ -140,25 +137,20 @@ export function SegmentDrawer({
               role="tabpanel"
               id={`${baseId}-panel-strategy`}
               aria-labelledby={`${baseId}-tab-strategy`}
-              className="flex flex-col gap-3"
+              className="flex flex-col gap-4"
             >
-              <div className="flex flex-col gap-3 @2xl/drawer:flex-row">
-                <div className="flex min-w-0 flex-1 flex-col [&>section]:flex-1">
-                  <StrategyCard journey={journey} customers={stat.customers} />
+              <GoalIntro goal={journey.goal} />
+              {/* Pesan dan persona per strategi dipratinjau dan diedit di wizard campaign, bukan di drawer. */}
+              <div className="flex flex-col gap-3 @2xl/drawer:flex-row @2xl/drawer:items-start">
+                <div className="min-w-0 flex-1">
+                  <StrategyActions stat={stat} journey={journey} results={results} />
                 </div>
                 <div className="@2xl/drawer:w-[340px] @2xl/drawer:shrink-0">
-                  <LockedSection requires="pro" className="h-full">
+                  <LockedSection requires="pro">
                     <PersonasCard personas={journey.personas} customers={stat.customers} />
                   </LockedSection>
                 </div>
               </div>
-              <MessageCard
-                key={stat.id}
-                segmentId={stat.id}
-                journey={journey}
-                customers={stat.customers}
-                aiEnabled={aiEnabled}
-              />
             </div>
           ) : (
             <div

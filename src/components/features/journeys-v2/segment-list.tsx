@@ -12,10 +12,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { getSegmentResults } from "@/data/journey-results";
+import { getCampaignProgress } from "@/data/journey-strategy-status";
+import { SEGMENT_JOURNEYS } from "@/data/journeys";
 import type { SegmentIdV2, SegmentStatV2 } from "@/data/overview-v2";
 import { formatIDR, formatNumber, formatPercent } from "@/lib/format";
 import { SEGMENT_ACCENT } from "@/lib/segments";
 import { cn } from "@/lib/utils";
+import { CampaignProgress } from "./campaign-progress";
 
 type ViewMode = "list" | "grid";
 type SortKey = "customers" | "avgTrx" | "activeCampaigns";
@@ -41,12 +45,10 @@ function SortButton({
   column,
   sort,
   onSort,
-  align = "end",
 }: {
   column: (typeof SORT_COLUMNS)[number];
   sort: Sort | null;
   onSort: (key: SortKey) => void;
-  align?: "start" | "end";
 }) {
   const t = useTranslations("Journeys");
   const t2 = useTranslations("Journeys2");
@@ -57,13 +59,10 @@ function SortButton({
       type="button"
       onClick={() => onSort(column.key)}
       aria-label={t2("sortByColumn", { column: t(column.label) })}
-      className={cn(
-        "-mx-2 inline-flex items-center gap-1 rounded-md px-2 py-1 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
-        align === "end" && "flex-row-reverse",
-      )}
+      className="-mx-2 inline-flex items-center gap-1 rounded-md px-2 py-1 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <Icon className={cn("size-3.5 shrink-0", active ? "text-foreground" : "text-muted-foreground")} aria-hidden />
       {t(column.label)}
+      <Icon className={cn("size-3.5 shrink-0", active ? "text-foreground" : "text-muted-foreground")} aria-hidden />
     </button>
   );
 }
@@ -104,6 +103,16 @@ export function SegmentList({
   }, [segments, sort]);
 
   const toggleSort = (key: SortKey) => setSort((cur) => nextSort(cur, key));
+
+  // Campaign berjalan dari total campaign tiap segmen (riwayat campaign segmen).
+  const progress = useMemo(
+    () =>
+      Object.fromEntries(
+        segments.map((s) => [s.id, getCampaignProgress(s, getSegmentResults(s.id, SEGMENT_JOURNEYS[s.id]))]),
+      ) as Record<SegmentIdV2, { running: number; total: number }>,
+    [segments],
+  );
+  const goalOf = (id: SegmentIdV2) => t("goalLabel", { goal: t(`goal.${SEGMENT_JOURNEYS[id].goal}`) });
 
   // Share of database digabung ke Customers, Sales contribution ke Average trx (informasi yang saling berkaitan).
   const values = (s: SegmentStatV2) => ({
@@ -167,9 +176,9 @@ export function SegmentList({
             <TableHeader className="bg-muted/60 [&_tr]:border-b">
               <TableRow className="hover:bg-transparent">
                 <TableHead className="w-14 pl-4 text-muted-foreground">#</TableHead>
-                <TableHead>{t2("segmentCol")}</TableHead>
+                <TableHead className="w-[280px]">{t2("segmentCol")}</TableHead>
                 {SORT_COLUMNS.map((c) => (
-                  <TableHead key={c.key} aria-sort={ariaSort(sort, c.key)} className="text-right">
+                  <TableHead key={c.key} aria-sort={ariaSort(sort, c.key)}>
                     <SortButton column={c} sort={sort} onSort={toggleSort} />
                   </TableHead>
                 ))}
@@ -194,23 +203,30 @@ export function SegmentList({
                         {n}
                       </span>
                     </TableCell>
-                    <TableCell className="py-4">
+                    <TableCell className="py-3.5">
                       <button
                         type="button"
                         aria-haspopup="dialog"
-                        className="flex items-center gap-2 rounded-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex items-center gap-2 rounded-sm text-left font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full", SEGMENT_ACCENT[s.id])} />
                         {ts(s.id)}
                       </button>
+                      <p className="pl-[18px] text-2xs text-muted-foreground">{goalOf(s.id)}</p>
                     </TableCell>
                     {(["customers", "avgTrx"] as const).map((k) => (
-                      <TableCell key={k} className="py-3 text-right tabular-nums">
+                      <TableCell key={k} className="py-3 tabular-nums">
                         <p>{v[k]}</p>
                         <p className="text-2xs text-muted-foreground">{sub[k]}</p>
                       </TableCell>
                     ))}
-                    <TableCell className="py-4 text-right tabular-nums">{v.activeCampaigns}</TableCell>
+                    <TableCell className="py-3">
+                      <CampaignProgress
+                        running={progress[s.id].running}
+                        total={progress[s.id].total}
+                        barClassName="w-30"
+                      />
+                    </TableCell>
                     <TableCell className="py-3 pr-4 text-right">
                       <Button
                         type="button"
@@ -253,13 +269,24 @@ export function SegmentList({
                   </span>
                   <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full", SEGMENT_ACCENT[s.id])} />
                   <span className="min-w-0 flex-1 truncate text-xs font-semibold">{ts(s.id)}</span>
+                  <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-2xs text-muted-foreground">
+                    {t(`goal.${SEGMENT_JOURNEYS[s.id].goal}`)}
+                  </span>
                 </div>
                 <dl className="grid grid-cols-3 gap-x-3">
                   {SORT_COLUMNS.map((c) => (
                     <div key={c.key} className="min-w-0">
                       <dt className="truncate text-2xs text-muted-foreground">{t(c.label)}</dt>
-                      <dd className="truncate text-xs font-medium tabular-nums">{v[c.key]}</dd>
-                      {sub[c.key] && <dd className="truncate text-2xs text-muted-foreground">{sub[c.key]}</dd>}
+                      {c.key === "activeCampaigns" ? (
+                        <dd className="pt-0.5">
+                          <CampaignProgress running={progress[s.id].running} total={progress[s.id].total} />
+                        </dd>
+                      ) : (
+                        <>
+                          <dd className="truncate text-xs font-medium tabular-nums">{v[c.key]}</dd>
+                          {sub[c.key] && <dd className="truncate text-2xs text-muted-foreground">{sub[c.key]}</dd>}
+                        </>
+                      )}
                     </div>
                   ))}
                 </dl>
