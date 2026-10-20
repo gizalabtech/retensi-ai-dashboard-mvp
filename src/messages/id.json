@@ -381,7 +381,25 @@
     "nbaActionRepeatOrder": "Push a 2nd purchase with a voucher",
     "nbaActionCsat": "Send a satisfaction survey",
     "nbaCustomers": "{count} customers",
-    "segmentShareHint": "Porsi segmen ini dari total database customer"
+    "segmentShareHint": "Porsi segmen ini dari total database customer",
+    "segmentViewLabel": "Tampilan segmentasi",
+    "viewGrid": "Grid",
+    "viewDonut": "Donut",
+    "viewBar": "Bar",
+    "donutTitle": "Komposisi database",
+    "donutCaptionCustomers": "Sebaran customer di 9 segmen",
+    "donutCaptionSales": "Asal sales kamu, per segmen",
+    "donutMetricLabel": "Metrik donut",
+    "metricCustomers": "Customer",
+    "metricSales": "Sales",
+    "donutShareOfDb": "{share} dari database",
+    "donutSalesOf": "dari total sales",
+    "donutSegmentsCount": "di {count} segmen",
+    "barTitle": "Customer vs sales",
+    "barCaption": "Porsi customer dibanding kontribusi sales tiap segmen",
+    "barLegendShare": "Porsi customer",
+    "barLegendSales": "Kontribusi sales",
+    "barInsight": "{segment} cuma {share} dari customer kamu, tapi menyumbang {sales} sales. Jaga segmen ini lebih dulu."
   },
   "Segments": {
     "champions": {

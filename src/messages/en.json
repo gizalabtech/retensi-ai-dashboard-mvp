@@ -381,7 +381,25 @@
     "nbaActionRepeatOrder": "Push a 2nd purchase with a voucher",
     "nbaActionCsat": "Send a satisfaction survey",
     "nbaCustomers": "{count} customers",
-    "segmentShareHint": "Share of your total customer database"
+    "segmentShareHint": "Share of your total customer database",
+    "segmentViewLabel": "Segmentation view",
+    "viewGrid": "Grid",
+    "viewDonut": "Donut",
+    "viewBar": "Bar",
+    "donutTitle": "Database composition",
+    "donutCaptionCustomers": "How your customers spread across the 9 segments",
+    "donutCaptionSales": "Where your sales come from, by segment",
+    "donutMetricLabel": "Donut metric",
+    "metricCustomers": "Customers",
+    "metricSales": "Sales",
+    "donutShareOfDb": "{share} of database",
+    "donutSalesOf": "of total sales",
+    "donutSegmentsCount": "across {count} segments",
+    "barTitle": "Customers vs sales",
+    "barCaption": "Share of customers compared with each segment’s sales contribution",
+    "barLegendShare": "Share of customers",
+    "barLegendSales": "Sales contribution",
+    "barInsight": "{segment} is only {share} of your customers but brings in {sales} of sales. Protect this segment first."
   },
   "Segments": {
     "champions": {

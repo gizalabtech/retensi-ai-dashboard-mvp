@@ -69,3 +69,16 @@ export const SEGMENT_SHARE_PILL: Record<SegmentIdV2, string> = {
   atRisk: "bg-red-600/12",
   hibernating: "bg-red-600/12",
 };
+
+/** Warna isi chart (donut/bar) per segmen: variabel tema Tailwind yang sama dengan `SEGMENT_ACCENT`. */
+export const SEGMENT_FILL: Record<SegmentIdV2, string> = {
+  champion: "var(--color-green-600)",
+  loyal: "var(--color-green-500)",
+  potentialLoyalist: "var(--color-green-400)",
+  newCustomer: "var(--color-blue-500)",
+  promising: "var(--color-orange-400)",
+  needAttention: "var(--color-orange-500)",
+  aboutToSleep: "var(--color-red-400)",
+  atRisk: "var(--color-red-500)",
+  hibernating: "var(--color-red-700)",
+};
