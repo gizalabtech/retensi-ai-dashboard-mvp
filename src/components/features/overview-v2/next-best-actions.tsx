@@ -1,25 +1,33 @@
 "use client";
 
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { IconSparkles } from "@tabler/icons-react";
 import { LockedSection } from "@/components/locked-section";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { OverviewV2Data } from "@/data/overview-v2";
-import { Link } from "@/i18n/navigation";
+import { SegmentDrawer } from "@/components/features/journeys-v2/segment-drawer";
+import { SEGMENT_JOURNEYS } from "@/data/journeys";
+import type { OverviewV2Data, SegmentIdV2 } from "@/data/overview-v2";
 import { formatIDR } from "@/lib/format";
 import { SEGMENT_ACCENT } from "@/lib/segments";
 import { cn } from "@/lib/utils";
+import { useWorkspace } from "@/store/workspace";
 
 /**
  * Kolom sempit di samping chart segmen, berisi satu rekomendasi campaign per segmen. Tiap item ditumpuk dan
  * dipisah garis, bukan kotak berbingkai: baris segmen (profil dan lama campaign) di atas, aksinya jadi
- * kalimat utama, lalu perkiraan biaya dan pendapatan, dan tombol Details yang membuka segmen itu di
- * Customer Journey. Tinggi kartu mengikuti chart; daftarnya digulir di dalam kartu.
+ * kalimat utama, lalu perkiraan biaya dan pendapatan, dan tombol Details yang membuka drawer detail
+ * segmen itu (sama dengan drawer di Customer Journey) tanpa pindah halaman. Tinggi kartu mengikuti chart; daftarnya digulir di dalam kartu.
  */
 function ActionsCard({ data }: { data: OverviewV2Data }) {
   const t = useTranslations("OverviewV2");
   const locale = useLocale() as "id" | "en";
+  const { business } = useWorkspace();
+  const [selected, setSelected] = useState<SegmentIdV2 | null>(null);
+  // Segmen terakhir dibuka tetap dirender selama animasi tutup drawer; `openCount` me-reset drawer tiap dibuka.
+  const [last, setLast] = useState<SegmentIdV2 | null>(null);
+  const shownStat = data.segments.find((s) => s.id === (selected ?? last));
 
   return (
     <Card className="h-full gap-6 rounded-[14px] border-brand-glow pb-0">
@@ -53,12 +61,32 @@ function ActionsCard({ data }: { data: OverviewV2Data }) {
                 {t("nbaPotentialRevenue", { amount: formatIDR(r.potentialRevenue, locale) })}
               </p>
             </div>
-            <Button variant="brand" asChild className="h-6.5 self-start rounded-md px-2 text-sm">
-              <Link href={{ pathname: "/customer-journey-2", query: { segment: r.segment } }}>{t("nbaDetails")}</Link>
+            <Button
+              type="button"
+              variant="brand"
+              aria-haspopup="dialog"
+              aria-label={t("nbaDetailsFor", { segment: t(`segment.${r.segment}`) })}
+              onClick={() => {
+                setSelected(r.segment);
+                setLast(r.segment);
+              }}
+              className="h-6.5 self-start rounded-md px-2 text-sm"
+            >
+              {t("nbaDetails")}
             </Button>
           </li>
         ))}
       </ul>
+      {shownStat && (
+        <SegmentDrawer
+          key={`${business.id}:${shownStat.id}`}
+          open={selected !== null}
+          onClose={() => setSelected(null)}
+          stat={shownStat}
+          journey={SEGMENT_JOURNEYS[shownStat.id]}
+          recommendation={data.recommendations.find((r) => r.segment === shownStat.id)}
+        />
+      )}
     </Card>
   );
 }

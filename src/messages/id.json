@@ -295,7 +295,41 @@
       "repeatOrder": "Kirim pengingat pada waktu yang tepat sesuai siklus pembelian setiap profil.",
       "csat": "Tanyakan pengalaman pembelian terakhir dan undang masukan yang jujur.",
       "winback": "Ajak pelanggan kembali dengan alasan yang relevan berdasarkan minat mereka sebelumnya."
-    }
+    },
+    "campaignStrategy": "Strategi Kampanye",
+    "strategyHint": "Pendekatan yang disarankan AI untuk segmen ini.",
+    "profilesHint": "Kelompok customer di segmen ini dengan cara belanja yang mirip. Tiap profil mendapat pesannya sendiri.",
+    "potentialRevenue": "Potensi Pendapatan",
+    "revenueHint": "Perkiraan dari Customer Lifetime Value dan penawaran kampanye (berapa banyak dan produk apa).",
+    "estimatedCost": "Estimasi Biaya",
+    "costHint": "Jumlah pesan yang dikirim di kampanye ini × Rp600 per pesan.",
+    "duration": "Durasi Kampanye",
+    "durationHint": "Berapa hari kampanye akan berjalan.",
+    "daysValue": "{count} Hari",
+    "recreate": "Buat Ulang Pesan",
+    "recreateHint": "Buat ulang draf AI awal untuk profil ini",
+    "recreateConfirm": "Buat ulang pesan ini? Edit yang sudah disimpan untuk profil ini akan diganti.",
+    "editShort": "Edit",
+    "approveShort": "Setujui",
+    "approvedShort": "Disetujui",
+    "editTitle": "Edit pesan",
+    "editSubtitle": "Mengedit {profile}",
+    "sectionImage": "Gambar",
+    "sectionMessage": "Teks pesan",
+    "sectionButton": "Tombol & tautan",
+    "imageCount": "{count, plural, =0 {Tanpa gambar} other {# gambar}}",
+    "charsCount": "{count} karakter",
+    "noImage": "Tanpa gambar",
+    "replaceImage": "Ganti",
+    "removeImage": "Hapus",
+    "imageHint": "JPG atau PNG. Rasio 1,91:1 (1200 × 628) paling pas di WhatsApp.",
+    "previewTitle": "Judul pratinjau tautan",
+    "domainHint": "Domain di bawah judul berasal dari tautan tombol.",
+    "messageBody": "Isi pesan",
+    "buttonText": "Teks tombol",
+    "linkUrl": "URL tautan",
+    "urlInvalid": "Masukkan tautan lengkap, diawali https://",
+    "fixBeforeSave": "Lengkapi pesan, teks tombol, dan tautan yang valid untuk menyimpan."
   },
   "Overview": {
     "periodLabel": "Periode",
@@ -413,7 +447,8 @@
     },
     "customersUnit": "customer",
     "shareOfDatabaseLabel": "Porsi database:",
-    "segmentShareHint": "Porsi segmen ini dari total database customer"
+    "segmentShareHint": "Porsi segmen ini dari total database customer",
+    "nbaDetailsFor": "Lihat detail {segment}"
   },
   "Segments": {
     "champions": {

@@ -128,7 +128,7 @@ export function SegmentList({
   return (
     <section aria-label={t("railTitle")} className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <p className="flex-1 text-xs font-medium text-muted-foreground">{t("railTitle")}</p>
+        <p className="flex-1 text-sm font-medium text-muted-foreground">{t("railTitle")}</p>
         {view === "grid" && (
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t2("sortBy")}>
             <span className="text-2xs text-muted-foreground">{t2("sortBy")}</span>
@@ -172,7 +172,7 @@ export function SegmentList({
 
       {view === "list" ? (
         <div className="overflow-hidden rounded-xl border bg-card">
-          <Table className="text-xs">
+          <Table className="text-sm">
             <TableHeader className="bg-muted/60 [&_tr]:border-b">
               <TableRow className="hover:bg-transparent">
                 <TableHead className="w-14 pl-4 text-muted-foreground">#</TableHead>

@@ -1,19 +1,25 @@
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { JourneyListView } from "@/components/features/journeys-v2/journey-list-view";
+import { notFound, redirect } from "next/navigation";
 import { routing } from "@/i18n/routing";
 
-/** Alternatif flow Customer Journey: daftar 9 segmen, detail dibuka di drawer dari kanan. */
-export default async function CustomerJourney2Page({ params }: { params: Promise<{ locale: string }> }) {
+/** Mengalihkan rute lama Customer Journey 2 ke Customer Journey utama. */
+export default async function CustomerJourney2Page({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  setRequestLocale(locale);
 
-  return (
-    <Suspense>
-      <JourneyListView />
-    </Suspense>
-  );
+  const sp = searchParams ? await searchParams : {};
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(sp)) {
+    if (typeof v === "string") qs.set(k, v);
+    else if (Array.isArray(v)) v.forEach((item) => qs.append(k, item));
+  }
+  const qStr = qs.toString();
+
+  redirect(`/${locale}/journeys${qStr ? `?${qStr}` : ""}`);
 }

@@ -295,7 +295,41 @@
       "repeatOrder": "Send a timely reminder based on each profile's usual purchase cycle.",
       "csat": "Ask about the last purchase and invite honest feedback.",
       "winback": "Reach out with a relevant reason to return based on past interests."
-    }
+    },
+    "campaignStrategy": "Campaign Strategy",
+    "strategyHint": "The AI-suggested approach for this segment.",
+    "profilesHint": "Groups of customers in this segment with a similar way of buying. Each profile gets its own message.",
+    "potentialRevenue": "Potential Revenue",
+    "revenueHint": "Estimated from Customer Lifetime Value and what the campaign offers (how much and which products).",
+    "estimatedCost": "Estimated Cost",
+    "costHint": "Messages sent in this campaign × Rp600 per message.",
+    "duration": "Campaign Duration",
+    "durationHint": "How many days the campaign will run.",
+    "daysValue": "{count, plural, one {# Day} other {# Days}}",
+    "recreate": "Recreate Message",
+    "recreateHint": "Generate the original AI draft again for this profile",
+    "recreateConfirm": "Recreate this message? Your saved edits for this profile will be replaced.",
+    "editShort": "Edit",
+    "approveShort": "Approve",
+    "approvedShort": "Approved",
+    "editTitle": "Edit message",
+    "editSubtitle": "Editing {profile}",
+    "sectionImage": "Image",
+    "sectionMessage": "Message text",
+    "sectionButton": "Button & link",
+    "imageCount": "{count, plural, =0 {No image} one {# image} other {# images}}",
+    "charsCount": "{count} chars",
+    "noImage": "No image",
+    "replaceImage": "Replace",
+    "removeImage": "Remove",
+    "imageHint": "JPG or PNG. A 1.91:1 ratio (1200 × 628) fits WhatsApp best.",
+    "previewTitle": "Link preview title",
+    "domainHint": "The domain under the title comes from the button link.",
+    "messageBody": "Message body",
+    "buttonText": "Button text",
+    "linkUrl": "Link URL",
+    "urlInvalid": "Enter a full link, starting with https://",
+    "fixBeforeSave": "Complete the message, button text, and a valid link to save."
   },
   "Overview": {
     "periodLabel": "Period",
@@ -413,7 +447,8 @@
     },
     "customersUnit": "customer",
     "shareOfDatabaseLabel": "Share of database:",
-    "segmentShareHint": "Share of your total customer database"
+    "segmentShareHint": "Share of your total customer database",
+    "nbaDetailsFor": "View details for {segment}"
   },
   "Segments": {
     "champions": {

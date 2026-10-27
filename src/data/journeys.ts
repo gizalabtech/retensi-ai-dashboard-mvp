@@ -281,3 +281,46 @@ export const SEGMENT_JOURNEYS: Record<SegmentIdV2, SegmentJourney> = {
     ],
   },
 };
+
+/** Satu kalimat tentang cara persona merespons pesan (di bawah tab profil pada drawer). */
+export const PERSONA_DESCRIPTION: Record<string, string> = {
+  connoisseur: "Values quality and craftsmanship; responds to refined, expert recommendations.",
+  advocate: "Loves the brand and shares it; responds to warm, appreciative messages.",
+  professional: "Clear and insightful, focusing on practical product value rather than hard selling.",
+  trendSeeker: "Follows trends and new arrivals; responds to casual, fresh, early-access messages.",
+  planner: "Researches before buying; responds to informative, well-timed reminders.",
+  spontaneous: "Buys on impulse; responds to friendly, timely nudges.",
+  curious: "New and exploring; responds to welcoming, easy-to-follow messages.",
+  pragmatic: "Wants it quick and simple; responds to brief, to-the-point messages.",
+  dealHunter: "Looks for the best value; responds to upbeat offers with clear savings.",
+  browser: "Browses without rushing; responds to relaxed, low-pressure suggestions.",
+  busy: "Short on time but loyal; responds to respectful, easy-to-act messages.",
+  valueChecker: "Weighs price against value; responds to direct, transparent messages.",
+  sentimental: "Remembers good experiences; responds to warm, personal messages.",
+  distracted: "Easily forgets to reorder; responds to light, friendly reminders.",
+  lapsedVip: "Used to spend a lot; responds to personal messages that recognize their history.",
+  priceSensitive: "Returns when the price feels right; responds to clear, honest offers.",
+  forgotten: "Quiet for a long time; responds to gentle, no-pressure check-ins.",
+  oneTime: "Bought once and left; responds to short messages with a clear reason to return.",
+};
+
+/** Kartu pratinjau link di atas pesan WhatsApp: gambar, judul, domain, dan tombol ajakan (CTA). */
+export interface MessagePreview {
+  /** Gambar header; null bila dihapus. */
+  image: string | null;
+  title: string;
+  ctaLabel: string;
+  ctaUrl: string;
+}
+
+const PREVIEW_IMAGE = "/journey/loyal-optik.jpg";
+
+const PREVIEW_BY_GOAL: Record<JourneyGoal, MessagePreview> = {
+  upselling: { image: PREVIEW_IMAGE, title: "Upgrade your lenses today", ctaLabel: "Lihat Lensa Premium", ctaUrl: "https://optiknusantara.co.id/lensa-premium" },
+  crossSell: { image: PREVIEW_IMAGE, title: "20% off your next frame!", ctaLabel: "Dapatkan Frame Baru", ctaUrl: "https://optiknusantara.co.id/frame-baru" },
+  repeatOrder: { image: PREVIEW_IMAGE, title: "Time to restock your lenses", ctaLabel: "Pesan Sekarang", ctaUrl: "https://optiknusantara.co.id/pesan-ulang" },
+  csat: { image: PREVIEW_IMAGE, title: "How was your last purchase?", ctaLabel: "Isi Survei Singkat", ctaUrl: "https://optiknusantara.co.id/survei" },
+  winback: { image: PREVIEW_IMAGE, title: "We miss you, Kak!", ctaLabel: "Klaim Penawaran", ctaUrl: "https://optiknusantara.co.id/kembali" },
+};
+
+export const getMessagePreview = (goal: JourneyGoal): MessagePreview => ({ ...PREVIEW_BY_GOAL[goal] });

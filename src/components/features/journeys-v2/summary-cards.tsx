@@ -11,11 +11,11 @@ function SummaryCard({ icon: Icon, label, value, hint }: { icon: Icon; label: st
     <Card className="gap-3 rounded-xl px-4">
       <div className="flex items-center gap-2">
         <Icon className="size-5 shrink-0" aria-hidden />
-        <p className="text-xs font-medium">{label}</p>
+        <p className="text-sm font-medium">{label}</p>
       </div>
-      <div className="@container space-y-0.5">
+      <div className="@container flex flex-col gap-3">
         <p className="text-xl font-semibold tabular-nums @[15rem]:text-2xl">{value}</p>
-        <p className="text-2xs text-muted-foreground">{hint}</p>
+        <p className="text-xs font-medium text-muted-foreground">{hint}</p>
       </div>
     </Card>
   );
@@ -31,7 +31,7 @@ export function SummaryCards({ data }: { data: OverviewV2Data }) {
   const segmentsWithCampaigns = data.segments.filter((s) => s.activeCampaigns > 0).length;
 
   return (
-    <section aria-label={t("summaryLabel")} className="grid gap-3 sm:grid-cols-3">
+    <section aria-label={t("summaryLabel")} className="grid gap-4 sm:grid-cols-3">
       <SummaryCard
         icon={IconUsers}
         label={t("summaryCustomers")}
