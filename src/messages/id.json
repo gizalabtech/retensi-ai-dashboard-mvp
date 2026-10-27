@@ -256,6 +256,47 @@
     "ofTotal": "of {total}",
     "campaignProgressLabel": "{running} of {total} campaigns running"
   },
+  "JourneyReview": {
+    "goalStrategy": "Tujuan & Strategi",
+    "goal": "Tujuan",
+    "strategy": "Strategi",
+    "profiles": "Profil Pelanggan",
+    "messages": "Pesan",
+    "aiDraft": "Draf AI",
+    "edited": "Diedit",
+    "edit": "Edit pesan",
+    "save": "Simpan perubahan",
+    "cancel": "Batal",
+    "reset": "Pulihkan draf",
+    "resetHint": "Pulihkan draf demo awal untuk profil ini",
+    "preview": "Pratinjau pesan",
+    "delivery": "Setiap profil menerima pesan tersendiri dalam satu peluncuran kampanye yang sama.",
+    "approve": "Setujui kampanye",
+    "approved": "Disetujui secara lokal",
+    "demoNote": "Hanya demo lokal. Persetujuan menyimpan pesan untuk kedua profil di browser ini; tidak ada pesan WhatsApp yang dikirim.",
+    "approvedNote": "Pesan untuk semua profil telah disetujui dan disimpan secara lokal. Tidak ada pesan yang dikirim.",
+    "storageError": "Persetujuan tidak dapat disimpan di browser ini. Draf Anda tetap tersimpan; silakan coba lagi.",
+    "emptyMessage": "Tambahkan pesan untuk setiap profil sebelum menyetujui.",
+    "unsaved": "Simpan atau batalkan perubahan Anda sebelum menyetujui.",
+    "resetConfirm": "Pulihkan draf awal? Edit yang telah Anda simpan untuk profil ini akan diganti.",
+    "approveConfirm": "Setujui pesan untuk semua profil pelanggan? Demo ini menyimpan kampanye secara lokal dan tidak mengirim pesan WhatsApp.",
+    "editingLabel": "Edit pesan untuk {profile}",
+    "savedCount": "{count} pesan profil",
+    "goalSummary": {
+      "upselling": "Tingkatkan nilai pembelian dengan pilihan produk yang lebih baik",
+      "crossSell": "Tingkatkan nilai keranjang tanpa diskon besar",
+      "repeatOrder": "Ajak pelanggan kembali untuk pembelian berikutnya",
+      "csat": "Pahami kepuasan pelanggan dan tangani masalah sejak dini",
+      "winback": "Jalin kembali hubungan dengan pelanggan tidak aktif agar kembali berbelanja"
+    },
+    "strategySummary": {
+      "upselling": "Rekomendasikan pilihan produk yang lebih premium berdasarkan riwayat pembelian setiap profil.",
+      "crossSell": "Utamakan akses lebih awal, bukan diskon.",
+      "repeatOrder": "Kirim pengingat pada waktu yang tepat sesuai siklus pembelian setiap profil.",
+      "csat": "Tanyakan pengalaman pembelian terakhir dan undang masukan yang jujur.",
+      "winback": "Ajak pelanggan kembali dengan alasan yang relevan berdasarkan minat mereka sebelumnya."
+    }
+  },
   "Overview": {
     "periodLabel": "Periode",
     "period7d": "7 hari",
@@ -306,11 +347,9 @@
     "campaignsSucceeded": "{count} dari {total} campaign",
     "campaignSuccessRateHint": "Campaign yang mencapai target Retention Sales-nya",
     "nbaTitle": "Actions",
-    "nbaDescription": "AI suggestions for your next step",
-    "nbaValue": "Segment value {amount}",
+    "nbaDescription": "Rekomendasi campaign untuk memaksimalkan retensi kamu.",
     "nbaCreate": "Create Campaign",
     "groupCampaign": "Campaigns and Sales",
-    "customersUnit": "customer",
     "potentialRetentionSalesHint": "Estimasi total uang yang bisa diraih dari retensi",
     "retentionSalesHint": "Semua penjualan dari customer lama, baik lewat campaign maupun tidak.",
     "churnRiskHint": "Nilai yang hangus bila customer berisiko dibiarkan",
@@ -332,7 +371,6 @@
     "groupCustomers": "Customers & Retention",
     "clvHint": "Rata-rata nilai seumur hidup per customer",
     "retentionRateHint": "Active Customer ÷ Total Database",
-    "shareOfDatabaseLabel": "Persentase dari database:",
     "daysValue": "{count} days",
     "campaignSalesHint": "The part of Retention Sales that came from campaigns: purchases by existing customers within 7 days after a campaign message was delivered.",
     "activeTitle": "Active Campaigns",
@@ -349,57 +387,33 @@
       "retentionSales": "Retention Sales",
       "responseRate": "Response rate"
     },
-    "forYou": {
-      "title": "For you",
-      "cardsCount": "recommendations",
-      "previous": "Previous",
-      "next": "Next",
-      "cards": {
-        "connectBsp": {
-          "text": "Connect your WhatsApp BSP and send campaigns straight through Qiscus, Mekari Qontak, and more.",
-          "cta": "Choose a BSP"
-        },
-        "tryJourney": {
-          "text": "Pick a segment, review its AI strategy and personas, and publish a campaign from one screen.",
-          "cta": "Open Journey"
-        },
-        "setupLifecycle": {
-          "text": "Tell Retensi when your products run out, and we'll remind customers at the right moment.",
-          "cta": "Set up lifecycle"
-        },
-        "inviteTeam": {
-          "text": "Invite your marketing team so everyone can create and monitor campaigns together.",
-          "cta": "Invite members"
-        },
-        "learnSegments": {
-          "text": "Learn what each of the 9 RFM segments means and which strategy fits each one best.",
-          "cta": "Read the guide"
-        }
-      }
-    },
-    "nbaActionWinback": "Run a winback campaign",
-    "nbaActionRepeatOrder": "Push a 2nd purchase with a voucher",
-    "nbaActionCsat": "Send a satisfaction survey",
-    "nbaCustomers": "{count} customers",
-    "segmentShareHint": "Porsi segmen ini dari total database customer",
     "segmentViewLabel": "Tampilan segmentasi",
     "viewGrid": "Grid",
     "viewDonut": "Donut",
     "viewBar": "Bar",
-    "donutTitle": "Komposisi database",
-    "donutCaptionCustomers": "Sebaran customer di 9 segmen",
-    "donutCaptionSales": "Asal sales kamu, per segmen",
-    "donutMetricLabel": "Metrik donut",
-    "metricCustomers": "Customer",
-    "metricSales": "Sales",
-    "donutShareOfDb": "{share} dari database",
-    "donutSalesOf": "dari total sales",
-    "donutSegmentsCount": "di {count} segmen",
-    "barTitle": "Customer vs sales",
-    "barCaption": "Porsi customer dibanding kontribusi sales tiap segmen",
-    "barLegendShare": "Porsi customer",
-    "barLegendSales": "Kontribusi sales",
-    "barInsight": "{segment} cuma {share} dari customer kamu, tapi menyumbang {sales} sales. Jaga segmen ini lebih dulu."
+    "nbaProfiles": "{count} Profil",
+    "nbaDays": "{count} Hari",
+    "nbaEstCost": "Est. Biaya: {amount}",
+    "nbaPotentialRevenue": "Pot. Pendapatan: {amount}",
+    "nbaDetails": "Detail",
+    "activeSegments": "Segmen Aktif",
+    "churnSegments": "Segmen Churn",
+    "customersColumn": "Customer",
+    "donutCenterLabel": "Customer",
+    "nbaAction": {
+      "atRisk": "Jalankan campaign winback",
+      "promising": "Dorong pembelian ke-2 dengan voucher",
+      "needAttention": "Kirim survei kepuasan",
+      "newCustomer": "Dorong pembelian ke-2 dengan voucher",
+      "hibernating": "Aktifkan lagi dengan penawaran comeback",
+      "aboutToSleep": "Kirim pengingat sebelum mereka menghilang",
+      "potentialLoyalist": "Ajak gabung program membership",
+      "loyal": "Rekomendasikan produk pelengkap",
+      "champion": "Beri akses awal ke produk baru"
+    },
+    "customersUnit": "customer",
+    "shareOfDatabaseLabel": "Porsi database:",
+    "segmentShareHint": "Porsi segmen ini dari total database customer"
   },
   "Segments": {
     "champions": {

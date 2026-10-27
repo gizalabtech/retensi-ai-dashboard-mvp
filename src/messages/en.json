@@ -256,6 +256,47 @@
     "ofTotal": "of {total}",
     "campaignProgressLabel": "{running} of {total} campaigns running"
   },
+  "JourneyReview": {
+    "goalStrategy": "Goal & Strategy",
+    "goal": "Goal",
+    "strategy": "Strategy",
+    "profiles": "Customer Profiles",
+    "messages": "Messages",
+    "aiDraft": "AI draft",
+    "edited": "Edited",
+    "edit": "Edit message",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "reset": "Reset draft",
+    "resetHint": "Restore the original demo draft for this profile",
+    "preview": "Message preview",
+    "delivery": "Each profile receives its own message in the same campaign launch.",
+    "approve": "Approve campaign",
+    "approved": "Approved locally",
+    "demoNote": "Local demo only. Approval saves both profile messages in this browser; no WhatsApp messages are sent.",
+    "approvedNote": "All profile messages have been approved and saved locally. No messages were sent.",
+    "storageError": "Could not save approval in this browser. Your drafts are preserved; please try again.",
+    "emptyMessage": "Add a message for every profile before approving.",
+    "unsaved": "Save or cancel your changes before approving.",
+    "resetConfirm": "Restore the original draft? Your saved edits for this profile will be replaced.",
+    "approveConfirm": "Approve messages for all customer profiles? This demo saves the campaign locally and does not send WhatsApp messages.",
+    "editingLabel": "Edit message for {profile}",
+    "savedCount": "{count} profile messages",
+    "goalSummary": {
+      "upselling": "Increase purchase value with relevant upgrades",
+      "crossSell": "Grow basket size without heavy discounts",
+      "repeatOrder": "Bring customers back for their next purchase",
+      "csat": "Understand customer satisfaction and address issues early",
+      "winback": "Reconnect with inactive customers and encourage their return"
+    },
+    "strategySummary": {
+      "upselling": "Recommend a higher-tier option based on each profile's past purchases.",
+      "crossSell": "Lead with early access, not discounts.",
+      "repeatOrder": "Send a timely reminder based on each profile's usual purchase cycle.",
+      "csat": "Ask about the last purchase and invite honest feedback.",
+      "winback": "Reach out with a relevant reason to return based on past interests."
+    }
+  },
   "Overview": {
     "periodLabel": "Period",
     "period7d": "7 days",
@@ -306,11 +347,9 @@
     "campaignsSucceeded": "{count} of {total} campaigns",
     "campaignSuccessRateHint": "Campaigns that reached their Retention Sales target",
     "nbaTitle": "Actions",
-    "nbaDescription": "AI suggestions for your next step",
-    "nbaValue": "Segment value {amount}",
+    "nbaDescription": "Campaign recommendation to maximize your retention.",
     "nbaCreate": "Create Campaign",
     "groupCampaign": "Campaigns and Sales",
-    "customersUnit": "customer",
     "potentialRetentionSalesHint": "Estimated total revenue reachable through retention",
     "retentionSalesHint": "All sales from existing customers, with or without a campaign.",
     "churnRiskHint": "Value lost if at-risk customers are left alone",
@@ -332,7 +371,6 @@
     "groupCustomers": "Customers & Retention",
     "clvHint": "Average lifetime value per customer",
     "retentionRateHint": "Active Customer ÷ Total Database",
-    "shareOfDatabaseLabel": "Share of database:",
     "daysValue": "{count} days",
     "campaignSalesHint": "The part of Retention Sales that came from campaigns: purchases by existing customers within 7 days after a campaign message was delivered.",
     "activeTitle": "Active Campaigns",
@@ -349,57 +387,33 @@
       "retentionSales": "Retention Sales",
       "responseRate": "Response rate"
     },
-    "forYou": {
-      "title": "For you",
-      "cardsCount": "recommendations",
-      "previous": "Previous",
-      "next": "Next",
-      "cards": {
-        "connectBsp": {
-          "text": "Connect your WhatsApp BSP and send campaigns straight through Qiscus, Mekari Qontak, and more.",
-          "cta": "Choose a BSP"
-        },
-        "tryJourney": {
-          "text": "Pick a segment, review its AI strategy and personas, and publish a campaign from one screen.",
-          "cta": "Open Journey"
-        },
-        "setupLifecycle": {
-          "text": "Tell Retensi when your products run out, and we'll remind customers at the right moment.",
-          "cta": "Set up lifecycle"
-        },
-        "inviteTeam": {
-          "text": "Invite your marketing team so everyone can create and monitor campaigns together.",
-          "cta": "Invite members"
-        },
-        "learnSegments": {
-          "text": "Learn what each of the 9 RFM segments means and which strategy fits each one best.",
-          "cta": "Read the guide"
-        }
-      }
-    },
-    "nbaActionWinback": "Run a winback campaign",
-    "nbaActionRepeatOrder": "Push a 2nd purchase with a voucher",
-    "nbaActionCsat": "Send a satisfaction survey",
-    "nbaCustomers": "{count} customers",
-    "segmentShareHint": "Share of your total customer database",
     "segmentViewLabel": "Segmentation view",
     "viewGrid": "Grid",
     "viewDonut": "Donut",
     "viewBar": "Bar",
-    "donutTitle": "Database composition",
-    "donutCaptionCustomers": "How your customers spread across the 9 segments",
-    "donutCaptionSales": "Where your sales come from, by segment",
-    "donutMetricLabel": "Donut metric",
-    "metricCustomers": "Customers",
-    "metricSales": "Sales",
-    "donutShareOfDb": "{share} of database",
-    "donutSalesOf": "of total sales",
-    "donutSegmentsCount": "across {count} segments",
-    "barTitle": "Customers vs sales",
-    "barCaption": "Share of customers compared with each segment’s sales contribution",
-    "barLegendShare": "Share of customers",
-    "barLegendSales": "Sales contribution",
-    "barInsight": "{segment} is only {share} of your customers but brings in {sales} of sales. Protect this segment first."
+    "nbaProfiles": "{count, plural, one {# Profile} other {# Profiles}}",
+    "nbaDays": "{count, plural, one {# Day} other {# Days}}",
+    "nbaEstCost": "Est. Cost: {amount}",
+    "nbaPotentialRevenue": "Pot. Revenue: {amount}",
+    "nbaDetails": "Details",
+    "activeSegments": "Active Segments",
+    "churnSegments": "Churn Segments",
+    "customersColumn": "Customers",
+    "donutCenterLabel": "Customers",
+    "nbaAction": {
+      "atRisk": "Run a winback campaign",
+      "promising": "Push a 2nd purchase with a voucher",
+      "needAttention": "Send a satisfaction survey",
+      "newCustomer": "Push a 2nd purchase with a voucher",
+      "hibernating": "Reactivate with a comeback offer",
+      "aboutToSleep": "Send a reminder before they go quiet",
+      "potentialLoyalist": "Invite them to the membership program",
+      "loyal": "Recommend complementary products",
+      "champion": "Offer early access to new arrivals"
+    },
+    "customersUnit": "customer",
+    "shareOfDatabaseLabel": "Share of database:",
+    "segmentShareHint": "Share of your total customer database"
   },
   "Segments": {
     "champions": {

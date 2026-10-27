@@ -13,6 +13,10 @@ import {
   type ResolvedRange,
 } from "@/lib/date-range";
 
+/** Tombol filter 26px dari desain Figma: yang aktif berbingkai dan berteks brand. Dipakai juga oleh pemilih tampilan segmen. */
+export const FILTER_ITEM_CLASS =
+  "h-6.5 min-w-0 gap-1 rounded-md border-border bg-card/92 px-2 text-sm font-medium shadow-xs hover:bg-muted data-[state=on]:border-brand data-[state=on]:bg-card data-[state=on]:text-brand";
+
 const PRESET_KEY = {
   today: "periodToday",
   "7d": "period7d",
@@ -49,7 +53,7 @@ export function PeriodFilter({ resolved }: { resolved: ResolvedRange }) {
 
   return (
     <div className="flex flex-wrap items-center justify-end gap-3">
-      {/* Tombol terpisah berjarak 8px (desain Figma); yang aktif berlatar muted. */}
+      {/* Tombol terpisah berjarak 8px (desain Figma). */}
       <ToggleGroup
         type="single"
         variant="outline"
@@ -61,11 +65,7 @@ export function PeriodFilter({ resolved }: { resolved: ResolvedRange }) {
         }}
       >
         {RANGE_PRESETS.map((p) => (
-          <ToggleGroupItem
-            key={p}
-            value={p}
-            className="h-9 rounded-lg bg-card px-3 text-xs font-medium shadow-xs data-[state=on]:bg-muted"
-          >
+          <ToggleGroupItem key={p} value={p} className={FILTER_ITEM_CLASS}>
             {t(PRESET_KEY[p])}
           </ToggleGroupItem>
         ))}

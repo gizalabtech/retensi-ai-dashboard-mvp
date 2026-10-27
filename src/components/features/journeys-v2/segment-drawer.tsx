@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Delta } from "@/components/features/overview/delta";
-import { PersonasCard } from "@/components/features/journeys/segment-detail";
+
 import { PersonaPerformance, StrategyResults } from "@/components/features/journeys/segment-results";
 import { LockedSection } from "@/components/locked-section";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
@@ -13,7 +13,7 @@ import type { SegmentStatV2 } from "@/data/overview-v2";
 import { formatIDR, formatNumber, formatPercent } from "@/lib/format";
 import { isRiskSegment, SEGMENT_ACCENT, SEGMENT_BADGE, SEGMENT_TINT } from "@/lib/segments";
 import { cn } from "@/lib/utils";
-import { GoalIntro, StrategyActions } from "./strategy-actions";
+import { StrategyReview } from "./strategy-review";
 
 type Tab = "strategy" | "results";
 const TABS: Tab[] = ["strategy", "results"];
@@ -75,11 +75,7 @@ function DrawerHeader({
   );
 }
 
-/**
- * Drawer detail segmen: tab Strategy (strategi, persona AI, pesan campaign + Publish) dan
- * tab Results (performa persona, hasil strategi). Publish membuka wizard campaign di halaman baru.
- * Parent memberi `key` baru tiap drawer dibuka, supaya selalu mulai dari tab Strategy.
- */
+/** Parent remounts each drawer opening to start on Strategy; saved drafts live outside the drawer. */
 export function SegmentDrawer({
   open,
   onClose,
@@ -132,27 +128,17 @@ export function SegmentDrawer({
 
         {/* Container bernama: layout dua kolom kartu mengikuti lebar drawer, bukan lebar halaman. */}
         <div className="@container/drawer min-h-0 flex-1 overflow-y-auto p-6">
-          {tab === "strategy" ? (
+          <div hidden={tab !== "strategy"}>
             <div
               role="tabpanel"
               id={`${baseId}-panel-strategy`}
               aria-labelledby={`${baseId}-tab-strategy`}
               className="flex flex-col gap-4"
             >
-              <GoalIntro goal={journey.goal} />
-              {/* Pesan dan persona per strategi dipratinjau dan diedit di wizard campaign, bukan di drawer. */}
-              <div className="flex flex-col gap-3 @2xl/drawer:flex-row @2xl/drawer:items-start">
-                <div className="min-w-0 flex-1">
-                  <StrategyActions stat={stat} journey={journey} results={results} />
-                </div>
-                <div className="@2xl/drawer:w-[340px] @2xl/drawer:shrink-0">
-                  <LockedSection requires="pro">
-                    <PersonasCard personas={journey.personas} customers={stat.customers} />
-                  </LockedSection>
-                </div>
-              </div>
+              <StrategyReview stat={stat} journey={journey} />
             </div>
-          ) : (
+          </div>
+          <div hidden={tab !== "results"}>
             <div
               role="tabpanel"
               id={`${baseId}-panel-results`}
@@ -166,7 +152,7 @@ export function SegmentDrawer({
               </div>
               <StrategyResults results={results} journey={journey} inDrawer />
             </div>
-          )}
+          </div>
         </div>
       </SheetContent>
     </Sheet>

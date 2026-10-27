@@ -1,7 +1,7 @@
 # Retensi AI Dashboard
 ## Product Requirements & Scope of Work
 
-**Version 1.8 · 12 October 2026**
+**Version 1.9 · 27 October 2026**
 
 **Audience:** development team and project stakeholders
 
@@ -82,7 +82,7 @@
 | **Tracking period** | A purchase counts as campaign-driven if it happens **within 7 days after the campaign message was delivered**. |
 
 ## 4.2 The 9 segments
-Shown in this order in a 3×3 grid. The first 6 are **Active**; the last 3 are **Churn**.
+Shown in this order (donut legend, bars, and the Journey list). The first 6 are **Active**; the last 3 are **Churn**.
 
 | # | Segment | Group | Strategy |
 |---|---|---|---|
@@ -174,7 +174,7 @@ Exactly two roles. A business always has **at least one Admin** (the last Admin 
 
 | Feature | Starter | Pro | Enterprise |
 |---|---|---|---|
-| Overview, KPIs, 9 segments, campaign Retention Sales, active campaign summary (D12), "For you" cards (D13) | ✅ | ✅ | ✅ |
+| Overview, KPIs, 9 segments, campaign Retention Sales, active campaign summary (D12) | ✅ | ✅ | ✅ |
 | BSP and POS/CRM/ERP integrations (multiple sources) | ✅ | ✅ | ✅ |
 | Campaign wizard, manual messages, chat preview, rule-based lifecycle recommendations | ✅ | ✅ | ✅ |
 | Campaign performance and retention reports | ✅ | ✅ | ✅ |
@@ -225,7 +225,7 @@ Addresses are a **suggested structure**; the team may adapt them if hierarchy an
 ## 7.1 Priority summary
 | Priority | Meaning | Count | Features |
 |---|---|---|---|
-| **P0** | In scope of this work | 54 | A1, A2, A3, B1, B4, B5, B6, B7, C1, C2, C3, C4, C5, C8, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, E1, E2, E4, F1, F2, G1, G2, G3, G4, G5, G6, G7, G8, G10, G11, H1, I1, I2, I3, J1, J3, J5, K1, K3, K4, K5, K6 (K4: the filter only; creating the first business is part of A2) |
+| **P0** | In scope of this work | 53 | A1, A2, A3, B1, B4, B5, B6, B7, C1, C2, C3, C4, C5, C8, D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, E1, E2, E4, F1, F2, G1, G2, G3, G4, G5, G6, G7, G8, G10, G11, H1, I1, I2, I3, J1, J3, J5, K1, K3, K4, K5, K6 (K4: the filter only; creating the first business is part of A2) |
 | P1 | Later phase, not included | 20 | B2, B3, C6, C7, C9, E3, E5, E6, F3, F4, F5, F6, G9, G12, I4, I5, J2, J4, K2, K4 (Overview summary only) |
 | P2 | Later phase, not included | 2 | A4, A5 |
 | Later | Not planned yet | 5 | G13, H2, I6, J6, K7 |
@@ -260,7 +260,7 @@ K4 is split on purpose: the filter is P0, the Overview summary is P1, so it appe
 | D. Overview | D1 | KPI: Customer database | **P0** | ✅ | ✅ | ✅ |
 |  | D2 | KPI: Money & retention | **P0** | ✅ | ✅ | ✅ |
 |  | D3 | KPI: Campaign & repeat order | **P0** | ✅ | ✅ | ✅ |
-|  | D4 | 9 RFM segmentation grid | **P0** | ✅ | ✅ | ✅ |
+|  | D4 | 9 RFM segmentation (donut and bar views) | **P0** | ✅ | ✅ | ✅ |
 |  | D5 | Next best action | **P0** | 🔒 | ✅ | ✅ |
 |  | D6 | Change vs. previous range | **P0** | ✅ | ✅ | ✅ |
 |  | D7 | Plan quota (sidebar plan card) | **P0** | ✅ | ✅ | ✅ |
@@ -269,7 +269,7 @@ K4 is split on purpose: the filter is P0, the Overview summary is P1, so it appe
 |  | D10 | First-time Overview (empty state, section 8.4.2) | **P0** | ✅ | ✅ | ✅ |
 |  | D11 | Data-freshness badge (removed from the Overview in v1.6) | **P0** | ✅ | ✅ | ✅ |
 |  | D12 | Active campaign summary | **P0** | ✅ | ✅ | ✅ |
-|  | D13 | "For you" recommendation cards | **P0** | ✅ | ✅ | ✅ |
+|  | D13 | ~~"For you" recommendation cards~~ (removed in v1.9; see D10) | – | – | – | – |
 | E. Segments | E1 | Segment map (9 segments) | **P0** | ✅ | ✅ | ✅ |
 |  | E2 | Segment details | **P0** | ✅ | ✅ | ✅ |
 |  | E3 | Segment movement diagram | P1 | ✅ | ✅ | ✅ |
@@ -348,57 +348,50 @@ K4 is split on purpose: the filter is P0, the Overview summary is P1, so it appe
 Operators see status only and get a "Request access from Admin" button.
 
 ## 8.4 D. Overview
-**Purpose:** answer the three owner questions with **minimal** content. Figures cover the selected time range (D9; default **last 30 days**). **Layout, top to bottom** (matches the Figma "Overview" frame), on a soft brand-color gradient at the top of the page; each section heading has a brand-colored icon: "Customers & Retention" heading with the **time-range caption and selector** on the right (D9; no last-updated text) → 4×2 grid of D1 and D2 cards → "Customer Segmentation": 9 RFM cards (D4, 3×3) beside a tall **Actions** card (D5) as wide as one KPI card → "Campaigns and Sales": a card with the four D3 metrics (left, 300px) beside Campaign Retention Sales (D8, top right) and Active Campaigns (D12, bottom right) → "For you" recommendation cards (D13). There is no visible page title (a screen-reader heading remains). A business with nothing connected yet sees the First-time Overview instead (8.4.2, D10).
+**Purpose:** answer the three owner questions with **minimal** content. Figures cover the selected time range (D9; default **last 30 days**). **Layout, top to bottom** (matches the Figma "Overview" frame), on a soft brand-color gradient at the top of the page; each section heading has a brand-colored icon: "Customers & Retention" heading with the **time-range caption and selector** on the right (D9; no last-updated text) → 4×2 grid of D1 and D2 cards → "Customer Segmentation": a chart of the 9 RFM segments (D4, **Donut** or **Bar** view, chosen with a toggle on the right of the heading) beside a tall **Actions** card (D5) as wide as one KPI card → "Campaigns and Sales": a card with the four D3 metrics (left, 300px) beside Campaign Retention Sales (D8, top right) and Active Campaigns (D12, bottom right). There is no visible page title (a screen-reader heading remains). A business with nothing connected yet sees the First-time Overview instead (8.4.2, D10).
 
 | ID | Acceptance criteria |
 |---|---|
 | D1 | Cards: Total Customers (= Total Database), Active Customer, Churn Customer, Customer Lifetime Value. Each card: icon, label, number, change. |
 | D2 | Cards: Potential Retention Sales, Retention Sales, Churn Risk, Retention Rate. Rupiah is shown **in full, never abbreviated** (`Rp 5.500.000.000`). Metrics that need explaining (CLV, Potential Retention Sales, Retention Sales, Churn Risk, Retention Rate) carry a help icon (?) whose tooltip holds one short explanation. Number size is **the same on all KPI cards** and may shrink on narrow cards; numbers never overflow or get cut off. |
 | D3 | One card in the "Campaigns and Sales" section with four metrics separated by dividers: Campaign Sent, Campaign Success Rate, Repeat Order Rate, Avg Repeat Order Period (shown as "N days"). Success Rate shows "N of M campaigns"; its value is always N ÷ M. |
-| D4 | Nine cards in the order of 4.2, with a faint background tint per color group: name with color marker, customer count, percent of database as a small badge, change, Average trx, Sales contribution (all nine sum to 100%). No "Risk zone" marker (removed in v1.3). |
-| D5 | **Locked on Starter.** Pro and above: top 3 recommendations: winback → At Risk; repeat order → Promising; satisfaction survey → Need Attention. Each shows customer count, segment, and **segment value** (customers × Average trx, a plain fact, **not** a prediction), plus a "Create campaign" button that opens the wizard prefilled with that goal and segment. Shown as the **Actions** card ("AI suggestions for your next step") beside the segment grid; each item is stacked to fit the narrow column: segment and customer count (small line), the action as the main line, segment value, then the button. Items are separated by dividers, not boxed. |
-| D6 | Every KPI and segment card shows the change vs. the previous range per 4.4, including inverted colors for churn metrics. |
+| D4 | **Changed in v1.9: charts instead of nine cards.** The nine segments (order of 4.2) are shown as a **Donut** (default) or a **Bar** view, switched with a two-button toggle (Donut · Bar; the active one has a brand-color border and text). The choice is remembered per browser. Both views split the segments into **Active Segments** and **Churn Segments**; each row shows a color marker, name, customer count, and percent of database as a small badge. **Donut:** total customers in the center, hover/focus on a slice or legend row pops the slice out and dims the others, and a bar under the chart shows the Active vs Churn share. **Bar:** one bar per segment whose length equals its percent of the database. Hover/focus on a segment shows a tooltip with name, customers, percent, **Average trx**, and **Sales contribution** (all nine sum to 100%). The 3×3 card grid is no longer on the Overview (the component is kept for other pages), so the per-segment change (D6) is not shown here. No "Risk zone" marker (removed in v1.3). |
+| D5 | **Locked on Starter. Changed in v1.9.** Pro and above: **one recommended campaign per segment** (all nine), ordered by urgency: At Risk (winback) → Promising (repeat order) → Need Attention (satisfaction survey) → New Customer (repeat order) → Hibernating → About to Sleep (winback) → Potential Loyalist (repeat order) → Loyal Customer (cross-sell) → Champion (upselling). Each item shows: the segment with its color marker, the **number of customer profiles** generated for the campaign and **how many days the campaign runs** ("· 2 Profiles · 90 Days"); the action as the main line; **Est. Cost** and **Pot. Revenue**; and a **Details** button that opens that segment in Customer Journey (8.5), where the strategy and its Create campaign buttons live (E4). **Est. Cost** = messages sent in the campaign × **Rp600 per message** (one message per customer in the segment). **Pot. Revenue** = an estimate from Customer Lifetime Value (D1) and what the campaign offers (how much, and which products): segment customers × CLV × the expected response to the offer. Both are labelled as estimates and appear **only in this card** (D8 and I3 stay without costs). Shown as the **Actions** card ("Campaign recommendation to maximize your retention") beside the segment chart and **as tall as the chart**; items are stacked in the narrow column, separated by dividers, not boxed, and the list **scrolls inside the card** (the bottom edge fades to show there is more). When stacked on narrow screens the card keeps a fixed height and scrolls the same way. |
+| D6 | Every KPI card shows the change vs. the previous range per 4.4, including inverted colors for churn metrics. |
 | D7 | **In the sidebar plan card, not on the Overview.** Plan name; CDP contacts and AI messages used vs. plan limits with a bar each ("unlimited" when the plan has no limit); at 90% or more the bar turns red and "Almost full" appears with an icon; Upgrade button. Collapsed sidebar: two progress rings with the same figures in a tooltip. Contacts used equals Total Database. |
 | D8 | Amount, change, and share of total Retention Sales (number plus bar). **No** cost and no ROI. All plans. |
-| D9 | **On the Overview (back in v1.6) and on Reports.** On the Overview it sits to the right of the "Customers & Retention" heading: a caption with the active and comparison ranges ("2 Sep – 1 Oct 2026 · compared with 3 Aug – 1 Sep 2026"), then separate buttons **Today · 7 days · 30 days · Custom Date**; the active one has a muted background. Custom Date shows From and To date fields. Dates cannot be after "today" or before 1 Jan 2025; if From passes To, it is corrected automatically. The selection is kept in the page address (shareable); an invalid value falls back to 30 days. Range metrics follow the selection; Snapshot metrics do not (their change values still do). |
-| D10 | **First-time Overview (changed in v1.7).** While no data source and no BSP are connected and synced, the Overview keeps its normal page frame but shows the layout in 8.4.2: "For you" moved to the top, "Customers & Retention" with empty values, and **one combined empty-state card** in place of Customer Segmentation and Campaigns and Sales. The v1.6 checklist (connect a data source → connect a BSP → first sync) is **no longer a separate component**; those setup steps are the first "For you" cards. The empty-state card has a button to Integrations. Once the condition is met, the Overview switches to the normal layout (section 8.4). |
+| D9 | **On the Overview (back in v1.6) and on Reports.** On the Overview it sits to the right of the "Customers & Retention" heading: a caption with the active and comparison ranges ("2 Sep – 1 Oct 2026 · compared with 3 Aug – 1 Sep 2026"), then separate buttons **Today · 7 days · 30 days · Custom Date**; the active one has a brand-color border and text (v1.9; buttons are 26px high). Custom Date shows From and To date fields. Dates cannot be after "today" or before 1 Jan 2025; if From passes To, it is corrected automatically. The selection is kept in the page address (shareable); an invalid value falls back to 30 days. Range metrics follow the selection; Snapshot metrics do not (their change values still do). |
+| D10 | **First-time Overview (changed in v1.7).** While no data source and no BSP are connected and synced, the Overview keeps its normal page frame but shows the layout in 8.4.2: the **setup steps** (8.4.1) at the top, "Customers & Retention" with empty values, and **one combined empty-state card** in place of Customer Segmentation and Campaigns and Sales. **Changed in v1.9:** the setup is shown again as steps (connect a data source → connect a BSP → first sync, 8.4.1), not as "For you" cards. The empty-state card has a button to Integrations. Once the condition is met, the Overview switches to the normal layout (section 8.4). |
 | D11 | **Removed from the Overview in v1.6**: the "Last updated on …" text is replaced by the time-range caption (D9). The last sync time per connection stays in Integrations (C4, C5). |
 | D12 | **Active campaign** card: number of campaigns currently running, plus the top 3 with name, goal badge, sent progress ("1,840 of 2,000 sent" with a bar) and interim result: Campaign Retention Sales for sales goals, the goal's own metric (e.g. response rate) for non-sales goals, never mixed. "View all" links to Campaigns. When nothing is running: a short message and a "Create campaign" button. All plans. |
-| D13 | **"For you" cards:** a horizontal carousel of 3–5 product-guidance cards, separate from Actions (D5), which are based on customer data. Heading "For you" with the number of cards, and previous/next arrows. Each card: one sentence of value (what the user gains), one call-to-action button, an illustration,. There is no dismiss button (per the Figma design). **Cards are chosen per active business** from the catalog in 8.4.1, in this priority order: setup → warnings → features not yet tried → learning → upgrade. A card disappears once its condition is met (e.g. a BSP gets connected). Upgrade cards follow 5.3 (Admin: "View plans"; Operator: "Request upgrade from Admin") and never show prices or sending costs. Admin-only actions (integrations, members, lifecycle catalog) are not shown to Operators. When no card qualifies, the section is hidden. Placement: **below the bottom cards in the normal Overview; at the very top, above "Customers & Retention", in the First-time Overview (D10, 8.4.2)**, where it stays visible (v1.7; v1.6 hid it). All plans. |
+| D13 | **Removed in v1.9.** The "For you" carousel is no longer on the Overview. Getting started is covered by the setup steps of the First-time Overview (D10, 8.4.1). |
 
-**Responsive rules (by available content width):** "For you" shows 3 cards per view when wide, 2 when medium, and 1 when narrow (swipe or arrows); KPI cards 1 → 2 → 4 columns (4 from about 900px); segment cards 1 → 2 → 3; the segment grid and the Actions card sit side by side when wide (Actions as wide as one KPI card and as tall as the grid) and stack when narrow; in "Campaigns and Sales" the D3 metrics card and the right column (Campaign Retention Sales, Active Campaigns) form two columns when wide, **with both sides the same height and no conspicuous empty space**, and stack in one column when narrow. The time-range caption and buttons wrap below the "Customers & Retention" heading when space runs out.
+**Responsive rules (by available content width):** KPI cards 1 → 2 → 4 columns (4 from about 900px); the segment chart (its legend sits beside the donut when wide and below it when narrow) and the Actions card sit side by side when wide (Actions as wide as one KPI card and as tall as the chart) and stack when narrow; in "Campaigns and Sales" the D3 metrics card and the right column (Campaign Retention Sales, Active Campaigns) form two columns when wide, **with both sides the same height and no conspicuous empty space**, and stack in one column when narrow. The time-range caption and buttons wrap below the "Customers & Retention" heading when space runs out.
 
-### 8.4.1 "For you" card catalog (D13)
-| Card | Shows when | Call to action | Who / plan |
-|---|---|---|---|
-| Connect your data source | No data source connected. Shown as the **highlighted card** (dark green, white button) | Connect data source → Integrations | Admin · all plans |
-| Connect a WhatsApp BSP | No BSP connected | Choose a BSP → Integrations | Admin · all plans |
-| Connect another data source | Only one data source connected | Add a data source → Integrations | Admin · all plans |
-| Set up Product Lifecycle | Lifecycle catalog is empty | Set up lifecycle → Product Lifecycle | Admin · all plans |
-| Invite your team | Business has only one member | Invite members → Team Members | Admin · all plans |
-| Plan quota almost full | CDP contacts or AI messages ≥ 90% of the limit | View plans / Request upgrade | Admin or Operator · all plans |
-| Try RFM Journey | Journeys page never opened | Open Journey | All roles · all plans |
-| Launch your first campaign | No campaign created yet | Create campaign → wizard | Roles that can create campaigns · all plans |
-| AI personas & messages | Plan is Starter | View plans / Request upgrade | All roles · Starter only |
-| See your ROI | Plan is Pro+ and the ROI report was never opened | Open ROI report | All roles · Pro+ |
-| Learn the 9 RFM segments | Account is younger than 30 days | Read the guide → Help Center | All roles · all plans |
-| Book a strategy session | Plan includes consulting (Pro: 1×/month) and none booked this month | Request a session | Admin · Pro+ |
+### 8.4.1 Setup steps (First-time Overview, D10)
+Changed in v1.9: the "For you" card catalog is replaced by numbered setup steps, shown only in the First-time Overview (8.4.2).
 
-Copy is short, plain language, and tied to a benefit; no prices, sending costs, or customer data appear on these cards.
+| # | Step | Done when | Call to action | Who |
+|---|---|---|---|---|
+| 1 | Connect your data source | A data source (POS, CRM, or ERP) is connected | Connect data source → Integrations | Admin |
+| 2 | Connect a WhatsApp BSP | A BSP is connected | Choose a BSP → Integrations | Admin |
+| 3 | First sync | The first sync of customers and transactions has finished | None (runs automatically; shows progress) | – |
+
+Each step shows its number, a one-sentence benefit, and its state: **done** (check mark), **current** (with its call-to-action button), or **upcoming**. Steps 1 and 2 can be done in either order; step 3 starts once both are connected. Operators see "Request access from Admin" instead of the Admin buttons. Copy is short, plain language, and tied to a benefit; no prices or customer data.
 
 ## 8.4.2 First-time Overview (D10)
 Shown to a business that has not yet connected and synced a data source and a BSP (typically right after sign-up, A2). Same shell, sidebar, topbar, and brand gradient as the normal Overview (section 8.4); matches the Figma frame "Overview – First Time User". **Layout, top to bottom:**
 
-1. **"For you"** (D13) at the top. Setup cards come first, in this order: *Connect your data source* (highlighted card), *Connect a WhatsApp BSP*, then *Try RFM Journey* and the rest of the catalog (8.4.1) in the usual priority order. Three cards per view when wide, with the count badge and previous/next arrows as usual. Cards that need Admin rights are hidden from Operators (an Operator sees the remaining cards).
+1. **Setup steps** (8.4.1) at the top: *Connect your data source* → *Connect a WhatsApp BSP* → *First sync*, each with its state.
 2. **Customers & Retention** heading with the same icon, and the same 4×2 grid of D1 and D2 cards (same labels, icons, and help icons). Every value shows a dash (`—`); **no change figures**. The period selector (D9) is **not shown**; in its place the caption reads "Numbers will appear after your first sync".
 3. **One empty-state card** in place of both Customer Segmentation (D4, D5) and Campaigns and Sales (D3, D8, D12), with no section heading above it. Content, centered: a small illustration (database icon between two smaller icons), the title "Connect your Service Provider to unlock segments and campaigns", one short paragraph explaining that after the data source and WhatsApp Service Provider are connected and synced, Retensi groups customers into 9 RFM segments, suggests AI actions, and tracks campaign sales, three chips (*9 RFM segments*, *AI action suggestions*, *Campaign sales tracking*), a primary button **Connect your Service Provider** (to Integrations), and a text link "Need help? Open Help Center" (C8).
 
 **Rules**
 - The sidebar plan card (D7) is unchanged.
-- **Operators** see the same layout; the primary button and the setup cards that need Admin rights are replaced by "Request access from Admin" (as in C2, C3).
-- The state ends automatically (no dismiss, no manual switch) once the condition in D10 is met, and the Overview becomes the normal layout. Cards done in the meantime disappear from "For you" (D13).
+- **Operators** see the same layout; the primary button and the setup steps that need Admin rights are replaced by "Request access from Admin" (as in C2, C3).
+- The state ends automatically (no dismiss, no manual switch) once the condition in D10 is met, and the Overview becomes the normal layout. Steps done in the meantime show as done.
 - Copy in the design is in English; the P0 interface is Indonesian (2.3), so translate it at delivery.
-- Responsive: "For you" and the KPI grid follow the rules above; the empty-state card keeps its content centered, and the chips wrap when narrow.
+- Responsive: the setup steps sit side by side when wide and stack when narrow; the KPI grid follows the rules above; the empty-state card keeps its content centered, and the chips wrap when narrow.
 
 ## 8.5 E. Segments & F. Customers
 | ID | Acceptance criteria |
@@ -474,7 +467,7 @@ Delivered in this order: M1 first (it affects every page); M4 → M5 → M6 are 
 | # | Milestone | Features | Accepted when |
 |---|---|---|---|
 | M1 | Foundation & access | Navigation (section 6), B1, B5, B7, J1 | Every page in section 6 opens (placeholders allowed); role × plan gating works; only Admin and Operator exist |
-| M2 | Overview | D1–D13 (D9 on the Overview; D11 removed) | Meets section 8.4 and 8.4.1 |
+| M2 | Overview | D1–D12 (D9 on the Overview; D11 and D13 removed) | Meets sections 8.4, 8.4.1, and 8.4.2 |
 | M3 | Account | A1–A3 | A user can sign up (also via invitation), create a first business, sign in, reset a password, and reach Overview |
 | M4 | Segments & Customers | E1, E2, E4, F1, F2 | A user can go from Overview to a segment, to a customer, and to a prefilled campaign; no profile data is visible |
 | M5 | Product Lifecycle | K1, K3, K4, K5, K6 | Cycle status appears in Customer Details; suppression works in the wizard |

@@ -72,7 +72,7 @@ export function JourneyListView() {
       <SegmentList segments={data.segments} activeId={selected} onOpen={open} />
       {shown && index >= 0 && (
         <SegmentDrawer
-          key={openCount}
+          key={`${business.id}:${shown}:${openCount}`}
           open={selected !== null}
           onClose={close}
           stat={data.segments[index]}

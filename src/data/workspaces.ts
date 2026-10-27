@@ -20,7 +20,7 @@ const businesses: Business[] = [
     id: "b_optik",
     name: "Optik Nusantara",
     industry: "Optik & kacamata",
-    plan: "pro",
+    plan: "enterprise",
     role: "owner",
   },
   {

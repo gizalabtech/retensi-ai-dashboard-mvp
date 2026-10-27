@@ -39,15 +39,21 @@ export interface SegmentStatV2 {
   activeCampaigns: number;
 }
 
-export type RecommendationKindV2 = "winback" | "repeatOrder" | "csat";
+export type RecommendationKindV2 = "upselling" | "crossSell" | "repeatOrder" | "csat" | "winback";
 
+/** Satu rekomendasi campaign untuk satu segmen (kartu Actions). Teks aksinya diambil per segmen. */
 export interface RecommendationV2 {
   id: string;
   kind: RecommendationKindV2;
   segment: SegmentIdV2;
-  customers: number;
-  /** Rp. Jumlah customer × rata-rata transaksi segmen (angka fakta, bukan prediksi hasil). */
-  segmentValue: number;
+  /** Jumlah profil customer yang di-generate untuk campaign ini. */
+  profiles: number;
+  /** Berapa hari campaign berjalan. */
+  days: number;
+  /** Rp. Perkiraan biaya: jumlah pesan terkirim (satu per customer segmen) × biaya per pesan. */
+  estCost: number;
+  /** Rp. Perkiraan pendapatan: customer segmen × CLV × perkiraan respons untuk tawaran campaign. */
+  potentialRevenue: number;
 }
 
 export interface OverviewV2Data {
@@ -118,9 +124,8 @@ export interface OverviewV2Repository {
 }
 
 /**
- * Urutan sama dengan grid 3x3 di sheet. Enam segmen pertama dihitung sebagai
- * Active Customer, tiga terakhir (baris merah) sebagai Churn Customer.
- * Jumlah customer total 100.000 dan kontribusi sales total 100%.
+ * Urutan 9 segmen RFM. Enam segmen pertama dihitung sebagai Active Customer, tiga terakhir sebagai
+ * Churn Customer. Jumlah customer sama dengan desain Figma (total 3.521.822); kontribusi sales total 100%.
  */
 const SEGMENT_BASE: Array<{
   id: SegmentIdV2;
@@ -129,24 +134,33 @@ const SEGMENT_BASE: Array<{
   salesContribution: number;
   activeCampaigns: number;
 }> = [
-  { id: "champion", customers: 10_000, avgTrx: 2_744_000, salesContribution: 28, activeCampaigns: 1 },
-  { id: "loyal", customers: 14_000, avgTrx: 1_540_000, salesContribution: 22, activeCampaigns: 1 },
-  { id: "potentialLoyalist", customers: 11_000, avgTrx: 980_000, salesContribution: 11, activeCampaigns: 1 },
-  { id: "newCustomer", customers: 15_000, avgTrx: 457_000, salesContribution: 7, activeCampaigns: 0 },
-  { id: "promising", customers: 10_000, avgTrx: 490_000, salesContribution: 5, activeCampaigns: 0 },
-  { id: "needAttention", customers: 10_000, avgTrx: 882_000, salesContribution: 9, activeCampaigns: 1 },
-  { id: "aboutToSleep", customers: 9_000, avgTrx: 762_000, salesContribution: 7, activeCampaigns: 0 },
-  { id: "atRisk", customers: 10_000, avgTrx: 686_000, salesContribution: 7, activeCampaigns: 1 },
-  { id: "hibernating", customers: 11_000, avgTrx: 356_000, salesContribution: 4, activeCampaigns: 0 },
+  { id: "champion", customers: 105_655, avgTrx: 2_744_000, salesContribution: 28, activeCampaigns: 1 },
+  { id: "loyal", customers: 211_309, avgTrx: 1_540_000, salesContribution: 22, activeCampaigns: 1 },
+  { id: "potentialLoyalist", customers: 211_309, avgTrx: 980_000, salesContribution: 11, activeCampaigns: 1 },
+  { id: "newCustomer", customers: 2_007_439, avgTrx: 457_000, salesContribution: 7, activeCampaigns: 0 },
+  { id: "promising", customers: 176_091, avgTrx: 490_000, salesContribution: 5, activeCampaigns: 0 },
+  { id: "needAttention", customers: 105_655, avgTrx: 882_000, salesContribution: 9, activeCampaigns: 1 },
+  { id: "aboutToSleep", customers: 105_655, avgTrx: 762_000, salesContribution: 7, activeCampaigns: 0 },
+  { id: "atRisk", customers: 70_436, avgTrx: 686_000, salesContribution: 7, activeCampaigns: 1 },
+  { id: "hibernating", customers: 528_273, avgTrx: 356_000, salesContribution: 4, activeCampaigns: 0 },
 ];
 
 const ACTIVE_COUNT = 6;
 
-/** Skala terhadap bisnis basis (100.000 customer). */
+/** Skala angka uang dan campaign terhadap bisnis basis (Optik Nusantara). */
 const SCALE: Record<string, number> = {
   b_optik: 1,
   b_glow: 0.08,
   b_senja: 3.2,
+};
+
+const BASE_CUSTOMERS = SEGMENT_BASE.reduce((sum, s) => sum + s.customers, 0);
+
+/** Skala jumlah customer: Optik sesuai desain, bisnis lain tetap di total customer semula (8.000 dan 320.000). */
+const CUSTOMER_SCALE: Record<string, number> = {
+  b_optik: 1,
+  b_glow: 8_000 / BASE_CUSTOMERS,
+  b_senja: 320_000 / BASE_CUSTOMERS,
 };
 
 /** Angka sheet dianggap nilai untuk rentang 30 hari; rentang lain diskalakan. */
@@ -186,21 +200,45 @@ function makeDelta(seed: string, min: number, max: number) {
   return Math.round(sign * magnitude * 10) / 10;
 }
 
-/** Tiga aksi teratas: winback untuk At Risk, repeat order untuk Promising, survei untuk Need Attention. */
-function recommendationsFor(segments: SegmentStatV2[]): RecommendationV2[] {
+/** Biaya kirim satu pesan campaign (Rp). */
+const COST_PER_MESSAGE = 600;
+
+/** Rp. Customer Lifetime Value rata-rata (KPI CLV), juga dasar perkiraan pendapatan rekomendasi. */
+const CLV = 980_000;
+
+/** Perkiraan porsi customer yang merespons tawaran campaign, per tujuan (dummy). */
+const RESPONSE_RATE: Record<RecommendationKindV2, number> = {
+  upselling: 0.06,
+  crossSell: 0.05,
+  repeatOrder: 0.04,
+  csat: 0.015,
+  winback: 0.022,
+};
+
+/** Satu campaign per segmen, diurutkan dari yang paling mendesak. Profil dan lama campaign adalah dummy. */
+const RECOMMENDATION_BASE: Array<{ segment: SegmentIdV2; kind: RecommendationKindV2; profiles: number; days: number }> = [
+  { segment: "atRisk", kind: "winback", profiles: 2, days: 90 },
+  { segment: "promising", kind: "repeatOrder", profiles: 3, days: 14 },
+  { segment: "needAttention", kind: "csat", profiles: 2, days: 60 },
+  { segment: "newCustomer", kind: "repeatOrder", profiles: 4, days: 14 },
+  { segment: "hibernating", kind: "winback", profiles: 3, days: 90 },
+  { segment: "aboutToSleep", kind: "winback", profiles: 2, days: 45 },
+  { segment: "potentialLoyalist", kind: "repeatOrder", profiles: 3, days: 30 },
+  { segment: "loyal", kind: "crossSell", profiles: 2, days: 30 },
+  { segment: "champion", kind: "upselling", profiles: 2, days: 30 },
+];
+
+function recommendationsFor(segments: SegmentStatV2[], clv: number): RecommendationV2[] {
   const byId = Object.fromEntries(segments.map((s) => [s.id, s])) as Record<SegmentIdV2, SegmentStatV2>;
-  const make = (id: string, kind: RecommendationKindV2, segment: SegmentIdV2): RecommendationV2 => ({
-    id,
-    kind,
-    segment,
-    customers: byId[segment].customers,
-    segmentValue: roundThousand(byId[segment].customers * byId[segment].avgTrx),
+  return RECOMMENDATION_BASE.map((r, i) => {
+    const customers = byId[r.segment].customers;
+    return {
+      id: `r${i + 1}`,
+      ...r,
+      estCost: customers * COST_PER_MESSAGE,
+      potentialRevenue: roundThousand(customers * clv * RESPONSE_RATE[r.kind]),
+    };
   });
-  return [
-    make("r1", "winback", "atRisk"),
-    make("r2", "repeatOrder", "promising"),
-    make("r3", "csat", "needAttention"),
-  ];
 }
 
 /** Tiga campaign berjalan teratas (dummy), audiens diskalakan sesuai ukuran bisnis. */
@@ -243,7 +281,7 @@ function activeCampaignsFor(scale: number, total: number): ActiveCampaigns {
  */
 export const usageRepository = {
   get(businessId: string): Usage {
-    const scale = SCALE[businessId] ?? 1;
+    const scale = CUSTOMER_SCALE[businessId] ?? 1;
     const contacts = SEGMENT_BASE.reduce((sum, s) => sum + Math.round(s.customers * scale), 0);
     return { contacts, aiMessages: AI_MESSAGES_USED[businessId] ?? 0 };
   },
@@ -262,7 +300,8 @@ export const overviewV2Repository: OverviewV2Repository = {
         ? base
         : Math.round((base + (seeded(`${key}|${metric}:v`) - 0.5) * 4) * 100) / 100;
 
-    const counts = SEGMENT_BASE.map((s) => Math.round(s.customers * scale));
+    const customerScale = CUSTOMER_SCALE[businessId] ?? 1;
+    const counts = SEGMENT_BASE.map((s) => Math.round(s.customers * customerScale));
     const totalDatabase = counts.reduce((a, b) => a + b, 0);
     const activeCustomer = counts.slice(0, ACTIVE_COUNT).reduce((a, b) => a + b, 0);
 
@@ -291,7 +330,7 @@ export const overviewV2Repository: OverviewV2Repository = {
       totalDatabase: { value: totalDatabase, delta: d("totalDatabase", 0.2, 1.8) },
       activeCustomer: { value: activeCustomer, delta: d("activeCustomer", 0.3, 2.6) },
       churnCustomer: { value: totalDatabase - activeCustomer, delta: d("churnCustomer", 0.4, 3.4) },
-      clv: { value: 980_000, delta: d("clv", 0.5, 4.2) },
+      clv: { value: CLV, delta: d("clv", 0.5, 4.2) },
       potentialRetentionSales: {
         value: roundThousand(5_500_000_000 * periodScale),
         delta: d("potentialRetentionSales", 1.2, 9.5),
@@ -336,7 +375,7 @@ export const overviewV2Repository: OverviewV2Repository = {
         segments.reduce((sum, seg) => sum + seg.activeCampaigns, 0),
       ),
       segments,
-      recommendations: recommendationsFor(segments),
+      recommendations: recommendationsFor(segments, CLV),
     };
   },
 };

@@ -7,10 +7,9 @@ import { overviewV2Repository } from "@/data/overview-v2";
 import { formatRange, RANGE_PRESETS, resolveRange, type RangePreset } from "@/lib/date-range";
 import { useWorkspace } from "@/store/workspace";
 import { BentoSection } from "./bento-section";
-import { ForYou } from "./for-you";
 import { KpiGrid } from "./kpi-grid";
 import { PeriodFilter } from "./period-filter";
-import { SegmentGrid } from "./segment-grid";
+import { SegmentSection } from "./segment-section";
 
 export function OverviewV2View() {
   const t = useTranslations("OverviewV2");
@@ -55,9 +54,8 @@ export function OverviewV2View() {
           </div>
         }
       />
-      <SegmentGrid data={data} />
+      <SegmentSection data={data} />
       <BentoSection data={data} />
-      <ForYou />
     </div>
   );
 }
