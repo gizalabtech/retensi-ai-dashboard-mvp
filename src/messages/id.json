@@ -1,6 +1,6 @@
 {
   "App": {
-    "name": "Retensi AI",
+    "name": "Retensi AI Dashboard",
     "tagline": "Satu Dashboard, Satu Tombol Otonom."
   },
   "Nav": {
@@ -498,7 +498,7 @@
     "upgrade": "Upgrade"
   },
   "SEO": {
-    "title": "Retensi AI - Dashboard Retensi Pelanggan Otonom",
+    "title": "Retensi AI Dashboard",
     "description": "Platform retensi pelanggan dan eksekusi kampanye WhatsApp otomatis berbasis AI. Tingkatkan repeat order dan loyalitas pelanggan dengan segmentasi RFM instan dan rekomendasi Next Best Action.",
     "keywords": "retensi pelanggan, otomatisasi kampanye WhatsApp, segmentasi RFM, CRM otonom, analitik ecommerce, Retensi AI, Gizalab"
   }

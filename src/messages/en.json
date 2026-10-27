@@ -1,6 +1,6 @@
 {
   "App": {
-    "name": "Retensi AI",
+    "name": "Retensi AI Dashboard",
     "tagline": "One Dashboard, One Autonomous Button."
   },
   "Nav": {
@@ -498,7 +498,7 @@
     "upgrade": "Upgrade"
   },
   "SEO": {
-    "title": "Retensi AI - Autonomous Customer Retention Dashboard",
+    "title": "Retensi AI Dashboard",
     "description": "AI-driven customer retention and automated WhatsApp marketing dashboard. Turn one-time buyers into loyal repeat customers with instant RFM segmentation and Next Best Action recommendations.",
     "keywords": "customer retention, WhatsApp campaign automation, RFM segmentation, autonomous CRM, ecommerce analytics, Retensi AI, Gizalab"
   }
