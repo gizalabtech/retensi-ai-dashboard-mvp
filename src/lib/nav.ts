@@ -1,6 +1,4 @@
 import {
-  IconChartPie,
-  IconChartPieFilled,
   IconCompass,
   IconCompassFilled,
   IconHelpCircle,
@@ -20,7 +18,7 @@ import {
 import type { Permission } from "./access";
 
 export interface NavItem {
-  key: "overview" | "segments" | "customers" | "campaigns" | "journeys" | "reports" | "help" | "settings";
+  key: "overview" | "customers" | "campaigns" | "journeys" | "reports" | "help" | "settings";
   href: string;
   icon: Icon;
   /** Varian filled dipakai saat item aktif. */
@@ -32,7 +30,6 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { key: "overview", href: "/overview", icon: IconLayoutDashboard, iconActive: IconLayoutDashboardFilled },
   { key: "journeys", href: "/journeys", icon: IconCompass, iconActive: IconCompassFilled },
-  { key: "segments", href: "/segments", icon: IconChartPie, iconActive: IconChartPieFilled },
   { key: "customers", href: "/customers", icon: IconUser, iconActive: IconUserFilled },
   { key: "campaigns", href: "/campaigns", icon: IconSend, iconActive: IconSendFilled },
   { key: "reports", href: "/reports", icon: IconReportAnalytics, iconActive: IconReportAnalyticsFilled },

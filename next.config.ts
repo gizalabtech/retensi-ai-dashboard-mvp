@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
       "next-intl/config": "./src/i18n/request.ts",
     },
   },
+  experimental: {
+    cpus: 4,
+  },
 };
 
 export default nextConfig;
