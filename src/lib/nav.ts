@@ -1,38 +1,40 @@
-import {
-  IconCompass,
-  IconCompassFilled,
-  IconHelpCircle,
-  IconHelpCircleFilled,
-  IconLayoutDashboard,
-  IconLayoutDashboardFilled,
-  IconReportAnalytics,
-  IconReportAnalyticsFilled,
-  IconSend,
-  IconSendFilled,
-  IconSettings,
-  IconSettingsFilled,
-  IconUser,
-  IconUserFilled,
-  type Icon,
-} from "@tabler/icons-react";
-import type { Permission } from "./access";
+import { IconDatabase, IconLayoutDashboard, IconSend, type Icon } from "@tabler/icons-react";
 
-export interface NavItem {
-  key: "overview" | "customers" | "campaigns" | "journeys" | "reports" | "help" | "settings";
+export type NavLinkKey =
+  | "campaignList"
+  | "campaignPlan"
+  | "campaignReport"
+  | "dataTransactions"
+  | "tieringMatrix"
+  | "companyProfile";
+
+export interface NavLink {
+  key: NavLinkKey;
   href: string;
-  icon: Icon;
-  /** Varian filled dipakai saat item aktif. */
-  iconActive: Icon;
-  /** Bila diisi dan akses terkunci paket, item tampil dengan ikon gembok. */
-  gate?: Permission;
 }
 
+export type NavItem =
+  | { key: "dashboard"; icon: Icon; href: string }
+  | { key: "campaign" | "dataManagement"; icon: Icon; children: NavLink[] };
+
 export const NAV_ITEMS: NavItem[] = [
-  { key: "overview", href: "/overview", icon: IconLayoutDashboard, iconActive: IconLayoutDashboardFilled },
-  { key: "journeys", href: "/journeys", icon: IconCompass, iconActive: IconCompassFilled },
-  { key: "customers", href: "/customers", icon: IconUser, iconActive: IconUserFilled },
-  { key: "campaigns", href: "/campaigns", icon: IconSend, iconActive: IconSendFilled },
-  { key: "reports", href: "/reports", icon: IconReportAnalytics, iconActive: IconReportAnalyticsFilled },
-  { key: "help", href: "/help", icon: IconHelpCircle, iconActive: IconHelpCircleFilled },
-  { key: "settings", href: "/settings", icon: IconSettings, iconActive: IconSettingsFilled },
+  { key: "dashboard", href: "/overview", icon: IconLayoutDashboard },
+  {
+    key: "campaign",
+    icon: IconSend,
+    children: [
+      { key: "campaignList", href: "/campaigns" },
+      { key: "campaignPlan", href: "/campaigns/plan" },
+      { key: "campaignReport", href: "/campaigns/report" },
+    ],
+  },
+  {
+    key: "dataManagement",
+    icon: IconDatabase,
+    children: [
+      { key: "dataTransactions", href: "/data/transactions" },
+      { key: "tieringMatrix", href: "/data/tiering-matrix" },
+      { key: "companyProfile", href: "/data/company-profile" },
+    ],
+  },
 ];

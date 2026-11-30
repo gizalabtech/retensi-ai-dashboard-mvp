@@ -1,10 +1,12 @@
 import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { CampaignListView } from "@/components/features/campaigns/campaign-list-views";
 import { routing } from "@/i18n/routing";
 
 export default async function Page({ params }: PageProps<"/[locale]/campaigns">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  return <PlaceholderPage locale={locale} pageKey="campaigns" />;
+  setRequestLocale(locale);
+  return <CampaignListView />;
 }

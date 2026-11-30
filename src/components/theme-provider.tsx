@@ -8,6 +8,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       attribute="class"
       defaultTheme="light"
       enableSystem={false}
+      // Desain MVP hanya punya tema terang.
+      forcedTheme="light"
       disableTransitionOnChange
     >
       {children}

@@ -18,10 +18,10 @@ const user: User = {
 const businesses: Business[] = [
   {
     id: "b_optik",
-    name: "Optik Nusantara",
-    industry: "Optik & kacamata",
+    name: "Lakupandai",
+    industry: "Financial services agent",
     plan: "enterprise",
-    role: "owner",
+    role: "admin",
   },
   {
     id: "b_glow",

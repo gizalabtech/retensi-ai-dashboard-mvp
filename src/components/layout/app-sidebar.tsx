@@ -1,262 +1,135 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
-import {
-  IconAlertTriangle,
-  IconBook,
-  IconLifebuoy,
-  IconLock,
-  IconRocket,
-  IconSparkles,
-  IconUsers,
-  type Icon,
-} from "@tabler/icons-react";
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { IconChevronDown, IconLogout } from "@tabler/icons-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Link, usePathname } from "@/i18n/navigation";
-import { access } from "@/lib/access";
-import { NAV_ITEMS } from "@/lib/nav";
-import { usageRepository } from "@/data/overview-v2";
-import { PLAN_LIMITS } from "@/data/plans";
-import { formatNumber } from "@/lib/format";
-import { cn } from "@/lib/utils";
+import { NAV_ITEMS, type NavItem } from "@/lib/nav";
 import { useWorkspace } from "@/store/workspace";
+import { DemoMenu } from "./demo-menu";
 
-/**
- * Gaya item menu sesuai desain: 36px, ikon 20px, teks 14px abu-abu; aktif = latar muted + teks gelap.
- * Saat sidebar diciutkan: kotak 40×36 dengan ikon di tengah (padding 10px).
- */
+/** Item menu 36px sesuai desain; item aktif berlatar hijau brand. */
 const ITEM_CLASS =
-  "gap-3 rounded-lg px-3 text-muted-foreground data-active:text-foreground group-data-[collapsible=icon]:size-auto! group-data-[collapsible=icon]:h-9! group-data-[collapsible=icon]:w-10! group-data-[collapsible=icon]:p-2.5!";
+  "h-9 gap-3 rounded-md px-3 text-xs font-medium text-muted-foreground [&_svg]:size-5 data-active:bg-brand data-active:text-brand-foreground data-active:hover:bg-brand-dark data-active:hover:text-brand-foreground";
 
-/** Satu baris kuota: `limit` null = tanpa batas (Enterprise). ≥90% dianggap hampir penuh. */
-interface Quota {
-  used: number;
-  limit: number | null;
-  label: string;
-}
+const SUB_ITEM_CLASS =
+  "h-9 gap-3 rounded-md px-3 text-xs font-medium text-muted-foreground [&>svg]:text-current data-active:bg-brand data-active:text-brand-foreground data-active:hover:bg-brand-dark data-active:hover:text-brand-foreground";
 
-const NEAR_FULL = 90;
+type NavGroupItem = Extract<NavItem, { children: unknown }>;
 
-const percentOf = ({ used, limit }: Quota) => (limit ? Math.min((used / limit) * 100, 100) : 0);
+const ALL_HREFS = NAV_ITEMS.flatMap((item) => ("children" in item ? item.children.map((c) => c.href) : [item.href]));
 
-function QuotaBar({ quota, nearLabel }: { quota: Quota; nearLabel: string }) {
-  const pct = percentOf(quota);
-  const near = pct >= NEAR_FULL;
+/** Href menu yang paling cocok dengan halaman saat ini, termasuk halaman detail di bawahnya. */
+const currentHref = (pathname: string) =>
+  ALL_HREFS.filter((href) => pathname === href || pathname.startsWith(`${href}/`)).sort((a, b) => b.length - a.length)[0] ?? "";
+
+function NavGroup({ item, pathname }: { item: NavGroupItem; pathname: string }) {
+  const t = useTranslations("Nav");
+  const hasActive = item.children.some((c) => c.href === pathname);
+  const [open, setOpen] = useState(hasActive);
+  const Icon = item.icon;
+
   return (
-    <div className="space-y-2">
-      {quota.limit !== null && (
-        <div className="h-1 overflow-hidden rounded-full bg-muted" aria-hidden>
-          <div
-            className={cn("h-full rounded-full", near ? "bg-bad" : "bg-brand")}
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-      )}
-      <p className="text-2xs text-muted-foreground tabular-nums">{quota.label}</p>
-      {near && (
-        <p className="flex items-center gap-1 text-2xs font-medium text-bad">
-          <IconAlertTriangle className="size-3.5" aria-hidden />
-          {nearLabel}
-        </p>
-      )}
-    </div>
-  );
-}
-
-/** Busur 280° dengan celah di atas; sudut dalam derajat, 0° = arah jam 3, searah jarum jam. */
-const ARC_START = 230;
-const ARC_SWEEP = 280;
-const RING_R = 10.8;
-
-function point(deg: number) {
-  const rad = (deg * Math.PI) / 180;
-  // Dibulatkan supaya hasil trigonometri server dan browser identik (mencegah hydration mismatch).
-  const r = (n: number) => Math.round(n * 100) / 100;
-  return `${r(12 + RING_R * Math.cos(rad))} ${r(12 + RING_R * Math.sin(rad))}`;
-}
-
-/** Busur dari kiri atas, berlawanan arah jarum jam (lewat bawah) sepanjang `sweep` derajat. */
-function arc(sweep: number) {
-  return `M ${point(ARC_START)} A ${RING_R} ${RING_R} 0 ${sweep > 180 ? 1 : 0} 0 ${point(ARC_START - sweep)}`;
-}
-
-/** Versi ringkas kuota untuk sidebar yang diciutkan: cincin progres 24px dengan ikon di tengah. */
-function QuotaRing({ icon: Icon, quota, nearLabel }: { icon: Icon; quota: Quota; nearLabel: string }) {
-  const pct = percentOf(quota);
-  const near = pct >= NEAR_FULL;
-  const label = near ? `${quota.label} · ${nearLabel}` : quota.label;
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        className="relative flex size-6 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        aria-label={label}
-      >
-        <svg viewBox="0 0 24 24" className="absolute inset-0 size-6" aria-hidden>
-          <path d={arc(ARC_SWEEP)} fill="none" strokeWidth={2.4} strokeLinecap="round" className="stroke-muted" />
-          {pct > 0 && (
-            <path
-              d={arc((ARC_SWEEP * pct) / 100)}
-              fill="none"
-              strokeWidth={2.4}
-              strokeLinecap="round"
-              className={near ? "stroke-bad" : "stroke-brand"}
+    <Collapsible open={open} onOpenChange={setOpen} asChild>
+      <SidebarMenuItem>
+        <CollapsibleTrigger asChild>
+          <SidebarMenuButton className={ITEM_CLASS}>
+            <Icon />
+            <span>{t(item.key)}</span>
+            <IconChevronDown
+              className={`ml-auto size-4! transition-transform ${open ? "rotate-180" : ""}`}
+              aria-hidden
             />
-          )}
-        </svg>
-        <Icon className={cn("size-3", near ? "text-bad" : "text-muted-foreground")} aria-hidden />
-      </TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
-    </Tooltip>
-  );
-}
-
-/** Kartu paket bisnis aktif: kuota kontak CDP dan pesan AI vs batas paket (PRD D7). */
-function PlanCard() {
-  const t = useTranslations("SidebarPlan");
-  const tp = useTranslations("Plans");
-  const locale = useLocale() as "id" | "en";
-  const { business, plan } = useWorkspace();
-  const num = (n: number) => formatNumber(n, locale);
-  const usage = usageRepository.get(business.id);
-  const limits = PLAN_LIMITS[plan];
-  const quota = (used: number, limit: number | null, key: "contacts" | "ai"): Quota => ({
-    used,
-    limit,
-    label: limit
-      ? t(key, { used: num(used), limit: num(limit) })
-      : t(`${key}Unlimited`, { used: num(used) }),
-  });
-  const contacts = quota(usage.contacts, limits.contacts, "contacts");
-  const ai = quota(usage.aiMessages, limits.aiMessages, "ai");
-  const nearLabel = t("near");
-
-  return (
-    <>
-      <div className="space-y-3 rounded-xl border bg-background p-4 shadow-xs group-data-[collapsible=icon]:hidden">
-        <p className="flex items-center gap-1 text-xs font-medium">
-          <IconRocket className="size-4" aria-hidden />
-          {t("title", { plan: tp(plan) })}
-        </p>
-        <QuotaBar quota={contacts} nearLabel={nearLabel} />
-        <QuotaBar quota={ai} nearLabel={nearLabel} />
-        <Button variant="brand" asChild className="h-9 w-full text-xs">
-          <Link href="/settings/plan">{t("upgrade")}</Link>
-        </Button>
-      </div>
-      <div className="hidden flex-col items-center gap-3 rounded-xl border bg-background p-4 shadow-xs group-data-[collapsible=icon]:flex">
-        <QuotaRing icon={IconUsers} quota={contacts} nearLabel={nearLabel} />
-        <QuotaRing icon={IconSparkles} quota={ai} nearLabel={nearLabel} />
-      </div>
-    </>
+          </SidebarMenuButton>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <SidebarMenuSub className="mt-1 mr-0 pr-0">
+            {item.children.map((child) => {
+              const active = child.href === pathname;
+              return (
+                <SidebarMenuSubItem key={child.key}>
+                  <SidebarMenuSubButton asChild size="sm" isActive={active} className={SUB_ITEM_CLASS}>
+                    <Link href={child.href} aria-current={active ? "page" : undefined}>
+                      <span>{t(child.key)}</span>
+                    </Link>
+                  </SidebarMenuSubButton>
+                </SidebarMenuSubItem>
+              );
+            })}
+          </SidebarMenuSub>
+        </CollapsibleContent>
+      </SidebarMenuItem>
+    </Collapsible>
   );
 }
 
 export function AppSidebar() {
   const t = useTranslations("Nav");
-  const pathname = usePathname();
-  const { role, plan } = useWorkspace();
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const tf = useTranslations("SidebarFooter");
+  const pathname = currentHref(usePathname());
+  const { business } = useWorkspace();
 
   return (
-    <Sidebar collapsible="icon" className="group-data-[side=left]:border-r-0">
+    <Sidebar className="group-data-[side=left]:border-r-0">
       <SidebarHeader className="p-4">
-        <Link href="/overview" aria-label="Retensi AI" className="flex h-10 w-38 items-center justify-center group-data-[collapsible=icon]:w-10">
-          <Image
-            src="/logo-retensi.svg"
-            alt=""
-            width={138}
-            height={26}
-            priority
-            className="group-data-[collapsible=icon]:hidden"
-          />
-          <Image
-            src="/logo-retensi-mark.svg"
-            alt=""
-            width={35}
-            height={24}
-            priority
-            className="hidden group-data-[collapsible=icon]:block"
-          />
+        <Link href="/overview" aria-label="Retensi AI" className="flex h-10 w-38 items-center justify-center">
+          <Image src="/logo-retensi.svg" alt="" width={138} height={26} priority />
         </Link>
       </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup className="px-4">
-          <SidebarGroupContent>
-            <SidebarMenu aria-label={t("main")}>
-              {NAV_ITEMS.filter((item) => item.key !== "help").map((item) => {
-                const active = isActive(item.href);
-                const Icon = active ? item.iconActive : item.icon;
-                const locked =
-                  item.gate !== undefined &&
-                  access(role, plan, item.gate) === "plan_locked";
-                return (
-                  <SidebarMenuItem key={item.key}>
-                    <SidebarMenuButton
-                      asChild
-                      size="sm"
-                      isActive={active}
-                      tooltip={t(item.key)}
-                      className={ITEM_CLASS}
-                    >
-                      <Link href={item.href} aria-current={active ? "page" : undefined}>
-                        <Icon />
-                        <span>{t(item.key)}</span>
-                        {locked && <IconLock className="ml-auto size-4" />}
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+      <SidebarContent className="px-4 pt-2">
+        <nav aria-label={t("main")}>
+          <SidebarMenu>
+            {NAV_ITEMS.map((item) => {
+              if ("children" in item) {
+                // `key` ikut pathname supaya grup terbuka otomatis saat halamannya diakses.
+                const hasActive = item.children.some((c) => c.href === pathname);
+                return <NavGroup key={`${item.key}-${hasActive}`} item={item} pathname={pathname} />;
+              }
+              const active = pathname === item.href;
+              const Icon = item.icon;
+              return (
+                <SidebarMenuItem key={item.key}>
+                  <SidebarMenuButton asChild isActive={active} className={ITEM_CLASS}>
+                    <Link href={item.href} aria-current={active ? "page" : undefined}>
+                      <Icon />
+                      <span>{t(item.key)}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              );
+            })}
+            <SidebarMenuItem>
+              {/* Autentikasi ditangani BE; tombol ini belum punya aksi. */}
+              <SidebarMenuButton className={`${ITEM_CLASS} text-destructive hover:text-destructive`}>
+                <IconLogout />
+                <span>{t("logout")}</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </nav>
       </SidebarContent>
-      <SidebarFooter className="gap-4 p-0 pb-4">
-        {/* Saat diciutkan, kartu menyempit dengan jarak 12px dari tepi sidebar. */}
-        <div className="px-4 group-data-[collapsible=icon]:px-3">
-          <PlanCard />
-        </div>
-        <SidebarMenu className="px-4">
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              size="sm"
-              isActive={isActive("/help")}
-              tooltip={t("helpCenter")}
-              className={ITEM_CLASS}
-            >
-              <Link href="/help">
-                <IconLifebuoy />
-                <span>{t("helpCenter")}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild size="sm" tooltip={t("documentation")} className={ITEM_CLASS}>
-              {/* Halaman dokumentasi belum ada; sementara diarahkan ke Help Center. */}
-              <Link href="/help">
-                <IconBook />
-                <span>{t("documentation")}</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+      <SidebarFooter className="items-start gap-3 p-4 pb-5">
+        <DemoMenu />
+        <p className="text-2xs leading-5 text-subtle">
+          {tf("workspace", { brand: business.name })}
+          <br />
+          {tf("engine")}
+        </p>
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
   );
 }

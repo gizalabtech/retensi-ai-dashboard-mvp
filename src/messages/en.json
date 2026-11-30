@@ -21,7 +21,17 @@
     "settingsPreferences": "Preferences",
     "toggleSidebar": "Toggle sidebar",
     "helpCenter": "Help Center",
-    "documentation": "Documentation"
+    "documentation": "Documentation",
+    "dashboard": "Dashboard",
+    "campaign": "Campaign",
+    "campaignList": "Campaign List",
+    "campaignPlan": "Campaign Plan",
+    "campaignReport": "Campaign Report",
+    "dataManagement": "Data Management",
+    "dataTransactions": "Data Transactions",
+    "tieringMatrix": "Tiering Matrix",
+    "companyProfile": "Company Profile",
+    "logout": "Logout"
   },
   "Pages": {
     "overview": {
@@ -75,6 +85,30 @@
     "settingsPreferences": {
       "title": "Preferences",
       "description": "Language and display theme."
+    },
+    "campaignList": {
+      "title": "Campaign List",
+      "description": "Prepare campaigns and request approval."
+    },
+    "campaignPlan": {
+      "title": "Campaign Plan",
+      "description": "Scheduled and running campaigns."
+    },
+    "campaignReport": {
+      "title": "Campaign Report",
+      "description": "Campaign performance and results."
+    },
+    "dataTransactions": {
+      "title": "Data Transactions",
+      "description": "Upload, sync, and clean your transaction data."
+    },
+    "tieringMatrix": {
+      "title": "Tiering Matrix",
+      "description": "RFM tiering rules and promo limits."
+    },
+    "companyProfile": {
+      "title": "Company Profile",
+      "description": "Brand information, marketing blueprints, and product lifecycle."
     }
   },
   "Placeholder": {
@@ -501,5 +535,586 @@
     "title": "Retensi AI Dashboard",
     "description": "AI-driven customer retention and automated WhatsApp marketing dashboard. Turn one-time buyers into loyal repeat customers with instant RFM segmentation and Next Best Action recommendations.",
     "keywords": "customer retention, WhatsApp campaign automation, RFM segmentation, autonomous CRM, ecommerce analytics, Retensi AI, Gizalab"
+  },
+  "SidebarFooter": {
+    "workspace": "{brand} workspace",
+    "engine": "RFM engine v2.1"
+  },
+  "CommandCenter": {
+    "title": "Command Center",
+    "workspace": "Workspace: {brand}",
+    "addBrand": "Add Brand",
+    "comingSoon": "Coming soon",
+    "totalCustomers": "Total Customers",
+    "activeCustomers": "Active Customers",
+    "churnCustomers": "Churn Customers",
+    "clv": "Customer Lifetime Value (CLV)",
+    "potentialRetentionSales": "Potential Retention Sales",
+    "retentionSales": "Retention Sales (IDR)",
+    "churnRisk": "Churn Risk (IDR)",
+    "retentionRate": "Retention Rate",
+    "totalCampaigns": "Total Campaigns",
+    "campaignSuccessRate": "Campaign Success Rate",
+    "repeatOrderRate": "Repeat Order Rate",
+    "repeatOrderPeriod": "Avg Repeat Order Period (Day)",
+    "matrixTitle": "9-Segment Matrix",
+    "customers": "customers · {share}",
+    "salesContribution": "Sales Contribution: {share}",
+    "segmentMeta": "Avg revenue Rp {revenue}M · Recency {days} d",
+    "distributionTitle": "Segment Distribution",
+    "distributionSubtitle": "By customer count",
+    "total": "Total",
+    "distributionLabel": "Customer distribution across 9 segments, {total} customers in total"
+  },
+  "DataSourceCard": {
+    "emptyTitle": "Connect your data",
+    "emptyBody": "Connect your POS or upload a transaction file so your segments and metrics stay up to date.",
+    "connect": "Connect data",
+    "connectedTitle": "Your data is connected",
+    "connectedBody": "Source: {sources}",
+    "manage": "Manage data",
+    "continueSetup": "Continue setup"
+  },
+  "ConnectData": {
+    "title": "Connect your data",
+    "description": "Upload your transaction data or connect your POS system here, and let Retensi AI handle the processing for you.",
+    "posHeading": "POS integration",
+    "connected": "Connected",
+    "notConnected": "Not Connected",
+    "activeConnected": "Active & Connected",
+    "connect": "Connect Data",
+    "disconnect": "Disconnect",
+    "posBody": "Connect customer data from {name} for AI-driven retention analysis.",
+    "unavailable": "Coming soon",
+    "or": "OR",
+    "uploadHeading": "Upload File",
+    "dropTitle": "Drop or Choose your transaction list here",
+    "dropHint": "CSV, XLSX, XLS, or TSV · up to 50 MB",
+    "browse": "Browse files",
+    "uploadNote": "Haven't used the integration yet? You can start by uploading your transaction file.",
+    "remove": "Remove {name}",
+    "uploading": "Uploading {name}",
+    "errorType": "{name} isn't a supported file. Use CSV, XLSX, XLS, or TSV.",
+    "errorSize": "{name} is larger than 50 MB.",
+    "nextHint": "Connect a POS or upload a file to continue."
+  },
+  "Setup": {
+    "title": "Set up your workspace",
+    "subtitle": "Answer a few questions and Retensi will tailor your segments, messages and promo limits.",
+    "progressTitle": "Setup progress",
+    "stepOf": "Step {current} of {total}",
+    "collapse": "Collapse progress",
+    "expand": "Expand progress",
+    "back": "Back",
+    "next": "Next",
+    "steps": {
+      "general": "General information",
+      "targetCustomer": "Target Customer",
+      "productLifecycle": "Product lifecycle",
+      "connectData": "Connect your data",
+      "reviewData": "Review your data",
+      "tieringMatrix": "Tiering matrix",
+      "promoGovernance": "Promo governance",
+      "review": "Review"
+    },
+    "hints": {
+      "productLifecycle": "How long your best-selling products last before customers buy again.",
+      "tieringMatrix": "Recency, frequency, and monetary rules used to segment customers."
+    },
+    "completed": "completed",
+    "add": "Add",
+    "removeRow": "Remove row {number}",
+    "required": "Required",
+    "fixErrors": "Complete the highlighted fields to continue.",
+    "cancel": "Cancel"
+  },
+  "GeneralInfo": {
+    "title": "Mapping Your Brand's Data Scale.",
+    "description": "Please fill out this form so we can better understand and map your brand's data scale comprehensively.",
+    "brandName": "Brand Name",
+    "brandPlaceholder": "PT. Cahaya Senada Abadi",
+    "industry": "Industry Category",
+    "posPlatform": "E-Commerce / POS Platform",
+    "bspProvider": "BSP (Business Solution Provider) Infrastructure",
+    "totalContacts": "Total database contacts",
+    "selectPlaceholder": "Select an option",
+    "customData": "Custom Data",
+    "customField": "Custom Data Field",
+    "customPlaceholder": "e.g. Skin type"
+  },
+  "TargetCustomerStep": {
+    "title": "Strategic Marketing Frameworks & Personas",
+    "description": "Defining their macro marketing strategy so that AI can adapt the conversational style (Gen-AI Persona Voice).",
+    "targetingHeading": "Targeting Customers",
+    "demographics": "Write down the demographics of your largest consumer group.",
+    "demographicsPlaceholder": "e.g. Career women aged 25–35, urban students",
+    "profilesHeading": "Consumer Profiles",
+    "profileName": "Profile Name",
+    "chatStyle": "Chat Language Style",
+    "profilePlaceholder": "e.g. Early Jobber",
+    "chatStylePlaceholder": "e.g. Casual, trendy, uses emoji"
+  },
+  "ProductLifecycleStep": {
+    "title": "Product Pillar",
+    "description": "List your top 3 best-selling products (Top 3 Best Seller SKUs) along with their estimated rational lifespan before customers need to repurchase (repurchase/replace/cross-sell).",
+    "product": "Product / SKU",
+    "cycle": "Cycle",
+    "action": "Recommended action",
+    "days": "days",
+    "productPlaceholder": "e.g. Blue light lenses",
+    "actionPlaceholder": "e.g. Eye-check invitation"
+  },
+  "Common": {
+    "cancel": "Cancel",
+    "dismiss": "Dismiss",
+    "all": "All",
+    "edit": "Edit",
+    "save": "Save",
+    "notFilled": "Not filled in yet",
+    "perPage": "Result per page",
+    "range": "{from}-{to} of {total}",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}"
+  },
+  "Transactions": {
+    "total": "Total Data",
+    "cleanLabel": "Clean Data",
+    "dirtyLabel": "Dirty Data",
+    "tabs": "Data quality",
+    "heldOut": "{count, plural, one {This # row is} other {These # rows are}} held out of segmentation until fixed.",
+    "segment": "Segment",
+    "trxId": "Trx_ID",
+    "customer": "Customer",
+    "phone": "Phone",
+    "date": "Date",
+    "amount": "Amount",
+    "action": "Action",
+    "noDirty": "No dirty data. Everything is ready.",
+    "noRows": "No transactions to show.",
+    "invalidValue": "Value is missing or incorrectly formatted.",
+    "phoneFor": "Phone number for {id}",
+    "phoneFormat": "Use the format +62 812-3456-7890.",
+    "fixed": "{id} fixed and moved to clean data.",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "Tiering": {
+    "score": "Tiering Score",
+    "recency": "Recency",
+    "frequency": "Frequency",
+    "monetary": "Monetary",
+    "units": {
+      "days": "days",
+      "purchases": "purchases",
+      "rupiah": "Rp"
+    },
+    "inputLabel": "{field} for score {score}",
+    "comparator": "comparison",
+    "less": "Less",
+    "more": "More",
+    "lessThan": "Less than",
+    "moreThan": "More than",
+    "segment": "Segment",
+    "totalCustomer": "Total Customer",
+    "totalTransaction": "Total Transaction",
+    "totalSales": "Total Sales",
+    "maxDiscount": "Max discount",
+    "discountFor": "Max discount for {segment}",
+    "regenerate": "Re-Generate Matrix",
+    "regenerateTitle": "Re-generate the matrix?",
+    "regenerateBody": "Your current values will be replaced with the suggested matrix.",
+    "regenerated": "Matrix replaced with the suggested values."
+  },
+  "ReviewDataStep": {
+    "title": "Transaction Overview",
+    "description": "Please verify your information before proceeding to the next step.",
+    "needSource": "Connect a POS or upload a transaction file first.",
+    "goConnect": "Go to Connect your data"
+  },
+  "TieringStep": {
+    "title": "Tiering Matrix",
+    "description": "Set the recency, frequency, and monetary rules used to score your customers."
+  },
+  "PromoStep": {
+    "title": "Promo Governance Matrix",
+    "description": "Set the maximum promotional limits the AI can send autonomously to protect your brand's profit margins.",
+    "range": "Enter a discount from 0 to 100 for every segment."
+  },
+  "Profile": {
+    "company": "Company information",
+    "brandName": "Brand name",
+    "industry": "Industry",
+    "posPlatform": "E-commerce / POS",
+    "bspProvider": "BSP infrastructure",
+    "totalContacts": "Total contacts",
+    "customData": "Custom data",
+    "blueprints": "Marketing blueprints",
+    "targeting": "Customer targeting",
+    "profile": "Profile",
+    "chatStyle": "Chat tone and style",
+    "lifecycle": "Product lifecycle",
+    "product": "Product / SKU",
+    "cycle": "Cycle",
+    "action": "Recommended action",
+    "days": "{count} days",
+    "promo": "Promo governance"
+  },
+  "FinalReviewStep": {
+    "title": "Review",
+    "description": "Check your answers before finishing the setup.",
+    "finish": "Finish Setup",
+    "incomplete": "Complete these steps before finishing:",
+    "finished": "Setup complete. Your workspace is ready."
+  },
+  "CompanyProfile": {
+    "title": "Company Profile",
+    "back": "Back to Profile",
+    "saved": "Profile updated."
+  },
+  "TieringPage": {
+    "title": "Tiering Matrix",
+    "cluster": "Cluster Matrix",
+    "promo": "Promo governance",
+    "back": "Back to Tiering Matrix",
+    "saved": "Changes saved."
+  },
+  "DataTransactions": {
+    "title": "Data Transactions",
+    "demoState": "Demo state",
+    "emptyTitle": "No transaction data yet",
+    "emptyBody": "Connect your POS or upload a transaction file to see your transactions here.",
+    "connect": "Connect data"
+  },
+  "SourceStatus": {
+    "label": "Data source status",
+    "myTransactions": "My Transactions",
+    "sampleFile": "selected-file.csv",
+    "retry": "Retry Sync",
+    "upload": "Upload Transactions",
+    "export": "Export Data CSV",
+    "contact": "Contact Us",
+    "comingSoon": "Coming soon",
+    "dismiss": "Dismiss",
+    "synced": "POS synced.",
+    "posConnected": {
+      "name": "POS connected",
+      "badge": "Connected",
+      "detail": "Last synced: Today, 08:12 · Transactions are pulled automatically"
+    },
+    "posFailed": {
+      "name": "POS sync failed",
+      "badge": "Sync failed",
+      "detail": "Last successful sync: Yesterday, 21:47"
+    },
+    "empty": {
+      "name": "No source",
+      "badge": "No data",
+      "detail": "Nothing uploaded yet"
+    },
+    "upToDate": {
+      "name": "Upload up to date",
+      "badge": "Up to date",
+      "detail": "Last upload: Today, 08:12 · Uploaded manually"
+    },
+    "stale": {
+      "name": "Needs update",
+      "badge": "Needs update",
+      "detail": "Last upload: 14 days ago",
+      "banner": "Your data hasn't been updated in 14 days. Upload recent transactions so campaign results stay accurate."
+    },
+    "uploading": {
+      "name": "Uploading",
+      "badge": "Uploading",
+      "detail": "Uploading {file}…"
+    },
+    "uploaded": {
+      "name": "Upload complete",
+      "badge": "Uploaded",
+      "detail": "{file} uploaded",
+      "banner": "Upload complete. New transactions added and duplicates skipped."
+    },
+    "uploadFailed": {
+      "name": "Upload failed",
+      "badge": "Failed",
+      "detail": "{file} wasn't imported",
+      "banner": "The file wasn't imported. Use a CSV, XLSX, XLS, or TSV file up to 50 MB and upload again."
+    }
+  },
+  "CampaignStatus": {
+    "draft": "Draft",
+    "metaReview": "Meta Review",
+    "rejected": "Rejected",
+    "scheduled": "Scheduled",
+    "active": "Active",
+    "paused": "Paused",
+    "completed": "Completed",
+    "archived": "Archived"
+  },
+  "Campaigns": {
+    "listTitle": "Campaign List",
+    "planTitle": "Campaign Plan",
+    "totalProfiles": "Total Profiles",
+    "totalHint": "From campaigns created",
+    "draft": "Draft",
+    "draftHint": "Waiting for admin",
+    "metaReview": "Meta Review",
+    "metaHint": "Waiting for Meta",
+    "completed": "Completed",
+    "completedHint": "Campaign done",
+    "scheduled": "Scheduled",
+    "scheduledHint": "Waiting for schedule",
+    "active": "Active",
+    "activeHint": "Currently running",
+    "paused": "Paused",
+    "pausedHint": "On hold",
+    "status": "Status",
+    "goals": "Goals",
+    "segmentation": "Segmentation",
+    "target": "Target",
+    "campaignName": "Campaign Name",
+    "profiles": "Customer Profiles",
+    "action": "Action",
+    "detail": "Detail",
+    "costEstimate": "Cost Estimate",
+    "schedule": "Schedule Execute",
+    "afterDays": "After {days} days",
+    "campaignCount": "{count, plural, one {# Campaign} other {# Campaigns}}",
+    "customerCount": "{count} customers",
+    "customerShort": "{count} Cust",
+    "noMatch": "No campaigns match these filters.",
+    "actionsFor": "Actions for {name}"
+  },
+  "CampaignDetail": {
+    "notFound": "This campaign no longer exists.",
+    "back": {
+      "list": "Back to Campaign List",
+      "plan": "Back to Campaign Plan"
+    },
+    "segment": "Segment",
+    "customers": "Customer",
+    "goal": "Campaign Goals",
+    "estimatedCost": "Estimated Cost",
+    "editMessage": "Edit Message",
+    "requestApproval": "Request Approval",
+    "requestRevision": "Request Revision",
+    "requestNew": "Request New",
+    "cancel": "Cancel",
+    "saveChanges": "Save Changes",
+    "saveAsDraft": "Save as Draft",
+    "stop": "Stop",
+    "pause": "Pause",
+    "continue": "Continue",
+    "viewReport": "View Report",
+    "archive": "Archive Campaign",
+    "reactivate": "Re-activate Campaign",
+    "reject": "Reject",
+    "rejectHint": "Not the right fit? Reject this draft and send it back with a reason.",
+    "deleteDraft": "Delete Draft",
+    "deleteHint": "No longer needed? Delete this draft permanently.",
+    "dataMessage": "Data Message",
+    "scheduleTitle": "Message Schedule",
+    "countDays": "Count sent days",
+    "afterTransactions": "After {days} days of transaction",
+    "timeSent": "Time Sent",
+    "preview": "Preview Message",
+    "editTitle": "Edit message",
+    "messageText": "Message text",
+    "chars": "{count} chars",
+    "messageRequired": "Message text is required.",
+    "insertVariable": "Insert variable",
+    "editNote": "Edits apply to {name} only. Nothing is sent until the campaign is approved.",
+    "lessDays": "One day less",
+    "moreDays": "One day more",
+    "daysHelp": "Counted from the transaction day. 0 means same day.",
+    "hour": "Hour",
+    "minute": "Minute",
+    "amPm": "AM or PM",
+    "timeHelp": "Any time of day works.",
+    "rejected": {
+      "reason": "Reason: {reason}",
+      "admin": {
+        "title": "Rejected by Admin",
+        "body": "No messages were sent. Request an AI revision, edit it yourself, or delete it."
+      },
+      "meta": {
+        "title": "Template Rejected by Meta",
+        "body": "Meta didn't approve this template, so no messages were sent. Request an AI revision, edit it yourself, or delete it."
+      }
+    },
+    "note": {
+      "metaReview": {
+        "title": "Meta Review in Progress",
+        "body": "Meta is reviewing your message template. No messages will be sent until it's approved."
+      },
+      "scheduled": {
+        "title": "Campaign Scheduled",
+        "body": "Everything is set. Messages will be sent automatically on schedule."
+      },
+      "active": {
+        "title": "Campaign Running",
+        "body": "Messages are being sent on schedule. View the report, or pause or stop the campaign anytime."
+      },
+      "paused": {
+        "title": "Campaign on Hold",
+        "body": "Messages are on hold. Continue sending, view the report, request a new version from AI, or stop the campaign."
+      },
+      "completed": {
+        "title": "Campaign Completed",
+        "body": "See how your campaign performed in the report. Archive it when you no longer need it on your list."
+      },
+      "archived": {
+        "title": "Campaign Archived",
+        "body": "Your report and message template are still saved. Re-activate to run this campaign again."
+      }
+    },
+    "dialog": {
+      "approve": {
+        "title": "Request approval?",
+        "body": "Your request will be sent to Meta for review.",
+        "confirm": "Send Request"
+      },
+      "reject": {
+        "title": "Reject this request?",
+        "body": "It won't be sent to Meta. Add a reason so others know why.",
+        "confirm": "Reject",
+        "label": "Reason",
+        "help": "This will be shown on the campaign page."
+      },
+      "delete": {
+        "title": "Delete this campaign?",
+        "body": "This will permanently delete {name} and its message template. This action can't be undone.",
+        "confirm": "Delete Campaign"
+      },
+      "revision": {
+        "title": "Request Revision?",
+        "body": "AI will revise this campaign and move it back to draft. You can review the changes before requesting approval again.",
+        "confirm": "Request Revision",
+        "label": "Anything AI should focus on?",
+        "help": "Leave it empty to let AI suggest improvements."
+      },
+      "newVersion": {
+        "title": "Request New Version?",
+        "body": "AI will revise this campaign and move it back to draft. You can review the changes before requesting approval again.",
+        "confirm": "Request",
+        "label": "Anything AI should focus on?",
+        "help": "Leave it empty to let AI suggest improvements."
+      },
+      "stop": {
+        "title": "Stop this campaign?",
+        "body": "Your campaign will stop running and move to Completed.",
+        "confirm": "Stop Campaign"
+      },
+      "archive": {
+        "title": "Archive this campaign?",
+        "body": "It moves to Archived. Its results are still included in Campaign Report, and you can re-activate it anytime.",
+        "confirm": "Archive"
+      },
+      "reactivate": {
+        "title": "Re-activate this campaign?",
+        "body": "Choose how you'd like to re-activate it.",
+        "confirm": "Continue",
+        "nowTitle": "Activate Now",
+        "nowBody": "Run it again with the same message and schedule.",
+        "nowConfirm": "Activate Now",
+        "editTitle": "Edit or save as draft",
+        "editBody": "Make changes, or save it as a draft to activate later.",
+        "editConfirm": "Continue to Edit"
+      }
+    },
+    "toast": {
+      "saved": "Changes saved.",
+      "submitted": "Submitted for Meta review.",
+      "rejected": "Campaign rejected.",
+      "deleted": "Message template has been permanently removed.",
+      "revision": "Revision requested. A new draft will appear in your campaign list.",
+      "newVersion": "Request sent. Your new version will appear in the campaign list.",
+      "paused": "Campaign paused.",
+      "resumed": "Campaign resumed.",
+      "stopped": "Campaign stopped.",
+      "archived": "Campaign archived successfully.",
+      "reactivated": "Campaign re-activated. Messages are back on schedule.",
+      "savedDraft": "Saved for later. Your draft is waiting in the campaign list."
+    },
+    "demo": {
+      "title": "Demo controls",
+      "body": "In the live product this update comes from Meta or the scheduler.",
+      "metaApprove": "Simulate Meta approval",
+      "metaReject": "Simulate Meta rejection",
+      "start": "Simulate sending start",
+      "approved": "Meta approved the template. Campaign scheduled.",
+      "declined": "Meta rejected the template.",
+      "started": "Campaign is now active."
+    }
+  },
+  "Funnel": {
+    "total": "Total Data",
+    "sent": "Sent",
+    "delivered": "Delivered",
+    "read": "Read",
+    "reply": "Reply",
+    "failed": "{count, plural, one {# message} other {# messages}} failed to send",
+    "failedBody": "That's {share} of total data. These are not included in the Sent count."
+  },
+  "Report": {
+    "title": "Campaign Report",
+    "summary": "Summary Data",
+    "comparedTo": "{range} · compared to {previous}",
+    "totalCampaign": "Total Campaign",
+    "successRate": "Success Rate",
+    "sales": "Sales from Campaigns",
+    "totalCost": "Total Campaign Cost",
+    "performance": "Campaign Performance",
+    "top": "Top Campaign Performance",
+    "least": "Least Performance",
+    "noRanking": "Not enough campaigns to rank.",
+    "strategy": "Campaign Strategy",
+    "overall": "Summary",
+    "overallHint": "Overall Campaign Performance",
+    "campaignSales": "Campaign Sales",
+    "campaignCost": "Campaign Cost",
+    "healthy": "Campaign Running well!",
+    "unhealthy": "Campaign not Running so Well!",
+    "noGoalData": "No campaigns with this goal yet.",
+    "dataCampaign": "Data Campaign",
+    "result": "Result",
+    "cost": "Cost",
+    "readCount": "{count} Read",
+    "transactionCount": "{count} Transactions",
+    "noReport": "There's no report for this campaign yet.",
+    "back": "Back to Campaign Report",
+    "segment": "Segment",
+    "goal": "Campaign Goals",
+    "overview": "Overview",
+    "totalTransaction": "Total Transaction",
+    "revenue": "Revenue",
+    "netRevenue": "Net Revenue",
+    "retentionCost": "Retention Cost",
+    "retentionRate": "Retention Rate",
+    "hints": {
+      "transactions": "Transactions attributed to this campaign.",
+      "revenue": "Sales from those transactions.",
+      "netRevenue": "Revenue minus campaign cost.",
+      "cost": "Cost of sending this campaign.",
+      "retentionCost": "Campaign cost relative to revenue.",
+      "retentionRate": "Share of targeted customers who bought again."
+    },
+    "funnel": "Funnel Chart Message",
+    "customersList": "Customers List",
+    "search": "Search customer name or phone",
+    "status": "Status",
+    "customer": "Customers",
+    "whatsapp": "Whatsapp",
+    "lastTransaction": "Last Transaction",
+    "scheduleDate": "Schedule Date",
+    "noRecipients": "No customers match your search.",
+    "delivery": {
+      "read": "Read",
+      "delivered": "Delivered",
+      "sent": "Sent",
+      "failed": "Failed"
+    }
   }
 }

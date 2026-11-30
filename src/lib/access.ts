@@ -20,6 +20,8 @@ const ADMINS: readonly Role[] = ["owner", "admin"];
 export const RULES = {
   "data.view": { roles: ALL },
   "campaign.write": { roles: CAMPAIGN_ROLES },
+  // Reviewer campaign adalah role admin.
+  "campaign.reject": { roles: ["admin"] },
   "export": { roles: ["owner", "admin", "marketer", "analyst"] },
   "integrations.view": { roles: ALL },
   "integrations.manage": { roles: ADMINS },

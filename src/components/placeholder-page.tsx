@@ -4,6 +4,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import type { Locale } from "@/i18n/routing";
 
 export type PageKey =
+  | "campaignList"
+  | "campaignPlan"
+  | "campaignReport"
+  | "dataTransactions"
+  | "tieringMatrix"
+  | "companyProfile"
   | "overview"
   | "segments"
   | "customers"

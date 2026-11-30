@@ -21,6 +21,10 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+  --color-canvas: var(--canvas);
+  --color-heading: var(--heading);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
   --color-good: var(--good);
   --color-bad: var(--bad);
   --color-brand: var(--brand);
@@ -89,6 +93,11 @@
   --chart-1: #2a78d6;
   --chart-2: #eb6834;
   --chart-3: #1baf7a;
+  /* Command Center: latar halaman, judul/angka navy, teks sekunder, dan garis kartu. */
+  --canvas: #f6f9fb;
+  --heading: #1b335b;
+  --subtle: #647080;
+  --line: #dfe4ec;
   --good: #006300;
   --bad: #d03b3b;
   /* Warna brand Retensi (logo, tombol Upgrade, bar kuota di sidebar). */

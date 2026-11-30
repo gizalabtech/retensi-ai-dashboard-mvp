@@ -2,7 +2,7 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { OverviewV2View } from "@/components/features/overview-v2/overview-v2-view";
+import { CommandCenterView } from "@/components/features/command-center/command-center-view";
 import { routing } from "@/i18n/routing";
 
 export default async function OverviewPage({
@@ -14,7 +14,7 @@ export default async function OverviewPage({
 
   return (
     <Suspense>
-      <OverviewV2View />
+      <CommandCenterView />
     </Suspense>
   );
 }

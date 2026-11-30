@@ -3,8 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Toaster } from "@/components/shared/toast";
 import { ThemeProvider } from "@/components/theme-provider";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -25,13 +26,12 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale: locale as "id" | "en", namespace: "App" });
-  const tSeo = await getTranslations({ locale: locale as "id" | "en", namespace: "SEO" });
+  const t = await getTranslations({ locale: locale as Locale, namespace: "App" });
+  const tSeo = await getTranslations({ locale: locale as Locale, namespace: "SEO" });
 
   const title = tSeo("title");
   const description = tSeo("description");
   const siteUrl = "https://dashboard.retensi.id";
-  const ogLocale = locale === "id" ? "id_ID" : "en_US";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -48,10 +48,6 @@ export async function generateMetadata({
     generator: "Next.js",
     alternates: {
       canonical: `/${locale}`,
-      languages: {
-        id: "/id",
-        en: "/en",
-      },
     },
     icons: {
       icon: [
@@ -71,8 +67,7 @@ export async function generateMetadata({
       siteName: t("name"),
       title,
       description,
-      locale: ogLocale,
-      alternateLocale: locale === "id" ? ["en_US"] : ["id_ID"],
+      locale: "en_US",
       images: [
         {
           url: "/og-image.png",
@@ -132,6 +127,7 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <ThemeProvider>{children}</ThemeProvider>
+          <Toaster />
         </NextIntlClientProvider>
       </body>
     </html>

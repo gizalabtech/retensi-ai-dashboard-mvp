@@ -11,17 +11,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Plan, Role } from "@/data/types";
-import { PLAN_ORDER, ROLES } from "@/lib/access";
+import type { Role } from "@/data/types";
+import { ROLES } from "@/lib/access";
 import { useWorkspace, useWorkspaceStore } from "@/store/workspace";
 
-/** Simulasi role & paket untuk demo gating; bukan fitur produk. */
+/** Simulasi role untuk demo (mis. admin sebagai reviewer campaign); bukan fitur produk. */
 export function DemoMenu() {
   const t = useTranslations("Demo");
   const tr = useTranslations("Roles");
-  const tp = useTranslations("Plans");
-  const { role, plan, isDemoOverride } = useWorkspace();
-  const { setDemoRole, setDemoPlan, resetDemo } = useWorkspaceStore();
+  const { role, isDemoOverride } = useWorkspace();
+  const { setDemoRole, resetDemo } = useWorkspaceStore();
 
   return (
     <DropdownMenu>
@@ -40,21 +39,12 @@ export function DemoMenu() {
           )}
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-60">
+      <DropdownMenuContent align="start" className="w-52">
         <DropdownMenuLabel>{t("role")}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={role} onValueChange={(v) => setDemoRole(v as Role)}>
           {ROLES.map((r) => (
             <DropdownMenuRadioItem key={r} value={r}>
               {tr(r)}
-            </DropdownMenuRadioItem>
-          ))}
-        </DropdownMenuRadioGroup>
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel>{t("plan")}</DropdownMenuLabel>
-        <DropdownMenuRadioGroup value={plan} onValueChange={(v) => setDemoPlan(v as Plan)}>
-          {PLAN_ORDER.map((p) => (
-            <DropdownMenuRadioItem key={p} value={p}>
-              {tp(p)}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
